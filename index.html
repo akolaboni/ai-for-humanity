@@ -303,7 +303,6 @@ function select(c){current=c;let hsv=c.claim_id==="HSV-01";$("map").hidden=$("ma
  const s=stories[c.claim_id];newStory(c.claim_id);ok=false;why=s.answer;
  $('prompt').value=data.prompt+'\n'+c.claim_id+' — '+s.review+' After your independent answer, ask for the local evidence row if this ID is not on GitHub.';
 }put('original',c.observation+'. '+c.limitation+'.');for(let id of ['yes','no'])$(id).onclick=()=>put('answer',((id==='yes')===ok?'Exactly. ':'Take another look. ')+why);show()}
-const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id]);
 const previews={
  'HSV-01':['Can HSV go unnoticed?','0 0 400 400'],
  'CC-02':['Can follow-up lead to more surgery?','0 25 400 400'],
@@ -312,6 +311,8 @@ const previews={
 };
 const topicURL=id=>{let u=new URL(location.href);u.hash='';u.search='';if(id)u.searchParams.set('topic',id);return u};
 const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
+const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
+ .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
 function route(){
  const c=active.find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
  $('home').hidden=$('directory').hidden=!!c;
