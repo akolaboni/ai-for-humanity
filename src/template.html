@@ -88,7 +88,6 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .entry:hover svg,.entry:focus-visible svg{transform:scale(1.06)}
 .entry:nth-child(odd):hover svg,.entry:nth-child(odd):focus-visible svg{transform:scale(1.04) rotate(9deg)}
 .entry strong{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--rule);padding-top:13px;font-size:clamp(22px,2vw,28px);letter-spacing:-.045em;line-height:1.15}
-.entry strong:after{content:'↗';font-weight:400;font-size:21px}
 .entry:hover strong{border-color:var(--ink)}
 .entry span{display:block;margin-top:7px;color:var(--muted);line-height:1.4;font-size:16px}
 .entry circle{fill:var(--seed)}.entry circle.pos{fill:var(--hot)}
@@ -96,20 +95,20 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 #fields details{margin:0}#fields summary{font-weight:500;font-size:19px}
 #fields summary::marker{color:var(--muted)}
 #home~#team{border-top:1px solid var(--rule)}
-@media(max-width:850px){#home .lead{display:block}#home .lead p{margin-top:16px}#gallery{grid-template-columns:1fr 1fr;gap:28px 5%}#directory{order:3;width:100%;justify-content:space-between;padding:10px 0;gap:6px}#directory a{font-size:14px}.entry span{font-size:15px}.entry strong{font-size:clamp(18px,4.6vw,24px)}.entry strong:after{font-size:16px}#home h2{font-size:21px}#home small{font-size:13px}}
+@media(max-width:850px){#home .lead{display:block}#home .lead p{margin-top:16px}#gallery{grid-template-columns:1fr 1fr;gap:28px 5%}#directory{order:3;width:100%;justify-content:space-between;padding:10px 0;gap:6px}#directory a{font-size:14px}.entry span{font-size:15px}.entry strong{font-size:clamp(18px,4.6vw,24px)}#home h2{font-size:21px}#home small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.entry svg{transition:none;transform:none!important}}
 </style>
 <header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
 <h1 id="headline">What counts as recovery?</h1><p id="intro"></p>
 <div id="artControl"><button id="groupA">No recognized symptoms</button><button id="groupB">Recognized symptoms</button></div>
-<div id="choices"></div><div id="bins"></div><a href="#study">See the numbers ↓</a></div>
+<div id="choices"></div><div id="bins"></div><a href="#study">See the numbers</a></div>
 <div class="figure" id="figure"><svg viewBox="0 0 400 400" role="img" aria-labelledby="caption"><g id="seeds"></g><text text-anchor="middle" x="200" y="202" id="artRate"></text><text text-anchor="middle" x="200" y="226" id="artUnit">of days positive</text></svg>
 <p id="caption" aria-live="polite"></p><button id="shape">Arrange in rings</button></div>
 <div class="figure" id="artOther" hidden><svg viewBox="0 0 400 400" id="drawing" role="img" aria-labelledby="artNote"></svg>
 <p id="artNote" aria-live="polite"></p><button id="transform"></button></div></div>
 </div></header>
-<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">← Home</a><a href="#map" id="maplink">Evidence map</a><a href="#study">Study explorer</a><a href="#audit">Compare AI reviews</a><a href="#team">Contributors</a></div></div>
+<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">Home</a><a href="#map" id="maplink">Evidence map</a><a href="#study">Study explorer</a><a href="#audit">Compare AI reviews</a><a href="#team">Contributors</a></div></div>
 <main>
 <section id="home" hidden>
 <div class="lead"><h1>What counts as recovery?</h1><p>I’m learning how to read research with a little help from AI. Pick a picture to explore the study behind it, change the view and see where the evidence ends.</p></div>
@@ -134,7 +133,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <div class="cols"><div><div id="grid" aria-hidden="true"></div><p class="sub">Orange dots show roughly how many days out of 100 tested positive.</p></div>
 <div aria-live="polite"><output id="rate"></output><p id="math"></p><p>One person could contribute many days. This percentage tells us how often swabs detected the virus across all sampled days in this group.</p></div></div>
 <details><summary>Try a hypothetical example</summary><p>Keep the study proportion fixed. Change the number of sampled days to see how a percentage translates into a count.</p><input type="range" min="100" max="1000" step="100" value="200" id="days" aria-label="Hypothetical days"><p id="estimate"></p>Arithmetic illustration only. Individual risk and transmission cannot be estimated here.</details></div>
-<p><a id="source" target="_blank" rel="noopener">Read the original source ↗</a></p>
+<p><a id="source" target="_blank" rel="noopener">Read the original source</a></p>
 <aside><small>Check your understanding</small><h3 id="quiz"></h3><button id="yes">Yes</button> <button id="no">No</button><p id="answer" aria-live="polite"></p></aside>
 <details><summary>The Common Thread</summary><p id="thread"></p><p>These comparisons help us ask questions. They cannot establish a medical effect.</p></details></article>
 <article id="audit"><small>Independent review</small><h2>What would another AI find?</h2>
@@ -165,7 +164,7 @@ const topics=[
 ['Shedding','What do swabs show?','A person can feel well and still shed virus','Shedding means virus is released at the body surface. The study below detected HSV-2 DNA on some days even in people without recognized symptoms. A detection rate is not a transmission probability.','Study of 498 people','https://pubmed.ncbi.nlm.nih.gov/21486977/'],
 ['Remission','Does benefit last?','Look at what happens after treatment','In a GEN-003 vaccine trial, one group’s shedding rate immediately after dosing was 58% of its own starting rate. This is a 42% decrease from baseline. The result alone cannot establish lasting freedom from both outbreaks and shedding.','Randomized trial · results','https://pubmed.ncbi.nlm.nih.gov/31103365/'],
 ['Eradication','Is the virus gone?','Dormant infection is hard to rule out','Standard antivirals can control symptoms while HSV remains dormant in nerve cells. A negative swab only tells us what the sample showed at that moment.','CDC treatment guidance','https://www.cdc.gov/std/treatment-guidelines/herpes.htm']];
-function focusTopic(k){let t=topics[k];[...$('nodes').children].forEach((b,i)=>b.setAttribute('aria-pressed',k===i));put('focusTitle',t[2]);put('explain',t[3]);put('ref',t[4]+' ↗');$('ref').href=t[5]}
+function focusTopic(k){let t=topics[k];[...$('nodes').children].forEach((b,i)=>b.setAttribute('aria-pressed',k===i));put('focusTitle',t[2]);put('explain',t[3]);put('ref',t[4]);$('ref').href=t[5]}
 topics.forEach((t,k)=>{let b=document.createElement('button');b.innerHTML='<b>'+t[0]+'</b><span>'+t[1]+'</span>';b.onclick=()=>focusTopic(k);$('nodes').append(b)});focusTopic(0);
 function overlap(){let a=+$('well').value,b=+$('clear').value,lo=Math.max(0,a+b-100),hi=Math.min(a,b);$('pairs').replaceChildren(...[lo,hi].map((n,k)=>{let pane=document.createElement('div'),tiles=document.createElement('div'),title=document.createElement('strong');title.textContent=(k?'Most':'Fewest')+' with both · '+n;tiles.className='tiles';tiles.setAttribute('aria-hidden','true');for(let j=0;j<100;j++){let mark=document.createElement('i');if(j<a)mark.dataset.a='';if(j<n||(j>=a&&j<a+b-n))mark.dataset.b='';tiles.append(mark)}pane.append(title,tiles);return pane}));put('nWell',a);put('nClear',b);put('range','Both outcomes · '+(lo===hi?lo:lo+' to '+hi)+' out of 100');put('why','The two counts add up to '+(a+b)+'. With only 100 people, at least '+lo+' must be in both groups. The smaller group sets the upper limit of '+hi+'.')}
 $('well').oninput=$('clear').oninput=overlap;$('reset').onclick=()=>{$('well').value=65;$('clear').value=50;overlap()};overlap();
