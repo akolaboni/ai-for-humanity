@@ -5,6 +5,11 @@ p=base.parent
 def rows(name):
  with (p/name).open() as f: return list(csv.DictReader(f))
 data=dict(studies=rows('studies.csv'),claims=rows('evidence.csv'),counts=rows('measurements.csv'),prompt=(p/'REVIEW-PROMPT.md').read_text())
+data.update(metrics=rows('metrics.csv'),activity=rows('activity.csv'))
+for row in data['metrics']:
+ for key in ['burden','prevalence']:
+  assert 0<int(row[key+'_low'])<=int(row[key])<=int(row[key+'_high'])
+assert {r['id'] for r in data['metrics']}=={r['id'] for r in data['activity']}
 data.update(first=(p/"HERPES-PROMPT.md").read_text(),second=(p/"HERPES-CHECK.md").read_text())
 for r in data['studies']:
  if r['total']: assert abs(100*int(r['count'])/int(r['total'])-float(r['percent']))<0.051

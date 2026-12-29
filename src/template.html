@@ -97,6 +97,14 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 #home~#team{border-top:1px solid var(--rule)}
 @media(max-width:850px){#home .lead{display:block}#home .lead p{margin-top:16px}#gallery{grid-template-columns:1fr 1fr;gap:28px 5%}#directory{order:3;width:100%;justify-content:space-between;padding:10px 0;gap:6px}#directory a{font-size:14px}.entry span{font-size:15px}.entry strong{font-size:clamp(18px,4.6vw,24px)}#home h2{font-size:21px}#home small{font-size:13px}}
 @media(prefers-reduced-motion:reduce){.entry svg{transition:none;transform:none!important}}
+#ordering{display:flex;align-items:center;gap:10px}
+#ordering select{padding:7px 10px;min-height:40px}
+#sortHelp{font-size:15px;color:var(--muted);margin:12px 0;max-width:80ch}
+#methods{font-size:15px;padding:12px 0;margin:6px 0;border:0}
+#methods ul{line-height:1.7;padding-left:20px}
+.entry .metric{display:block;font-size:16px;font-weight:600;margin-top:11px;font-variant-numeric:tabular-nums}
+.entry .scope{font-size:14px;margin:2px 0 9px}
+@media(max-width:520px){#ordering{gap:4px}#medicine .sectionTitle{flex-wrap:wrap;gap:10px}#ordering select{max-width:100%;font-size:14px;padding:6px 10px}#sortHelp{font-size:14px}}
 </style>
 <header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
@@ -112,7 +120,13 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <main>
 <section id="home" hidden>
 <div class="lead"><h1>What counts as recovery?</h1><p>I’m learning how to read research with a little help from AI. Pick a picture to explore the study behind it, change the view and see where the evidence ends.</p></div>
-<section id="medicine"><div class="sectionTitle"><h2>Medicine</h2><small>Four interactive studies</small></div><div id="gallery"></div></section>
+<section id="medicine"><div class="sectionTitle"><h2>Medicine</h2><div id="ordering"><label for="sort">Sort by</label><select id="sort">
+<option value="alpha">Alphabetical</option><option value="burden">Global disease burden</option><option value="prevalence">Prevalence</option><option value="rounds">Research progress</option><option value="updated">Most recently updated</option></select></div></div>
+<p id="sortHelp" role="status" hidden></p>
+<details id="methods" hidden><summary>Sources and uncertainty</summary>
+<p>These are worldwide estimates from the 2021 Global Burden of Disease study, Table 2, both sexes. Each range is a 95% uncertainty interval. The order uses the central estimates. Overlapping ranges make some comparisons uncertain.</p>
+<ul id="sources"></ul><p>These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
+<a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
 <section id="fields"><div class="sectionTitle"><h2>Other fields</h2><small>Questions to explore</small></div>
 <p>These are starting questions for future editions. Open one to see the connection with medicine.</p>
 <details><summary>Astronomy</summary><p>What can a telescope miss between observations? Start with the gaps between HSV tests, then imagine trying to catch a star changing brightness on cloudy nights.</p></details>
@@ -309,11 +323,52 @@ const previews={
  'PCOS-02':['Did ovulation return after treatment?','0 0 400 400'],
  'EVD-02':['Who survived the first 28 days?','0 20 400 400']
 };
-const topicURL=id=>{let u=new URL(location.href);u.hash='';u.search='';if(id)u.searchParams.set('topic',id);return u};
+const byId=rows=>Object.fromEntries(rows.map(r=>[r.id,r]));
+const metric=byId(data.metrics),activity=byId(data.activity);
+const captions={
+ alpha:'',
+ burden:'Most healthy years lost worldwide in 2021 first. One disability-adjusted life year (DALY) represents one healthy year lost to illness or early death.',
+ prevalence:'Most people estimated to have the condition worldwide in 2021 first. This includes existing cases, not just new diagnoses.',
+ rounds:'Most completed notebook research rounds first. Each round produced a written synthesis. This measures our work, not how close a cure is. Ties are alphabetical.',
+ updated:'Newest notebook synthesis edits first. Times are in UTC and reflect the files at the last build, not the publication dates of the studies.'
+};
+const entries=new Map(),tabsById=new Map();
+function rearrange(mode){
+ const health=mode==='burden'||mode==='prevalence';
+ const value=id=>health?+metric[id][mode]:mode==='updated'?Date.parse(activity[id].updated):mode==='rounds'?+activity[id].rounds:0;
+ const ordered=[...active].sort((a,b)=>value(b.claim_id)-value(a.claim_id)||topicName(a).localeCompare(topicName(b),'en'));
+ $('sort').value=mode;put('sortHelp',captions[mode]);$('sortHelp').hidden=mode==='alpha';$('methods').hidden=!health;$('sources').replaceChildren();
+ const num=n=>Number(n).toLocaleString('en-US');
+ for(const c of ordered){
+  const id=c.claim_id,a=entries.get(id),m=metric[id],v=value(id);
+  const detail=a.querySelector('.metric'),scope=a.querySelector('.scope');
+  detail.hidden=mode==='alpha';scope.hidden=!health;
+  if(health){
+   const unit=mode==='burden'?' DALYs':' people';
+   detail.textContent=num(v)+unit;scope.textContent=m.scope;
+   const item=document.createElement('li'),link=document.createElement('a');
+   link.href=m.source;link.textContent=m.scope;link.target='_blank';link.rel='noopener';
+   item.append(link,' · '+num(m[mode+'_low'])+' to '+num(m[mode+'_high'])+unit);$('sources').append(item)
+  }else if(mode==='rounds')detail.textContent=v+' research round'+(v===1?'':'s');
+  else if(mode==='updated')detail.textContent=new Date(v).toLocaleString('en-GB',{day:'numeric',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',timeZone:'UTC'});
+  $('gallery').append(a);$('tabs').append(tabsById.get(id));
+ }
+ for(const link of [$('start'),$('all'),...entries.values()]){
+  const url=new URL(link.href);if(mode==='alpha')url.searchParams.delete('sort');else url.searchParams.set('sort',mode);link.href=url
+ }
+}
+function currentSort(){const key=new URL(location.href).searchParams.get('sort');return Object.hasOwn(captions,key)?key:'alpha'}
+$('sort').onchange=()=>{
+ const mode=$('sort').value,url=new URL(location.href);
+ if(mode==='alpha')url.searchParams.delete('sort');else url.searchParams.set('sort',mode);
+ history.replaceState(null,'',url);rearrange(mode)
+};
+const topicURL=id=>{let u=new URL(location.href);u.hash='';u.searchParams.delete('topic');if(id)u.searchParams.set('topic',id);return u};
 const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
 const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
  .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
 function route(){
+ rearrange(currentSort());
  const c=active.find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
  $('home').hidden=$('directory').hidden=!!c;
  for(const id of ['tabs','hero','rail','study','audit'])$(id).hidden=!c;
@@ -335,7 +390,7 @@ function linkTo(a,id){
 linkTo($('start'));linkTo($('all'));
 active.forEach(c=>{
  const b=document.createElement('button');b.textContent=topicName(c);
- b.onclick=()=>go(c.claim_id);$('tabs').append(b)
+ b.onclick=()=>go(c.claim_id);tabsById.set(c.claim_id,b);$('tabs').append(b)
 });
 draw();
 // Reuse each study's initial SVG geometry so previews follow data changes.
@@ -349,7 +404,8 @@ active.forEach(c=>{
  svg.setAttribute('aria-hidden','true');svg.setAttribute('viewBox',box);
  const a=document.createElement('a'),title=document.createElement('strong'),line=document.createElement('span');
  a.className='entry';linkTo(a,id);title.textContent=topicName(c);line.textContent=question;
- a.append(svg,title,line);$('gallery').append(a)
+ const detail=document.createElement('div'),scope=document.createElement('span');detail.className='metric';scope.className='scope';
+ a.append(svg,title,detail,scope,line);entries.set(id,a);$('gallery').append(a)
 });
 window.addEventListener('popstate',route);route();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);put('copy','Copied')}catch{$('prompt').select();put('copy','Selected · press ⌘C or Ctrl+C')}};
