@@ -1,0 +1,5 @@
+claim_id,source_type,population_or_scope,source_location,observation,limitation,source
+HSV-01,Cohort,HSV-2 asymptomatic subgroup,Abstract results,519 of 5070 sampled days positive,Repeated days per person and no direct transmission estimate,https://pubmed.ncbi.nlm.nih.gov/21486977/
+CC-01,Definition,Cancer generally,NCI complete remission,Disappearance of all cancer signs does not establish cure,No colon-specific estimate,https://www.cancer.gov/publications/dictionaries/cancer-terms/def/complete-remission
+PCOS-01,WHO overview,PCOS,Overview and symptoms,Reproductive and metabolic effects,No intervention effect estimated here,https://www.who.int/news-room/fact-sheets/detail/polycystic-ovary-syndrome
+EVD-01,Cohort,Liberian survivors and contacts,Abstract results,More joint pain in survivors at enrollment,Observational comparison,https://pubmed.ncbi.nlm.nih.gov/30855742/
