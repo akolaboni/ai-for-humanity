@@ -35,3 +35,9 @@ Explore connections across fields in the [interactive notebook](index.html). Ope
 ## Contributors
 
 The human project lead sets the questions and editorial direction. OpenAI Codex coordinates the project and builds the interactive tools. The HSV persistence, cure evidence and clinical trials agents contributed separate literature reviews. The four dedicated Codex topic chats continue the research. [See each contribution](CREDITS.md).
+
+## Explore the homepage
+
+Open [index.html](index.html) in a browser to choose a study by its artwork. Each picture uses the same data as the interactive view. The other fields section collects questions for future research.
+
+To rebuild the notebook after editing the CSVs, prompts or [HTML template](src/template.html), run `python3 src/build.py` from the repository root. The script checks study totals and source links before writing the standalone HTML file.
