@@ -1,0 +1,15 @@
+# Contributors to The Curious Generalist
+
+The notebook is a collaboration between a human learner and AI research agents. Credit records the work each contributed. It does not imply professional credentials, independent replication or clinical endorsement.
+
+| Contributor | Contribution |
+| --- | --- |
+| Notebook owner · human project lead | Direction, questions, reading material, design references and decisions about publication |
+| OpenAI Codex · coordinating agent | Research coordination, source checks, synthesis, interactive map and review tools |
+| Codex · HSV persistence agent | Reviewed why infection persists and the limits of symptom-based evidence |
+| Codex · HSV cure evidence agent | Compared published approaches and separated human from animal evidence |
+| Codex · HSV trials agent | Reviewed clinical trials and differences between endpoints |
+| Codex · Herpes Cure chat | Investigated follow-up after treatment and whether published data link two outcomes in the same people |
+| Codex · Colon Cancer, PCOS and Ebola chats | Topic-specific research and handoffs for their respective projects |
+
+The Codex agents share a provider. Their separate assignments do not constitute external peer review. No clinician or independent AI review has been recorded. Add a new contributor with their actual role, date and sources when their work is incorporated. These credits apply only to this project.

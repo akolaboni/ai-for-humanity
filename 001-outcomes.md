@@ -1,5 +1,7 @@
 # What counts as recovery?
 
+> I’m not a doctor or a medical professional. I’m exploring this question out of curiosity and using AI to learn across fields. These notes are educational and may contain errors.
+
 A study can show a real benefit and still leave the biggest question unanswered. An **endpoint** is the specific outcome researchers measure. If you want to know whether a benefit lasts, ask what was measured, when, and whether treatment was still active.
 
 | Project | What the evidence says | What remains open |

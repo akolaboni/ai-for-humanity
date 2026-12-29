@@ -1,0 +1,15 @@
+claim_id,study,group,outcome,count,total,percent,source
+CC-02,FACS,Minimal follow-up,Repeat surgery aimed at cure,7,301,2.3,https://pubmed.ncbi.nlm.nih.gov/24430319/
+CC-02,FACS,CT scans,Repeat surgery aimed at cure,24,299,8.0,https://pubmed.ncbi.nlm.nih.gov/24430319/
+CC-02,FACS,CEA blood tests,Repeat surgery aimed at cure,20,300,6.7,https://pubmed.ncbi.nlm.nih.gov/24430319/
+CC-02,FACS,Both tests,Repeat surgery aimed at cure,20,302,6.6,https://pubmed.ncbi.nlm.nih.gov/24430319/
+PCOS-02,Pooled pilot trials,SPIOMET,0–1 ovulations,,,3,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+PCOS-02,Pooled pilot trials,SPIOMET,2–4 ovulations,,,35,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+PCOS-02,Pooled pilot trials,SPIOMET,5–6 ovulations,,,62,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+PCOS-02,Pooled pilot trials,Combined pill,0–1 ovulations,,,53,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+PCOS-02,Pooled pilot trials,Combined pill,2–4 ovulations,,,47,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+PCOS-02,Pooled pilot trials,Combined pill,5–6 ovulations,,,0,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+EVD-02,PALM,Ebanga,Deaths by day 28,61,174,35.1,https://pubmed.ncbi.nlm.nih.gov/31774950/
+EVD-02,PALM,ZMapp for Ebanga,Deaths by day 28,84,169,49.7,https://pubmed.ncbi.nlm.nih.gov/31774950/
+EVD-02,PALM,Inmazeb,Deaths by day 28,52,155,33.5,https://pubmed.ncbi.nlm.nih.gov/31774950/
+EVD-02,PALM,ZMapp for Inmazeb,Deaths by day 28,79,154,51.3,https://pubmed.ncbi.nlm.nih.gov/31774950/

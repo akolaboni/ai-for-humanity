@@ -1,0 +1,3 @@
+claim_id,group,participants,positive_days,sampled_days,source
+HSV-01,No recognized symptoms,88,519,5070,https://pubmed.ncbi.nlm.nih.gov/21486977/
+HSV-01,Recognized symptoms,410,4753,23683,https://pubmed.ncbi.nlm.nih.gov/21486977/
