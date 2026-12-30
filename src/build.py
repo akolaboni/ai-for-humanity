@@ -1,5 +1,5 @@
 from pathlib import Path
-import csv,json
+import csv,json,re
 base=Path(__file__).resolve().parent
 p=base.parent
 def rows(name):
@@ -41,6 +41,25 @@ for area in ['rabbit-hole','research-integrity']:
  assert sorted(collected,key=lambda r:r['claim_id'])==sorted(combined,key=lambda r:r['claim_id'])
  data['claims'].extend(combined)
 assert len({c['claim_id'] for c in data['claims']})==len(data['claims'])
+# The integrity picture counts audit entries, including checks without errors.
+data['auditArt']={}
+index=(p/'research-integrity/audit-index.md').read_text()
+for key,slug in [('RIC','colon-cancer'),('RIE','ebola'),('RIH','herpes'),('RIP','pcos'),('RIA','notebook')]:
+ folder=p/'medicine'/slug if key!='RIA' else p/'research-integrity/notebook'
+ text=(folder/'corrections.md').read_text()
+ items=[]
+ for code,title,target in re.findall(r'^- \[([A-Z]\d+) · (.*?)\]\((.*?)\)',index,re.M):
+  if (p/'research-integrity'/target).resolve()!=(folder/'corrections.md').resolve(): continue
+  if key=='RIA':
+   body=text.split(code+' · ')[1].split(' A0')[0].split('\n')[0]
+  else:
+   body=text.split('### '+code+' · ')[1].split('\n\n')[1].strip()
+  detail,_,source=body.partition(' [Source](')
+  items.append(dict(ref=code,title=title,body=detail,source=source.removesuffix(')')))
+ assert items
+ data['auditArt'][key]=items
+ids=[r['ref'] for group in data['auditArt'].values() for r in group]
+assert len(set(ids))==len(ids)==index.count('- [')
 # SVG groups use explicit keys, independent of CSV row order.
 def ordered(records,keys,fields):
  lookup={tuple(row[k] for k in fields):row for row in records}

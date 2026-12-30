@@ -140,6 +140,33 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .collection strong{width:100%;font-size:15px}
 .collection a{font-size:16px}
 #libraryName{display:block;font-size:19px;font-weight:600;color:var(--ink)}
+.artLead{display:grid;grid-template-columns:1fr 1.12fr;gap:5%;align-items:center;padding:24px 0 40px}
+.artLead svg{display:block;width:100%;overflow:visible}
+.artLead p{color:var(--muted);max-width:49ch}
+.artLead .collection{display:grid;gap:0;margin:20px 0}
+.artLead .collection a{display:flex;align-items:center;gap:10px;border-top:1px solid var(--rule);color:inherit;text-decoration:none;padding:9px 0}
+.artLead .collection a:before{content:'';width:11px;height:11px;background:var(--swatch);flex-shrink:0}
+.artLead .collection a:hover,.artLead .collection a:focus-visible{text-decoration:underline}
+.artLead .collection a span{margin-left:auto;color:var(--muted);font-size:14px;white-space:nowrap}
+.artLead .collection a[aria-current=true]{font-weight:650}
+.artLead .collection a:last-child{border-bottom:1px solid var(--rule)}
+.artLead figure{margin:0;min-width:0}
+.artLead svg g[role=button]{cursor:pointer;transition:opacity .2s}
+.artLead svg g[role=button]:focus-visible{outline:none}
+.artLead svg g[role=button]:focus-visible .edge,.artLead svg g[aria-pressed=true] .edge{stroke:var(--ink);stroke-width:2.1}
+.artLead svg:hover g[role=button]:not(:hover){opacity:.55}
+.artLead svg g[role=button]:hover .edge{stroke:var(--ink)}
+.artLead figcaption{margin-top:10px;font-size:15px;line-height:1.42}
+.artLead figcaption p{font-size:15px;margin:6px 0 10px;max-width:none}
+.artLead .browse{display:flex;align-items:center;gap:8px;margin-bottom:10px}
+.browse button{font-size:14px;min-height:38px;padding:6px 10px}
+.browse small{margin-right:auto;font-variant-numeric:tabular-nums}
+.artLead summary{font-weight:600}
+.artLead .selectedEntry{min-height:115px}
+#integrity .artLead{grid-template-columns:1fr 1.16fr}
+.artLead .noteKey{font-size:14px;margin:10px 0 0}
+@media(max-width:850px){.artLead,#integrity .artLead{grid-template-columns:1fr;gap:12px;padding:12px 0 30px}.artLead svg{max-width:520px;margin:auto}.artLead .collection a{font-size:15px}.artLead .selectedEntry{min-height:0}.artLead figcaption{margin:8px 0}.artLead .browse{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){.artLead svg g{transition:none}}
 </style>
 <header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
@@ -163,9 +190,14 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <ul id="sources"></ul><p>The IHME source sheets are 441 (colorectal), 843 (Ebola), 398 (genital HSV-2) and 605 (PCOS). Some links may show an access page. These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
 <section id="rabbit" class="notebook">
-<small>Questions from outside the notebook</small>
-<h2>The Rabbit Hole</h2><div class="collection" id="rabbit-hole"></div>
-<p>A post, a conversation or a surprising number can start an investigation. Open a question to see where it led.</p>
+<div class="artLead">
+<div><small>Questions from outside the notebook</small><h2>The Rabbit Hole</h2><p>Follow a question into the research. Each coloured band is one finding. Bands sharing a colour belong to the same investigation.</p>
+<div class="collection" id="rabbit-hole"></div><p class="noteKey">Select a band to read a finding, or open an investigation.</p></div>
+<figure id="rabbit-hole-plate">
+<svg viewBox="0 0 560 410" role="group" aria-label="The Rabbit Hole · Select a finding with the arrow keys"></svg>
+<figcaption><div class="browse"><small></small><button aria-label="Previous finding">Previous</button><button aria-label="Next finding">Next</button></div>
+<div class="selectedEntry" aria-live="polite"></div></figcaption></figure></div>
+
 <details open><summary>What can a computer catch in published research?</summary>
 <p>We compared 15 oxygen readings in a <a href="https://zenodo.org/records/17702665">running study’s workbook</a> with a number sequence described by <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight</a>. All 15 matched in order to within 0.00000000000001 litres per minute. That is a reason to ask how the column was made. It cannot identify who made it or why.</p>
 <p>A <a href="https://www.bmj.com/content/392/bmj-2025-087581">different screen of cancer papers</a> flagged 9.87% of the selected articles for textual similarity to examples of manufactured papers. That percentage measures similarity. It does not tell us how many papers were fraudulent.</p>
@@ -188,9 +220,14 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 </details>
 </section>
 <section id="integrity" class="notebook">
-<small>Evidence and corrections</small>
-<h2>Research Integrity</h2><div class="collection" id="research-integrity"></div>
-<p>Here’s what we checked, what we changed and what still needs an answer. On 30 December 2026 we completed targeted checks across 27 research rounds and screened 210 indexed records. The four chart datasets held up. We corrected labels and still have open questions. We did not verify every claim or inspect patient records. These are AI-assisted checks, with no independent expert sign-off.</p>
+<div class="artLead">
+<div><small>Evidence and corrections</small><h2>Research Integrity</h2><p>Each sheet is one audit entry. Tall stacks mean more items were reviewed, including corrections, checks that held up and open questions.</p>
+<div class="collection" id="research-integrity"></div><p class="noteKey">Pick a sheet to inspect the record, or open an audit.</p></div>
+<figure id="research-integrity-plate">
+<svg viewBox="0 0 560 410" role="group" aria-label="Research Integrity · Select a entry with the arrow keys"></svg>
+<figcaption><div class="browse"><small></small><button aria-label="Previous entry">Previous</button><button aria-label="Next entry">Next</button></div>
+<div class="selectedEntry" aria-live="polite"></div></figcaption></figure></div>
+<p class="sub">30 December 2026 · We checked selected claims across 27 research rounds and screened 210 indexed records. All four chart datasets held up. This AI-assisted review did not inspect patient records or receive independent expert sign-off.</p>
 <div id="checks" role="group" aria-label="Filter audit entries"></div>
 <p id="visibleChecks" role="status"></p>
 <div id="log">
@@ -488,17 +525,87 @@ const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
 const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
  .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
 const special=[];
-for(const area of ['rabbit-hole','research-integrity']){
- const group=$(area),heading=document.createElement('strong');
- heading.textContent='Explore findings and review the evidence';
- group.append(heading);
- for(const [code,lib] of Object.entries(data.library)){
-  if(lib.area!==area)continue;
-  const item=data.claims.find(c=>c.claim_id===code+'-R01');
-  special.push(item);
-  const a=document.createElement('a');a.textContent=lib.name;linkTo(a,item.claim_id);group.append(a)
+// Draw only from the published claim register and the dated audit index.
+const plates=[
+ {id:'rabbit-hole',codes:['RNG','CHIRO','LOAD'],colors:['#5333b6','#ea552a','#008d87'],unit:'finding',label:'Investigations'},
+ {id:'research-integrity',codes:['RIC','RIE','RIH','RIP','RIA'],colors:['#355cbf','#087c72','#e35b2c','#b12668','#927019'],unit:'entry',label:'Audit entries'}
+];
+function buildPlate({id,codes,colors}){
+ const tunnel=id==='rabbit-hole',container=$(id),figure=$(id+'-plate');
+ const svg=figure.querySelector('svg'),caption=figure.querySelector('.selectedEntry');
+ const records=[],links=[],marks=[];
+ codes.forEach((code,k)=>{
+  const lib=data.library[code],a=document.createElement('a'),count=document.createElement('span');
+  const claims=data.claims.filter(c=>c.claim_id.startsWith(code+'-'));
+  const items=tunnel?claims.map(c=>({title:c.population_or_scope,body:c.observation,limit:c.limitation,source:c.source,ref:c.claim_id})):data.auditArt[code];
+  special.push(claims[0]);
+  a.textContent=lib.name;linkTo(a,claims[0].claim_id);a.style.setProperty('--swatch',colors[k]);
+  count.textContent=items.length+(tunnel?' findings':' entries');a.append(count);container.append(a);links.push(a);
+  items.forEach((item,j)=>records.push({...item,k,j,code,color:colors[k]}))
+ });
+ const navigation=figure.querySelector('.browse'),status=navigation.querySelector('small');
+ let selected=-1;
+ function choose(n){
+  selected=(n+records.length)%records.length;
+  const item=records[selected];
+  marks.forEach((g,i)=>{g.setAttribute('aria-pressed',i===selected);g.setAttribute('tabindex',i===selected?'0':'-1')});
+  links.forEach((a,k)=>a.setAttribute('aria-current',item.k===k));
+  status.textContent=(selected+1)+' / '+records.length+' · '+item.ref;
+  const title=document.createElement('strong'),note=document.createElement('p'),source=document.createElement('a');
+  title.textContent=item.title;note.textContent=item.body+(item.limit?' '+item.limit:'');caption.replaceChildren(title,note);
+  if(item.source){source.href=item.source;source.target='_blank';source.rel='noopener';source.textContent='Check the source';caption.append(source)}
  }
+ function group(i){
+  const item=records[i],g=mark('g',{role:'button','aria-label':item.ref+' · '+item.title},svg);
+  g.onclick=()=>choose(i);
+  g.onkeydown=e=>{
+   const step={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1,' ':0,Enter:0}[e.key];
+   if(step===undefined)return;
+   e.preventDefault();choose(i+step);marks[selected].focus({preventScroll:true})
+  };
+  marks[i]=g;return g
+ }
+ function contour(t){
+  let path='';
+  for(let p=0;p<=180;p++){
+   const a=p*Math.PI/90,wiggle=1+.086*Math.sin(3*a+2.8*t)+.052*Math.cos(2*a-2.7*t)+.025*Math.cos(5*a+2*t);
+   const x=280+41*t+Math.cos(a)*(238-208*t)*wiggle,y=206-30*t+Math.sin(a)*(176-154*t)*wiggle;
+   path+=(p?'L':'M')+x.toFixed(1)+' '+y.toFixed(1)
+  }
+  return path+'Z'
+ }
+ if(tunnel){
+  records.forEach((item,i)=>{
+   const g=group(i),t=i/records.length;
+   const curve=contour(t);
+   mark('path',{d:curve,fill:'var(--bg)',stroke:'none'},g);
+   for(let j=0;j<5;j++)mark('path',{d:j?contour(t+j*.016):curve,fill:'none',stroke:item.color,'stroke-width':j?1.1:2.8,opacity:j?1-j*.12:1},g);
+   mark('path',{d:curve,class:'edge',fill:'none',stroke:'transparent'},g)
+  });
+  mark('path',{d:contour(1),fill:'var(--bg)','pointer-events':'none'},svg)
+ }else{
+  const max=Math.max(...codes.map(code=>data.auditArt[code].length)),dy=244/max;
+  codes.forEach((code,k)=>{
+   const x=62+k*109,n=data.auditArt[code].length;
+   records.forEach((r,i)=>{
+    if(r.code!==code)return;
+    const y=325-r.j*dy,g=group(i);
+    const path='M'+(x-49)+' '+y+'l49 -23 49 23 -49 23Z';
+    mark('path',{d:path,fill:r.color,stroke:'var(--bg)','stroke-width':1.5},g);
+    mark('path',{d:'M'+(x-48)+' '+y+'l48 -22 0 44Z',fill:'white',opacity:.24},g);
+    mark('path',{d:'M'+(x-48)+' '+y+'l48 22 48 -22',fill:'none',stroke:'var(--bg)','stroke-width':2},g);
+    mark('path',{d:path,class:'edge',fill:'none',stroke:'transparent'},g);
+   });
+   const attrs={'text-anchor':'middle',fill:'var(--ink)','font-weight':600,x};
+   mark('text',{...attrs,y:325-(n-1)*dy-37,'font-size':30},svg,String(n));
+   mark('text',{...attrs,y:382,'font-size':17},svg,['Colon','Ebola','Herpes','PCOS','Notebook'][k])
+  })
+ }
+ const [previous,next]=navigation.querySelectorAll('button');
+ previous.onclick=()=>choose(selected-1);next.onclick=()=>choose(selected+1);
+ choose(0)
 }
+plates.forEach(buildPlate);
 function route(){
  rearrange(currentSort());
  const c=[...active,...special].find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
