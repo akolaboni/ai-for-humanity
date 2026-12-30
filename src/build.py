@@ -17,6 +17,29 @@ for code,slug in [('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS'
  assert claims==[r for r in data['claims'] if r['claim_id'].startswith(code+'-')]
  assert sum('-R' in r['claim_id'] for r in claims)==int(next(a['rounds'] for a in data['activity'] if a['id'].startswith(code+'-')))
  data['library'][code]={'slug':slug,'first':(folder/'research-prompt.md').read_text(),'second':(folder/'verification-prompt.md').read_text(),'question':(folder/'open-questions.md').read_text().splitlines()[2],'corrections':(folder/'corrections.md').read_text()}
+# Each top-level library keeps its own source register and stable review IDs.
+for area in ['rabbit-hole','research-integrity']:
+ combined=rows(area+'/evidence.csv')
+ collected=[]
+ for folder in sorted((p/area).iterdir()):
+  if not folder.is_dir(): continue
+  claims=rows(folder/'evidence.csv')
+  code=claims[0]['claim_id'].split('-')[0]
+  assert code not in data['library']
+  read=lambda name:(folder/(name+'.md')).read_text()
+  lib=dict(area=area,slug=folder.name,name=read('README').splitlines()[0].removeprefix('# '),
+           first=read('research-prompt'),second=read('verification-prompt'),
+           question=read('open-questions').splitlines()[2],corrections=read('corrections'))
+  for i,r in enumerate(claims,1):
+   assert r['claim_id']==f'{code}-R{i:02}'
+   finding=read(f'findings/round-{i:02}')
+   assert r['claim_id'] in lib['second'] and r['observation'] not in lib['first']
+   for k in ['observation','limitation','source']:
+    assert r[k] in finding and r[k] in lib['second']
+  data['library'][code]=lib
+  collected.extend(claims)
+ assert sorted(collected,key=lambda r:r['claim_id'])==sorted(combined,key=lambda r:r['claim_id'])
+ data['claims'].extend(combined)
 assert len({c['claim_id'] for c in data['claims']})==len(data['claims'])
 # SVG groups use explicit keys, independent of CSV row order.
 def ordered(records,keys,fields):

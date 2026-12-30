@@ -136,6 +136,10 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .ticks{display:flex;justify-content:space-between;padding:0 6px;font-size:14px}
 #against{display:block;margin-top:8px}#loadTabs button{margin-bottom:6px}
 #artControl button{overflow-wrap:anywhere}
+.collection{display:flex;flex-wrap:wrap;gap:8px 22px;margin:18px 0 24px}
+.collection strong{width:100%;font-size:15px}
+.collection a{font-size:16px}
+#libraryName{display:block;font-size:19px;font-weight:600;color:var(--ink)}
 </style>
 <header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
@@ -147,7 +151,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <div class="figure" id="artOther" hidden><svg viewBox="0 0 400 400" id="drawing" role="img" aria-labelledby="artNote"></svg>
 <p id="artNote" aria-live="polite"></p><button id="transform"></button></div></div>
 </div></header>
-<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">Home</a><a href="#map" id="maplink">Evidence map</a><a href="#study">Study explorer</a><a href="#library">Findings</a><a href="#audit">AI reviews</a><a href="#team">Contributors</a></div></div>
+<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">Home</a><a href="#map" id="maplink">Evidence map</a><a class="studyLink" href="#study">Study explorer</a><a href="#library">Findings</a><a href="#audit">AI reviews</a><a href="#team">Contributors</a></div></div>
 <main>
 <section id="home" hidden>
 <div class="lead"><h1>What counts as recovery?</h1><p>I’m learning how to read research with a little help from AI. Pick a picture to explore the study behind it, change the view and see where the evidence ends.</p></div>
@@ -160,7 +164,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
 <section id="rabbit" class="notebook">
 <small>Questions from outside the notebook</small>
-<h2>The Rabbit Hole</h2>
+<h2>The Rabbit Hole</h2><div class="collection" id="rabbit-hole"></div>
 <p>A post, a conversation or a surprising number can start an investigation. Open a question to see where it led.</p>
 <details open><summary>What can a computer catch in published research?</summary>
 <p>We compared 15 oxygen readings in a <a href="https://zenodo.org/records/17702665">running study’s workbook</a> with a number sequence described by <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight</a>. All 15 matched in order to within 0.00000000000001 litres per minute. That is a reason to ask how the column was made. It cannot identify who made it or why.</p>
@@ -185,7 +189,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 </section>
 <section id="integrity" class="notebook">
 <small>Evidence and corrections</small>
-<h2>Research Integrity</h2>
+<h2>Research Integrity</h2><div class="collection" id="research-integrity"></div>
 <p>Here’s what we checked, what we changed and what still needs an answer. On 30 December 2026 we completed targeted checks across 27 research rounds and screened 210 indexed records. The four chart datasets held up. We corrected labels and still have open questions. We did not verify every claim or inspect patient records. These are AI-assisted checks, with no independent expert sign-off.</p>
 <div id="checks" role="group" aria-label="Filter audit entries"></div>
 <p id="visibleChecks" role="status"></p>
@@ -244,11 +248,11 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p><a id="source" target="_blank" rel="noopener">Read the original source</a></p>
 <aside><small>Check your understanding</small><h3 id="quiz"></h3><button id="yes">Yes</button> <button id="no">No</button><p id="answer" aria-live="polite"></p></aside>
 <details><summary>The Common Thread</summary><p id="thread"></p><p>These comparisons help us ask questions. They cannot establish a medical effect.</p></details></article>
-<article id="library"><small>Medicine library</small><h2 id="roundTitle"></h2><p id="nextQuestion"></p><div id="roundList"></div><details><summary>Corrections and qualifications</summary><div id="topicNotes"></div></details><p><a id="topicCSV" download>Download this topic’s evidence</a></p></article>
+<article id="library"><small id="libraryName">Medicine library</small><h2 id="roundTitle"></h2><p id="nextQuestion"></p><div id="roundList"></div><details><summary>Corrections and qualifications</summary><div id="topicNotes"></div></details><p><a id="topicCSV" download>Download this topic’s evidence</a></p></article>
 <article id="audit"><small>Independent review</small><h2>What would another AI find?</h2>
 <p>Choose any model. Start a fresh chat and paste the prompt below. Save its first answer before you show it our findings. Nothing is sent automatically.</p>
 <div id="steps"><button id="first">1 · Research independently</button> <button id="second">2 · Check our claims</button><p id="hint"></p></div>
-<textarea id="prompt" aria-label="Research prompt" readonly></textarea><button class="solid" id="copy">Copy prompt</button> <a href="evidence.csv" download>Evidence CSV</a> · <a id="numbers" href="measurements.csv" download>Counts CSV</a>
+<textarea id="prompt" aria-label="Research prompt" readonly></textarea><button class="solid" id="copy">Copy prompt</button> <a id="areaCSV" href="evidence.csv" download>Evidence CSV</a> · <a id="numbers" href="measurements.csv" download>Counts CSV</a>
 <h3>Compare reviews</h3><label for="claimChoice">Choose a claim</label> <select id="claimChoice"></select><p id="claimLimit" class="sub"></p><p>Paste the JSON list from a verification reply or a saved download. A single object must match the selected claim. Save independent first answers separately. Compare sources and reasoning. Several models citing one paper still give you one study.</p>
 <textarea id="response" aria-label="Review JSON" placeholder="Paste a single review or a downloaded JSON list"></textarea><button id="add">Add review</button> <button id="save">Download reviews</button>
 <p id="notice" role="status"></p><small>Notebook observation</small><p id="original"></p><h3>Review library · <span id="total">0</span> across all topics</h3><label for="filter">Filter selected claim by model</label> <select id="filter"></select><p id="summary" class="sub"></p><div id="reviews"></div><p>Reviews stay in this tab until reload. Download to keep them. No independent professional review yet.</p></article>
@@ -281,8 +285,11 @@ $('theme').onclick=()=>put('theme',document.documentElement.classList.toggle('da
 function loadLibrary(c){
  const key=c.claim_id.split('-')[0],lib=data.library[key],rows=data.claims.filter(r=>r.claim_id.startsWith(key+'-'));
  const rounds=rows.filter(r=>r.claim_id.includes('-R'));
- put('roundTitle',rounds.length+' rounds of research');put('nextQuestion',lib.question);
- $('topicCSV').href='medicine/'+lib.slug+'/evidence.csv';
+ put('libraryName',lib.area?(lib.area==='rabbit-hole'?'The Rabbit Hole':'Research Integrity'):'Medicine library');
+ put('roundTitle',lib.area?lib.name:rounds.length+' rounds of research');
+ $('areaCSV').href=lib.area?lib.area+'/evidence.csv':'evidence.csv';
+ $('numbers').hidden=!!lib.area;put('nextQuestion',lib.question);
+ $('topicCSV').href=(lib.area||'medicine')+'/'+lib.slug+'/evidence.csv';
  $('roundList').replaceChildren(...rounds.map((r,i)=>{
   const d=document.createElement('details'),title=document.createElement('summary'),fact=document.createElement('p'),limit=document.createElement('p'),a=document.createElement('a');
   title.textContent=(i+1)+' · '+r.population_or_scope;fact.textContent=r.observation;limit.textContent=r.limitation;limit.className='sub';a.href=r.source;a.textContent='Check the source';d.append(title,fact,limit,a);return d
@@ -480,20 +487,39 @@ const topicURL=id=>{let u=new URL(location.href);u.hash='';u.searchParams.delete
 const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
 const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
  .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
+const special=[];
+for(const area of ['rabbit-hole','research-integrity']){
+ const group=$(area),heading=document.createElement('strong');
+ heading.textContent='Explore findings and review the evidence';
+ group.append(heading);
+ for(const [code,lib] of Object.entries(data.library)){
+  if(lib.area!==area)continue;
+  const item=data.claims.find(c=>c.claim_id===code+'-R01');
+  special.push(item);
+  const a=document.createElement('a');a.textContent=lib.name;linkTo(a,item.claim_id);group.append(a)
+ }
+}
 function route(){
  rearrange(currentSort());
- const c=active.find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
+ const c=[...active,...special].find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
+ const lib=c&&data.library[c.claim_id.split('-')[0]],extra=!!lib?.area;
+ document.querySelector('a[href="#study"].studyLink').hidden=extra;
+ $('all').textContent=extra?'All collections':'Home';
  $('home').hidden=$('directory').hidden=!!c;
  for(const id of ['tabs','hero','rail','study','library','audit'])$(id).hidden=!c;
  $('map').hidden=!c;
- if(c)select(c);
- document.title='The Curious Generalist'+(c?' · '+topicName(c):'');
+ $('hero').hidden=$('study').hidden=$('tabs').hidden=!c||extra;
+ if(extra){
+  current=c;$('map').hidden=$('maplink').hidden=true;
+  loadLibrary(c);show();
+ }else if(c)select(c);
+ document.title='The Curious Generalist'+(c?' · '+(extra?lib.name:topicName(c)):'');
 }
 function go(id){
  const url=topicURL(id);
  try{history.pushState(null,'',url)}catch(error){location.assign(url);return}
  route();window.scrollTo(0,0);
- const heading=id?$('headline'):$('home').querySelector('h1');
+ const heading=id?($('hero').hidden?$('roundTitle'):$('headline')):$('home').querySelector('h1');
  heading.tabIndex=-1;heading.focus({preventScroll:true})
 }
 function linkTo(a,id){

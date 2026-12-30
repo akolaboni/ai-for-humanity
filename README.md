@@ -52,3 +52,10 @@ Read the [four topic collections](medicine/README.md) or explore the **Findings*
 - [PCOS and related questions](medicine/pcos/README.md) · 5 rounds
 
 [Release changes](CHANGELOG.md) · [How we checked the evidence](METHODS.md)
+
+## Investigations and audits
+
+- [The Rabbit Hole](rabbit-hole/README.md) follows questions about automated research checks, chiropractic claims and carrying loads on the head.
+- [Research Integrity](research-integrity/README.md) traces corrections and unresolved questions across the four medical projects and the notebook as a whole.
+
+Each collection includes source-linked findings, a CSV, open questions, qualifications and separate research and verification prompts. The two libraries have their own registers. An audit of an existing study does not add a second study to the evidence.

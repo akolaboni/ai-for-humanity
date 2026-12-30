@@ -9,3 +9,7 @@
 - A02 · Added scope, access notes and identifiers for global estimates.
 - A03 · Replaced root herpes files with two prompts per topic. Added per-claim comparisons and separate first-pass instructions.
 - A04 · Kept numerical descriptions, labeled controls and keyboard navigation. Full independent accessibility testing remains open.
+
+## Collection update
+
+Added three [Rabbit Hole investigations](rabbit-hole/README.md) and five [Research Integrity collections](research-integrity/README.md). The site now supports independent research, verification and per-claim review imports for both. Existing medical claim IDs and plotted values are unchanged.

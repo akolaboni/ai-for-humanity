@@ -25,3 +25,7 @@ The 27 round summaries reflect selected claims from the corresponding working no
 The current activity snapshot counts written syntheses by project. Related breast cancer work is identified separately within the PCOS project. The [older snapshot](history/activity-2026-12-29.csv) records 20 rounds. Report edit times are in UTC. The four topic CSVs are subsets of the master evidence file. Round IDs identify questions and may point to the same paper as chart IDs. Count studies by their underlying participants, never by row count.
 
 Each independent prompt asks for a first answer before revealing our observations. The second prompt requires one verdict per evidence ID. Save the first response separately. The notebook accepts known IDs and filters reviews by exact ID. Legacy combined verdicts cannot be split reliably. Recheck each underlying claim before counting them as evidence.
+
+## Investigation and audit libraries
+
+The [Rabbit Hole register](rabbit-hole/evidence.csv) uses RNG, CHIRO and LOAD identifiers. The [integrity register](research-integrity/evidence.csv) uses RIC, RIE, RIH, RIP and RIA identifiers. These are curated summaries. The dated [screening table](research-integrity/screened-papers.csv) records the six-paper comparison only. It does not represent the full 210-record audit. Research prompts omit the notebook conclusions, while verification prompts include them. Readers can inspect limits and review each claim separately.

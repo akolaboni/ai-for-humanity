@@ -1,0 +1,3 @@
+claim_id,source_type,population_or_scope,source_location,observation,limitation,source
+RIC-R01,Audit,Who does a strand represent?,Source linked in finding,"24 of 299 CT-group participants underwent surgery aimed at cure, compared with 7 of 301 under minimal follow-up.",The counts refer to people. They do not establish how many were cured.,https://pubmed.ncbi.nlm.nih.gov/24430319/
+RIC-R02,Audit,How precise is that comparison?,Source linked in finding,"The difference was 5.7 percentage points, with a 95% interval of 2.2 to 9.5.",The outcome was surgery with curative intent in a mixed colorectal population.,https://pubmed.ncbi.nlm.nih.gov/24430319/
