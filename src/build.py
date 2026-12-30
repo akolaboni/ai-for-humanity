@@ -17,6 +17,15 @@ for code,slug in [('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS'
  assert claims==[r for r in data['claims'] if r['claim_id'].startswith(code+'-')]
  assert sum('-R' in r['claim_id'] for r in claims)==int(next(a['rounds'] for a in data['activity'] if a['id'].startswith(code+'-')))
  data['library'][code]={'slug':slug,'first':(folder/'research-prompt.md').read_text(),'second':(folder/'verification-prompt.md').read_text(),'question':(folder/'open-questions.md').read_text().splitlines()[2],'corrections':(folder/'corrections.md').read_text()}
+# The atlas also uses the notebook's claim review and import controls.
+food=p/'food-atlas'
+atlas=dict(map=json.loads((food/'regions.json').read_text()),fish=rows('food-atlas/fish.csv'),evidence=rows('food-atlas/evidence.csv'),summary=(food/'findings/accra.md').read_text().strip(),first=(food/'research-prompt.md').read_text(),check=(food/'verification-prompt.md').read_text())
+assert len(atlas['map'])==16 and len(atlas['fish'])==10
+assert all(r['bap_mean']=='ND' or float(r['bap_mean'])<=float(r['pah4_mean']) for r in atlas['fish'])
+assert all(r['claim_id'] in atlas['check'] for r in atlas['evidence'])
+(food/'index.html').write_text((base/'atlas.html').read_text().replace('ATLAS_DATA',json.dumps(atlas).replace('<',r'\u003c')))
+data['claims'].extend(atlas['evidence'])
+data['library']['GHA']=dict(area='food-atlas',slug='',name='Ghanaian Food Atlas',first=atlas['first'],second=atlas['check'],question=(food/'open-questions.md').read_text().splitlines()[2].removeprefix('- '),corrections='### Interpretation limits\n\n'+(food/'corrections.md').read_text().split('\n\n')[1])
 # Each top-level library keeps its own source register and stable review IDs.
 for area in ['rabbit-hole','research-integrity']:
  combined=rows(area+'/evidence.csv')

@@ -1,0 +1,187 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ghanaian Food Atlas · The Curious Generalist</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+:root{--bg:#fff;--ink:#131715;--mute:#4c5851;--rule:#d3dcd5;--green:#086948;--ochre:#d79717;--paper:#f6f8f3;--dark:#bc441f;--dots:#aabeb0;color-scheme:light}
+:root.dark{--bg:#101614;--ink:#f7f8ee;--mute:#c1cec5;--rule:#43534b;--green:#75dbab;--paper:#1a2420;--dark:#ff9378;--dots:#576b60;color-scheme:dark}
+body{max-width:1210px;margin:auto;padding:0 4% 40px;font:17px/1.55 "Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+header,nav,.row,.filters{display:flex;align-items:center;gap:10px 22px;flex-wrap:wrap}header,.row{justify-content:space-between}
+header{padding:15px 0;border-bottom:1px solid var(--ink);font-size:15px}a{color:var(--green);text-underline-offset:4px}header a{text-decoration:none;color:inherit}header a:hover{text-decoration:underline}
+.brand{font-size:23px;letter-spacing:-.05em;font-weight:700}button,select{color:inherit;background:var(--bg);border:1px solid var(--rule);line-height:1.35;font-weight:500;font-family:inherit;font-size:15px;padding:10px 13px;min-height:43px;cursor:pointer;border-radius:4px;max-width:100%}
+button:hover,select:hover{border-color:var(--ink)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid var(--ochre);outline-offset:4px}
+h1,h2,h3{line-height:1.04;font-weight:600;letter-spacing:-.052em;margin:12px 0 20px;text-wrap:balance}
+h1{font-size:clamp(52px,6.6vw,88px)}h2{font-size:clamp(35px,4.3vw,54px)}h3{font-size:26px;letter-spacing:-.035em}
+p{max-width:64ch;margin:10px 0 17px}small,.muted,figcaption,footer{color:var(--mute);font-size:15px}
+.tag{color:var(--green);font-size:15px;font-weight:600}label{font-weight:600;font-size:15px}
+.hero,.split{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:center}.hero{padding:42px 0}.intro{font-size:20px;color:var(--mute)}
+section{border-top:1px solid var(--ink);padding:48px 0;scroll-margin:12px}
+#cities{margin-top:24px}#cities button{display:flex;align-items:center;width:100%;gap:12px;text-align:left;border:none;border-top:1px solid var(--rule);border-radius:0;padding:13px 6px;background:none;color:var(--ink)}
+#cities button:last-child{border-bottom:1px solid var(--rule)}
+#cities button span{width:10px;height:10px;background:var(--dots);border-radius:50%}#cities button[aria-pressed=true] span{background:var(--dark)}
+#cities button[aria-pressed=true] b,#cities button:hover b{color:var(--green);text-decoration:underline;text-underline-offset:3px}#cities b{font-size:18px}#cities small{margin-left:auto;text-align:right}
+figure{margin:0}svg{display:block;max-width:100%;width:100%;overflow:visible}
+#country{max-height:480px;margin:auto}
+#borders path{stroke:var(--bg);stroke-width:1.5;fill:url(#field)}
+#country .site{cursor:pointer;fill:url(#study)}
+#country .chosen,#country .site:hover{fill:var(--green)}
+#country text{font-size:18px;font-weight:600;paint-order:stroke;stroke:var(--bg);stroke-width:6;stroke-linejoin:round;fill:var(--ink)}
+#country g[data-city]{cursor:pointer}#country g[data-city]:hover text{text-decoration:underline}
+#country figcaption,.geo{text-align:center}
+.filters{gap:7px;margin:15px 0 22px}#picker{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#result{padding:18px 0 4px;min-height:145px}#result p{font-size:16px;margin:6px 0 10px}
+#result strong{font-size:21px;letter-spacing:-.03em}
+#viewStudy{padding:0;min-height:25px;color:var(--green);text-decoration:underline;text-underline-offset:4px;border:none}
+#maizePlot{max-width:360px;margin:auto}.big{font-size:65px;line-height:1.1;letter-spacing:-.055em;font-weight:650}
+#summary{font-size:18px;max-width:68ch}summary{font-size:18px;font-weight:600;cursor:pointer;padding:14px 0}details{border-top:1px solid var(--rule);margin-top:20px}
+figcaption{max-width:54ch;margin:8px auto}#cornCaption{text-align:center}
+#process{display:grid;grid-template-columns:1fr 1fr;gap:6%;align-items:start}#process h2{font-size:34px}
+.strip{display:flex;gap:3px;align-items:center;margin:14px 0}.strip i{flex:1;height:36px;background:var(--rule);transform:skew(-9deg)}.strip i.on{background:var(--green)}
+#fish{margin:22px 0 14px}#fish .row{font-size:16px;gap:5px;border-bottom:1px solid var(--rule);padding:8px 0}
+.fishTrack{width:100%;position:relative;height:30px}.fishTrack i{position:absolute;background:repeating-linear-gradient(115deg,var(--green) 0 3px,transparent 3px 5px);height:100%;left:0}
+.fishTrack b{position:absolute;height:100%;border-left:2px solid var(--dark)}
+.fishTrack b:after{content:"";width:5px;height:5px;background:var(--dark);border-radius:50%;position:absolute;top:-1px;left:-3.5px}
+output{font-variant-numeric:tabular-nums}#compare{font-size:18px;max-width:65ch}#compare strong{color:var(--green)}
+#fishHeading{display:grid;grid-template-columns:1.3fr 1fr;gap:6%}
+#units{font-size:15px;color:var(--mute)}input{accent-color:var(--green)}#dose{font-size:24px;letter-spacing:-.03em}
+#plateText{border-left:3px solid var(--ochre);padding-left:18px}#plateText:focus{outline:0}
+#refs li{margin-bottom:10px}footer{padding-top:20px;border-top:1px solid var(--ink)}
+@media(max-width:820px){.hero,.split,#process,#fishHeading{grid-template-columns:1fr;gap:24px}.hero,section{padding:28px 0}#country{max-height:395px}nav{order:3;flex-basis:100%}#result{min-height:0}h1{font-size:56px}.intro{font-size:18px}#maizePlot{max-width:295px}}
+@media(max-width:500px){body{font-size:16px;padding-inline:5%}.brand{font-size:20px}header{gap:10px}nav{gap:13px;font-size:14px}button,select{font-size:14px;padding-inline:9px}#cities small{max-width:60%;font-size:14px}.hero{gap:6px}#country{max-height:360px}#picker select{width:100%}.row{gap:5px}#fish .row{font-size:14px}h1{font-size:48px}}
+</style>
+<header><a href="../index.html" class="brand">The Curious Generalist</a><nav><a href="#places">Map</a><a href="#grains">Aflatoxins</a><a href="#smoke">Smoked fish</a><a href="#dishes">Dishes</a><a href="#sources">Sources</a></nav><button id="theme">Dark mode</button></header>
+<main>
+<div class="hero" id="places">
+<div><span class="tag">Food &amp; cancer · Ghana / 01</span>
+<h1>Ghanaian<br>Food Atlas</h1>
+<p class="intro">What can a bag of maize or a piece of smoked fish tell us about exposure to contaminants? Pick a place to follow the evidence.</p>
+<div id="cities" role="group" aria-label="Choose a study area"></div>
+<div id="result" aria-live="polite"><strong id="locationTitle"></strong><p id="locationStory"></p><button id="viewStudy">Explore this study</button></div>
+</div>
+<figure><svg id="country" role="group" viewBox="-18 0 466 555" aria-label="Ghana study locations. Use the matching place buttons to select a study.">
+<defs><pattern id="field" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.75" fill="var(--dots)"/></pattern><pattern id="study" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="var(--green)"/></pattern></defs>
+<g id="borders"></g><g id="pins"></g></svg>
+<figcaption class="geo">Four study locations shown on Ghana’s 16-region map. Colour shows study coverage, not cancer risk. Unmarked regions have no study in this edition.</figcaption></figure>
+</div>
+<section id="grains"><div class="split"><div>
+<span class="tag">01 / Accra · 2024 · Six markets</span>
+<h2>What did the lab find?</h2>
+<p>Researchers tested 92 samples of raw maize and groundnuts. Certain moulds make toxins called aflatoxins. Long-term exposure <a href="https://www.who.int/news-room/fact-sheets/detail/mycotoxins">can increase liver cancer risk</a>.</p>
+<div id="grainSwitch" class="filters" role="group" aria-label="Compare raw ingredients"><button>Maize</button><button>Groundnuts</button></div>
+<div aria-live="polite"><div id="pct" class="big"></div><p id="grainText"></p><p class="muted" id="grainRange"></p></div>
+<a href="https://pubmed.ncbi.nlm.nih.gov/38778671/">Study abstract</a></div>
+<figure><svg id="maizePlot" aria-hidden="true" viewBox="0 0 360 340"></svg><figcaption id="cornCaption"></figcaption></figure></div>
+<details id="read"><summary>The Accra study in two minutes</summary><div id="summary"></div></details>
+<details><summary>Does detection mean the food exceeded a safety limit?</summary><p>No. Detection asks whether the lab could measure the toxin. Exceedance asks how many samples were above a specified limit. The abstract does not give that count. The maximum tells us about the high end, without saying how common it was.</p></details>
+</section>
+<section id="process">
+<div id="kenkey"><span class="tag">02 / Accra · 1996</span><h2>What happens in Ga kenkey?</h2><p>A separate experiment followed fermented maize dough through cooking. Choose an aflatoxin pair to see how much remained relative to its starting level after three hours.</p>
+<div id="toxin" class="filters" role="group" aria-label="Aflatoxin types"><button>B1 and G1</button><button>B2 and G2</button></div>
+<div class="strip" id="left" aria-hidden="true"></div><p id="leftText" aria-live="polite"></p>
+<p class="muted">A historical experiment, not a recipe for making contaminated grain safe. The starting amount matters. <a href="https://doi.org/10.1016/0308-8146(95)00155-7">Study</a></p></div>
+<div id="tamale"><span class="tag">03 / Tamale · 2025</span><h2>Beyond raw groundnuts</h2>
+<p>Researchers tested 36 samples from three markets. Their four product groups were roasted groundnuts, groundnut paste, kulikuli and kulikulizim.</p>
+<p class="big">36 of 36</p><p>All samples tested positive. Across the full set, values ranged from 1.7 to 519 parts per billion. The authors reported the highest contamination in kulikuli and the lowest mean in roasted groundnuts.</p>
+<p class="muted">These were different samples. We cannot isolate the effect of the recipe or apply the combined range to each product. <a href="https://gjstd.org/index.php/GJSTD/article/view/483">Study</a></p></div>
+</section>
+<section id="smoke"><span class="tag">04 / Fish bought in Sekondi · Published 2021</span>
+<div id="fishHeading"><div><h2>What does the smoke leave behind?</h2>
+<p>Smoke can deposit chemicals called polycyclic aromatic hydrocarbons (PAHs). <a href="https://www.efsa.europa.eu/en/news/efsa-opinion-suitable-indicators-both-occurrence-and-toxicity-polycyclic">Some have carcinogenic properties</a>. Here we compare the <a href="https://doi.org/10.1016/j.foodcont.2020.107576">study’s group means</a> for two fish, three smoking ovens and different fuels.</p></div>
+<div><div class="filters" id="species" role="group" aria-label="Fish species"><button>Mackerel</button><button>Barracuda</button></div>
+<div class="filters" id="chem" role="group" aria-label="Smoke compounds"><button>PAH4</button><button>Benzo[a]pyrene</button></div>
+<p id="chemical"></p><label><input type="checkbox" id="limit" checked> Show study benchmark</label></div></div>
+<div id="fish" aria-live="polite"></div><p id="units"></p><p id="compare"></p>
+<details><summary>Can we separate the effects of wood and oven?</summary><p>For mackerel smoked with Afena wood, mean PAH4 was lower in the Cabin kiln than the Chorkor kiln. With Esa wood the two means were close and the order reversed. A single ranking hides that detail. Barracuda has no Chorkor result in table 4.</p>
+<p>The study used fresh fish purchased at Sekondi in 2017–18. These are experimental conditions. The numbers do not tell you what is in any particular fish sold today.</p></details>
+<details><summary>How to read the numbers</summary><p>Each number is a mean in micrograms per kilogram of wet fish. The number after ± is the standard deviation, which describes variation within the group. It is not a confidence interval. ND means not detected. The vertical marks show the European benchmarks used by the authors for smoked fish. They are not Ghanaian legal determinations or individual cancer probabilities.</p><a href="fish.csv" download>Download the values from tables 3 and 4</a></details>
+</section>
+<section id="kumasi"><span class="tag">05 / Kumasi · 2017 thesis</span><h2>What did market samples show?</h2>
+<div class="split"><div><p class="big">10 of 12</p><p>PAH types detected across 30 smoked fish samples from markets in central Kumasi. The study included tuna, salmon, herring, mudfish and mackerel. <a href="https://ir.knust.edu.gh/handle/123456789/11463">Read the thesis abstract</a></p></div>
+<div><h3>Quick check</h3><p>Can we say that ten of the twelve fish tested positive?</p><div class="filters" id="quiz"><button>Yes</button><button>No</button></div><p id="feedback" aria-live="polite"></p></div></div></section>
+<section id="dishes"><span class="tag">From market to plate</span><h2>What about my food?</h2><div id="picker"><label for="food">Choose a food</label><select id="food"></select></div>
+<div id="plateText" aria-live="polite"><h3 id="plateTitle"></h3><p id="plateNote"></p><a id="jump">See related evidence</a></div>
+<p>For food storage, the <a href="https://www.who.int/news-room/fact-sheets/detail/mycotoxins">WHO</a> advises keeping grains and nuts dry and discarding mouldy, discoloured or shrivelled grains and nuts. Appearance alone cannot confirm safety.</p></section>
+<section id="sources"><h2>Evidence &amp; limitations</h2><p>No study shown here counted cancer cases caused by eating a specific dish. The locations, years, foods and laboratory methods differ. Comparing city percentages as a league table would be misleading.</p>
+<ol id="refs"></ol><a href="evidence.csv" download>Download the evidence table</a> · <a href="../index.html?topic=GHA-R01#audit">Import AI reviews</a>
+<details><summary>Check these findings with another AI</summary><p>Start with the independent prompt. Save the reply before using the verification prompt. Each finding has its own identifier. No data is sent automatically.</p><div id="promptChoice" class="filters"><button>Research</button><button>Verify</button></div><textarea id="prompt" aria-label="Atlas research prompt" style="width:100%;height:165px;font:inherit" readonly></textarea><button id="copy">Copy prompt</button></details></section>
+</main>
+<footer>Personal learning notebook by a non-clinician. OpenAI Codex and the Ghanaian Food &amp; Cancer chat contributed research and design. No independent expert review. <a href="../index.html">The Curious Generalist</a>
+<p>Regional outlines adapted from <a href="https://www.geoboundaries.org/api/current/gbOpen/GHA/ADM1/">geoBoundaries</a> and <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a> · 2021 boundaries · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a> · <a href="regions.json">Adapted geometry</a></p></footer>
+<script>
+const data=ATLAS_DATA;
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+function svg(parent,kind,attrs,t=''){const e=document.createElementNS('http://www.w3.org/2000/svg',kind);for(const [a,v] of Object.entries(attrs))e.setAttribute(a,v);e.textContent=t;parent.append(e);return e}
+function control(id,fn,initial=0){const buttons=[...$(id).children];const select=k=>{buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===k));fn(k)};buttons.forEach((b,i)=>b.onclick=()=>select(i));if(initial>=0)select(initial);return select}
+$('theme').onclick=()=>put('theme',document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode');
+const sites=[
+ ['Accra','Greater Accra',-.19,5.56,'Maize & groundnuts','Six markets, 92 raw samples','Select maize or groundnuts to compare the 2024 results. A separate study looked at Ga kenkey.','grains'],
+ ['Tamale','Northern',-.84,9.4,'Groundnut products','Four ways to prepare groundnuts','A study in three markets looked at roasted nuts, paste and two groundnut snacks.','tamale'],
+ ['Kumasi','Ashanti',-1.62,6.69,'Smoked fish','A market basket of five fish groups','What exactly did the researchers count in 30 smoked fish samples?','kumasi'],
+ ['Sekondi','Western',-1.71,4.94,'Kilns & fuels','Same fish, different smoke','Mackerel and barracuda bought here were used in a kiln experiment. Try changing the fish or the chemical being measured.','smoke']];
+const paths={},pins=[];
+for(const [region,d] of Object.entries(data.map)){
+ const i=sites.findIndex(s=>s[1]===region),path=svg($('borders'),'path',{d,'fill-rule':'evenodd'});
+ if(i>=0){path.setAttribute('class','site');path.onclick=()=>choose(i);paths[region]=path}
+}
+sites.forEach(([city,region,lon,lat,label],i)=>{
+ const b=document.createElement('button');b.innerHTML='<span></span><b>'+city+'</b><small>'+label+'</small>';$('cities').append(b);
+ const x=260+lon*76,y=25+(11.25-lat)*76,side=i<2?1:-1,tx=side>0?400:5,ty=y+[17,-16,-15,20][i];
+ const g=svg($('pins'),'g',{'data-city':city});g.onclick=()=>choose(i);
+ svg(g,'path',{d:'M'+x+' '+y+'L'+(tx-side*4)+' '+ty,stroke:'var(--ink)','stroke-width':1.5,fill:'none'});
+ svg(g,'text',{x:tx,y:ty-6,'text-anchor':side>0?'end':'start'},city);
+ pins.push(svg(g,'circle',{cx:x,cy:y,r:8,stroke:'var(--bg)','stroke-width':3,fill:'var(--ink)'}))
+});
+const choose=control('cities',i=>{
+ sites.forEach((s,k)=>{paths[s[1]].classList.toggle('chosen',i===k);pins[k].setAttribute('fill',i===k?'var(--hotpin,#ef6336)':'var(--ink)');pins[k].setAttribute('r',i===k?12:8)});
+ const s=sites[i];put('locationTitle',s[5]);put('locationStory',s[6]);$('viewStudy').onclick=()=>{location.hash=s[7]}
+});
+control('grainSwitch',i=>{
+ const [name,pct,n,low,high]=i?['groundnut',70,44,'0.20','627']:['maize',98,48,'0.60','1,065'];
+ put('pct',pct+'%');put('grainText','Share of the '+n+' raw '+name+' samples in which the team could measure total aflatoxins.');
+ put('grainRange','Reported range · '+low+' to '+high+' micrograms per kilogram of food.');
+ $('maizePlot').replaceChildren();
+ for(let j=0;j<100;j++){
+  const col=j%10,row=Math.floor(j/10),a=col-4.5,b=row-4.5;
+  const x=i?180+a*31:180+a*(23-.29*b*b),y=170+b*30+(i?Math.sin(col*3)*3:Math.pow(a,2)*.38-4);
+  svg($('maizePlot'),'path',{d:i?'M-11 -8 C-6 -17 -1 -7 4 -10 C18 -14 15 14 4 11 C-3 9 -9 16 -12 7 Q-15 0 -11 -8Z':'M-10 -9 Q0 -15 10 -9 L9 10 Q0 16 -9 10Z',transform:'translate('+x+' '+y+') rotate('+(i?((j*19)%60)-30:a*b*.35)+')',fill:j<pct?(i?'var(--dark)':'var(--ochre)'):'var(--rule)'})
+ }
+ put('cornCaption',pct+' coloured shapes out of 100. Each shape represents one percentage point. The study tested '+n+' '+name+' samples.')
+});
+for(const t of data.summary.split('\n\n').slice(1,-1)){let p=document.createElement('p');p.textContent=t.replace(/\[([^\]]+)\]\([^)]+\)/g,'$1');$('summary').append(p)}
+control('toxin',i=>{
+ const n=i?13:4;$('left').replaceChildren(...Array.from({length:20},(_,j)=>{let e=document.createElement('i');if(j<n)e.className='on';return e}));
+ put('leftText',(n*5)+'% remained after cooking under the study conditions. Each green mark represents five percentage points.')
+});
+let fish='Mackerel',chem='pah4';
+function drawFish(){
+ const rows=data.fish.filter(r=>r.fish===fish),isFour=chem==='pah4',maximum=isFour?130:16,limit=isFour?12:2;
+ put('chemical',isFour?'PAH4 is the sum of four smoke-related compounds.':'Benzo[a]pyrene is one of the four compounds in PAH4.');
+ $('fish').replaceChildren(...rows.map(r=>{
+  let line=document.createElement('div'),mean=r[chem+'_mean'],sd=r[chem+'_sd'];
+  let label=r.kiln==='AGFS'?'Abuesi gas smoker':r.kiln==='Fresh'?'Fresh fish':r.kiln+' · '+r.fuel+' wood';
+  line.innerHTML='<div class="row"><span>'+label+'</span><output>'+(mean==='ND'?'Not detected':mean+' ± '+sd+' µg/kg')+'</output><div class="fishTrack" aria-hidden="true">'+(mean==='ND'?'':'<i style="width:'+100*mean/maximum+'%"></i>')+($('limit').checked&&r.kiln!=='Fresh'?'<b style="left:'+100*limit/maximum+'%"></b>':'')+'</div></div>';return line
+ }));
+ put('units','Mean ± standard deviation · Micrograms per kilogram of wet fish · Scale 0–'+maximum+($('limit').checked?' · Red line at '+limit+' µg/kg, the paper’s EU benchmark for smoked fish.':''));
+ const smoked=rows.slice(1),top=smoked.reduce((a,b)=>+a[chem+'_mean']>+b[chem+'_mean']?a:b);
+ put('compare',fish+' · The highest smoked mean shown was '+top[chem+'_mean']+' µg/kg ('+top.kiln+', '+top.fuel+'). The gas smoker averaged '+smoked.at(-1)[chem+'_mean']+' µg/kg. These are concentrations, not cancer rates.')
+}
+control('species',i=>{fish=i?'Barracuda':'Mackerel';drawFish()});control('chem',i=>{chem=i?'bap':'pah4';drawFish()});$('limit').onchange=drawFish;
+control('quiz',i=>put('feedback',(i?'Exactly. ':'Check what was counted. ')+'The researchers tested 30 fish samples. The number 12 refers to different chemicals.'),-1);
+const foods=[
+ ['Banku','Ingredient evidence','The Accra team tested raw maize. It did not test cooked banku. The results cannot tell us the amount in a serving.','grains'],
+ ['Ga kenkey','Processing evidence','A separate 1996 study examined the dough and finished food. You can compare how two pairs of aflatoxins changed during cooking.','kenkey'],
+ ['Groundnut soup','Ingredient evidence','Researchers tested groundnuts in Accra and paste in Tamale. Neither study measured a serving of soup.','tamale'],
+ ['Groundnut paste','Product sampled','Paste was one of four groups in Tamale. The combined range covers all four products.','tamale'],
+ ['Kulikuli','Product sampled','Kulikuli had the highest reported contamination in the Tamale sample. The sample cannot represent every producer.','tamale'],
+ ['Kulikulizim','Product sampled','The Tamale researchers tested this groundnut product. Their comparison cannot isolate the effect of a recipe.','tamale'],
+ ['Roasted groundnuts','Product sampled','The lowest average in Tamale was still a measurable concentration. These data cannot tell us what roasting alone changed.','tamale'],
+ ['Smoked mackerel','Kiln experiment','The study compared five smoking conditions. Switch between compounds to see how the comparison changes.','smoke'],
+ ['Smoked barracuda','Kiln experiment','The researchers reported three smoking conditions. There is no Chorkor comparison in the barracuda table.','smoke'],
+ ['Smoked herring','Market sample','Herring was included in the Kumasi study. The Sekondi kiln numbers apply to other species.','kumasi']];
+foods.forEach((f,i)=>$('food').add(new Option(f[0],i)));
+$('food').onchange=()=>{let f=foods[$('food').selectedIndex];put('plateTitle',f[1]);put('plateNote',f[2]);$('jump').href='#'+f[3];$('jump').onclick=()=>{if(f[3]==='smoke')$('species').children[f[0].includes('barracuda')?1:0].click()}};$('food').onchange();
+const sources=new Map();for(let item of data.evidence){if(!sources.has(item.source))sources.set(item.source,[]);sources.get(item.source).push(item)}
+for(let [url,records] of sources){let li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=records.map(r=>r.population_or_scope).join(' / ');li.append(a,' · '+records.map(r=>r.claim_id).join(', '));$('refs').append(li)}
+control('promptChoice',i=>{$('prompt').value=i?data.check:data.first;put('copy','Copy prompt')});
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);put('copy','Copied')}catch{$('prompt').select();put('copy','Selected · press ⌘C or Ctrl+C')}};
+</script></html>

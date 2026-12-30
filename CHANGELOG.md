@@ -13,3 +13,7 @@
 ## Collection update
 
 Added three [Rabbit Hole investigations](rabbit-hole/README.md) and five [Research Integrity collections](research-integrity/README.md). The site now supports independent research, verification and per-claim review imports for both. Existing medical claim IDs and plotted values are unchanged.
+
+## Ghanaian Food Atlas · Preview edition
+
+Added a map of four study locations, five studies, seven claim IDs, a guide to ten foods and interactive comparisons of raw ingredients, maize dough processing and fish smoking. The map represents research coverage. It cannot estimate cancer risk by region.

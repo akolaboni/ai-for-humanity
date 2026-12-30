@@ -21,3 +21,7 @@ The Codex agents share a provider. Their separate assignments do not constitute 
 - **OpenAI Codex · Coordinator** prepared the public summaries, incorporated qualifications, split reviews by claim and built the interactive comparisons.
 
 These are distinct assignments with a shared AI provider. External expert review is still open.
+
+## Ghanaian Food Atlas
+
+The human project lead proposed the food and cancer question. The Ghanaian Food & Cancer Codex chat reviewed the original studies and flagged exposure and sampling limits. The coordinating Codex agent checked the fish tables, compiled the evidence register and built the map, food guide and interactions. See the [map attribution and data notes](food-atlas/README.md). No independent clinical endorsement is implied.

@@ -167,8 +167,9 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .artLead .noteKey{font-size:14px;margin:10px 0 0}
 @media(max-width:850px){.artLead,#integrity .artLead{grid-template-columns:1fr;gap:12px;padding:12px 0 30px}.artLead svg{max-width:520px;margin:auto}.artLead .collection a{font-size:15px}.artLead .selectedEntry{min-height:0}.artLead figcaption{margin:8px 0}.artLead .browse{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.artLead svg g{transition:none}}
+@media(max-width:1190px){#directory{gap:14px;flex-wrap:wrap}.row{flex-wrap:wrap}}
 </style>
-<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
+<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="food-atlas/index.html">Food atlas</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
 <h1 id="headline">What counts as recovery?</h1><p id="intro"></p>
 <div id="artControl"><button id="groupA">No recognized genital herpes before enrollment</button><button id="groupB">Recognized genital herpes before enrollment</button></div>
@@ -189,6 +190,9 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p>These are worldwide estimates from the 2021 Global Burden of Disease study, Table 2, both sexes. Each range is a 95% uncertainty interval. The order uses the central estimates. Overlapping ranges make some comparisons uncertain.</p>
 <ul id="sources"></ul><p>The IHME source sheets are 441 (colorectal), 843 (Ebola), 398 (genital HSV-2) and 605 (PCOS). Some links may show an access page. These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
+<section id="ghana" class="notebook"><div class="artLead"><div><small>Food &amp; cancer · Ghana</small><h2>Ghanaian Food Atlas</h2><p>The dots show how often samples from six Accra markets had measurable aflatoxins. Explore five studies from raw maize to smoked fish. Compare two ingredients, switch smoking ovens and see which dishes still need their own evidence.</p>
+<a href="food-atlas/index.html">Explore the atlas</a> · <a href="?topic=GHA-R01">Review seven findings</a></div>
+<a href="food-atlas/index.html" aria-label="Explore the Ghanaian Food Atlas"><svg viewBox="0 0 480 234" id="grainArt" role="img" aria-label="Two groups of 100 shapes showing maize and groundnut detection percentages"></svg></a></div></section>
 <section id="rabbit" class="notebook">
 <div class="artLead">
 <div><small>Questions from outside the notebook</small><h2>The Rabbit Hole</h2><p>Follow a question into the research. Each coloured band is one finding. Bands sharing a colour belong to the same investigation.</p>
@@ -322,11 +326,11 @@ $('theme').onclick=()=>put('theme',document.documentElement.classList.toggle('da
 function loadLibrary(c){
  const key=c.claim_id.split('-')[0],lib=data.library[key],rows=data.claims.filter(r=>r.claim_id.startsWith(key+'-'));
  const rounds=rows.filter(r=>r.claim_id.includes('-R'));
- put('libraryName',lib.area?(lib.area==='rabbit-hole'?'The Rabbit Hole':'Research Integrity'):'Medicine library');
+ put('libraryName',lib.area?(lib.area==='rabbit-hole'?'The Rabbit Hole':lib.area==='food-atlas'?'Food & cancer':'Research Integrity'):'Medicine library');
  put('roundTitle',lib.area?lib.name:rounds.length+' rounds of research');
  $('areaCSV').href=lib.area?lib.area+'/evidence.csv':'evidence.csv';
  $('numbers').hidden=!!lib.area;put('nextQuestion',lib.question);
- $('topicCSV').href=(lib.area||'medicine')+'/'+lib.slug+'/evidence.csv';
+ $('topicCSV').href=[lib.area||'medicine',lib.slug,'evidence.csv'].filter(Boolean).join('/');
  $('roundList').replaceChildren(...rounds.map((r,i)=>{
   const d=document.createElement('details'),title=document.createElement('summary'),fact=document.createElement('p'),limit=document.createElement('p'),a=document.createElement('a');
   title.textContent=(i+1)+' · '+r.population_or_scope;fact.textContent=r.observation;limit.textContent=r.limitation;limit.className='sub';a.href=r.source;a.textContent='Check the source';d.append(title,fact,limit,a);return d
@@ -342,7 +346,7 @@ function loadLibrary(c){
 $('claimChoice').onchange=show;
 function stage(n){const lib=data.library[current.claim_id.split('-')[0]];$('prompt').value=n===1?lib.first:lib.second;put('copy','Copy prompt');put('hint',n===1?'Start a fresh chat for each model you choose. Save its independent answer before showing it any earlier findings.':'Send this only after the first reply. Paste the final JSON block below.');$('first').setAttribute('aria-pressed',n===1);$('second').setAttribute('aria-pressed',n===2)}
 $('first').onclick=()=>stage(1);$('second').onclick=()=>stage(2);
-const team=[['Codex · The Rabbit Hole','Source tracing and cross-field comparisons'],['Codex · Research Integrity','Study checks, audit log and follow-up'],['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
+const team=[['Codex · The Rabbit Hole','Source tracing and cross-field comparisons'],['Codex · Research Integrity','Study checks, audit log and follow-up'],['Codex · Ghanaian Food & Cancer','Ghanaian food studies and exposure checks'],['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
 function credits(){put('total',records.length);$('people').replaceChildren(...team.concat([...new Set(records.map(r=>r.model))].map(m=>[m,'Imported AI review · attribution as supplied'])).map(([name,role])=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=name;d.append(b,role);return d}))}credits();
 let rings=false;
 const dots=Array.from({length:1000},()=>{let d=document.createElementNS('http://www.w3.org/2000/svg','circle');$('seeds').append(d);return d});
@@ -524,7 +528,15 @@ const topicURL=id=>{let u=new URL(location.href);u.hash='';u.searchParams.delete
 const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
 const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
  .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
-const special=[];
+const special=[data.claims.find(c=>c.claim_id==='GHA-R01')];
+[98,70].forEach((percent,k)=>{
+ const x=120+240*k;
+ for(let i=0;i<100;i++){
+  const a=i*2.399963,r=9.1*Math.sqrt(i+.5);
+  mark('ellipse',{cx:x+r*Math.cos(a),cy:99+r*Math.sin(a),rx:7.5,ry:4.6,transform:'rotate('+(a*57.2958)+' '+(x+r*Math.cos(a))+' '+(99+r*Math.sin(a))+')',fill:i<percent?(k?'#be512b':'#d79717'):'var(--rule)'},$('grainArt'))
+ }
+ mark('text',{x,y:221,'text-anchor':'middle',fill:'var(--ink)','font-size':16},$('grainArt'),(k?'Groundnuts':'Maize')+' · '+percent+'% detected')
+});
 // Draw only from the published claim register and the dated audit index.
 const plates=[
  {id:'rabbit-hole',codes:['RNG','CHIRO','LOAD'],colors:['#5333b6','#ea552a','#008d87'],unit:'finding',label:'Investigations'},

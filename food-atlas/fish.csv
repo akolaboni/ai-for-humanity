@@ -1,0 +1,11 @@
+fish,kiln,fuel,bap_mean,bap_sd,pah4_mean,pah4_sd,table
+Mackerel,Fresh,None,0.20,0.34,0.40,0.45,3
+Mackerel,Chorkor,Afena,15.51,16.63,121.60,98.88,3
+Mackerel,Chorkor,Esa,5.68,7.36,65.27,65.78,3
+Mackerel,Cabin,Afena,3.59,3.24,49.71,45.56,3
+Mackerel,Cabin,Esa,1.29,1.67,65.87,35.09,3
+Mackerel,AGFS,Gas,0.66,0.61,2.52,2.55,3
+Barracuda,Fresh,None,ND,,0.45,0.56,4
+Barracuda,Cabin,Afena,2.57,3.54,34.30,30.51,4
+Barracuda,Cabin,Esa,1.32,2.09,67.99,32.63,4
+Barracuda,AGFS,Gas,0.32,0.28,1.57,1.44,4

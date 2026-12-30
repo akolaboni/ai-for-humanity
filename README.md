@@ -59,3 +59,7 @@ Read the [four topic collections](medicine/README.md) or explore the **Findings*
 - [Research Integrity](research-integrity/README.md) traces corrections and unresolved questions across the four medical projects and the notebook as a whole.
 
 Each collection includes source-linked findings, a CSV, open questions, qualifications and separate research and verification prompts. The two libraries have their own registers. An audit of an existing study does not add a second study to the evidence.
+
+## Ghanaian Food Atlas
+
+[Explore the map](food-atlas/index.html) · [Evidence, methods and prompts](food-atlas/README.md). The first edition covers four study locations and five Ghanaian studies. It separates sample results from exposure estimates and cancer outcomes.
