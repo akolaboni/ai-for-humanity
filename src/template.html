@@ -105,8 +105,26 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .entry .metric{display:block;font-size:16px;font-weight:600;margin-top:11px;font-variant-numeric:tabular-nums}
 .entry .scope{font-size:14px;margin:2px 0 9px}
 @media(max-width:520px){#ordering{gap:4px}#medicine .sectionTitle{flex-wrap:wrap;gap:10px}#ordering select{max-width:100%;font-size:14px;padding:6px 10px}#sortHelp{font-size:14px}}
+
+.notebook{border-top:1px solid var(--ink);margin-top:54px;padding-top:20px}
+#home .notebook h2{font-size:clamp(32px,4vw,48px);margin:8px 0 16px}
+.notebook details{margin:0;max-width:850px}
+.notebook summary{font-size:clamp(18px,2vw,22px);letter-spacing:-.02em}
+.notebook summary small{display:block;margin-left:22px;font-weight:400;letter-spacing:0}
+.notebook summary:has(small){list-style:none;position:relative;padding-left:25px}
+.notebook summary:has(small) small{margin-left:0}
+.notebook summary:has(small):before{content:'+';position:absolute;left:0;bottom:0}
+.notebook details[open] summary:has(small):before{content:'−'}
+#checks,#mathTabs,.versions{display:flex;gap:8px;flex-wrap:wrap}
+.versions{gap:7%;margin:24px 0}.versions div{border-top:2px solid var(--rule);padding:10px 0;font-size:15px}
+.versions strong,#calculation strong{display:block;font-size:clamp(21px,3vw,33px);letter-spacing:-.04em}
+#visibleChecks{font-size:14px;color:var(--muted)}
+.marks{height:34px;max-width:560px;background:repeating-linear-gradient(90deg,transparent 0 calc(1% - 1px),var(--bg) calc(1% - 1px) 1%),linear-gradient(to right,var(--link) var(--share),var(--rule) var(--share));margin:12px 0}
+@media(max-width:1100px){#directory{gap:12px;flex-wrap:wrap}#directory a{font-size:14px}}
+@media(max-width:980px){.row{flex-wrap:wrap}#directory{order:3;width:100%;justify-content:flex-start;gap:6px 18px;padding-bottom:10px}}
+@media(max-width:520px){#checks button,#mathTabs button{padding:6px 9px;font-size:14px}.notebook details p{font-size:16px}.versions{gap:14px}}
 </style>
-<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
+<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
 <h1 id="headline">What counts as recovery?</h1><p id="intro"></p>
 <div id="artControl"><button id="groupA">No recognized symptoms</button><button id="groupB">Recognized symptoms</button></div>
@@ -127,6 +145,55 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p>These are worldwide estimates from the 2021 Global Burden of Disease study, Table 2, both sexes. Each range is a 95% uncertainty interval. The order uses the central estimates. Overlapping ranges make some comparisons uncertain.</p>
 <ul id="sources"></ul><p>These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
+<section id="rabbit" class="notebook">
+<small>Questions from outside the notebook</small>
+<h2>The Rabbit Hole</h2>
+<p>A post, a conversation or a surprising number can start an investigation. Open a question to see where it led.</p>
+<details open><summary>Can AI spot invented research data?</summary>
+<p>Software can generate the same string of numbers twice when it starts from the same settings. <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight</a> reported finding these patterns in 500 papers where the numbers appeared to be measurements. A match is a reason to check how a figure was made. It cannot establish anyone’s intent.</p>
+<p>We checked six papers behind this notebook against that list. None matched. That still leaves a bigger question. Would the results hold up if another team examined the original data?</p>
+<a href="#screen">See the six papers we checked</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43204682/">Read the Science report</a>
+</details>
+<details><summary>How do we tell weak evidence from pseudoscience?</summary>
+<p><strong>Under investigation.</strong> We’re starting with chiropractic. What exactly is being promised, for which condition, compared with what, and for how long? We’ll examine individual claims and look for evidence of harms as well as benefits.</p>
+<p>Try it with a claim you’ve heard. What observation would make you change your mind? What would make the person making the claim change theirs?</p>
+</details>
+</section>
+<section id="integrity" class="notebook">
+<small>Evidence and corrections</small>
+<h2>Research Integrity</h2>
+<p>Here’s what we checked, what we changed and what still needs an answer. The full review of all four topics is underway. These are AI-assisted checks, with no independent expert sign-off.</p>
+<div id="checks" role="group" aria-label="Filter audit entries"></div>
+<p id="visibleChecks" role="status"></p>
+<div id="log">
+<details id="survey" data-status="changed" open><summary><small>Our correction · Ebola</small>How many survivors sought care?</summary>
+<p>We first used the figures from a journal article. The original Sierra Leone evaluation gives a different answer for the same survey. Both report an increase in the share of survivors with health problems who sought care at a facility.</p>
+<div class="versions"><div>Earlier note<strong>89% to 96%</strong>15 months<br><a href="https://link.springer.com/article/10.1186/s12889-020-09469-9">Journal article</a></div><div>Revised note<strong>89% to 95%</strong>About 7–10 months<br><a href="https://www.goalglobal.org/wp-content/uploads/2019/10/GOAL-Evaluation-Ebola-Survivors-Impact-Report.pdf">Original evaluation, table 7</a></div></div>
+<p>We chose the original report because it gives fieldwork dates and group sizes of 554 and 569. We still don’t know why the accounts differ. These are two descriptions of one survey. The separate 28-day survival graphic uses a different study and is unchanged.</p>
+<small>Notebook correction recorded 29 December 2026</small></details>
+<details id="screen" data-status="held"><summary><small>Held up · Six papers</small>Did any paper appear on the flagged list?</summary>
+<p>On 29 December 2026 we compared titles and permanent publication identifiers (DOIs) against <a href="https://blacklight.science/posts/papers-report-rng-data/data/seeded_in_paper.csv">Blacklight’s 500 entries</a>. We also checked Europe PMC for retractions and corrections. No match or indexed retraction turned up. One funding correction is recorded below.</p>
+<ul>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/24430319/">Colon cancer · FACS follow-up</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31774950/">Ebola · PALM trial</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/30855742/">Ebola · Liberia survivor study</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/21486977/">Herpes · HSV-2 shedding</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/31103365/">Herpes · GEN-003 trial</a></li>
+<li><a href="https://pubmed.ncbi.nlm.nih.gov/32342022/">PCOS · Ovulation after treatment</a></li>
+</ul>
+<p>This check covers one list and six papers. We have not independently verified the underlying patient data.</p></details>
+<details data-status="held"><summary><small>Held up · Chart arithmetic</small>Can we reproduce the percentages?</summary>
+<p>Choose an example to check the arithmetic behind the graphic. Each strip shows a proportion on a scale from zero to 100%.</p>
+<div id="mathTabs" role="group" aria-label="Choose a calculation"></div>
+<div id="calculation" aria-live="polite"></div>
+<p>Matching a published percentage checks our arithmetic. It cannot tell us whether every measurement was accurate.</p></details>
+<details data-status="changed"><summary><small>Journal correction · PCOS</small>Did the correction change the flower?</summary>
+<p>No. The <a href="https://academic.oup.com/jes/article/7/3/bvad010/7008466">2023 correction</a> amended the financial support statement. It did not change the <a href="https://academic.oup.com/jes/article/4/5/bvaa032/5805163">ovulation results in table 2</a>. We kept the petals as drawn.</p></details>
+<details data-status="open"><summary><small>Open question · PCOS</small>Why do the group sizes differ?</summary>
+<p>The <a href="https://academic.oup.com/jes/article/4/5/bvaa032/5805163">paper</a> lists 31 participants per group in table 2. The ovulation figure shows 29 and 30. We’re looking for an explanation of which observations were included. Until then, each petal represents one percentage point. We don’t report reconstructed patient counts.</p></details>
+</div>
+<p class="sub">Found an error? <a href="https://github.com/akolaboni/ai-for-humanity/issues/new/choose">Suggest a correction on GitHub</a> with a source and the passage you checked. Please omit personal medical details.</p>
+</section>
 <section id="fields"><div class="sectionTitle"><h2>Other fields</h2><small>Questions to explore</small></div>
 <p>These are starting questions for future editions. Open one to see the connection with medicine.</p>
 <details><summary>Astronomy</summary><p>What can a telescope miss between observations? Start with the gaps between HSV tests, then imagine trying to catch a star changing brightness on cloudy nights.</p></details>
@@ -416,4 +483,46 @@ $('add').onclick=()=>{try{
  credits();$('response').value='';$('filter').value='';show();put('notice','Added '+(records.length-before)+' reviews. Exact duplicates skipped.')
  }catch{put('notice','Check the JSON fields and select the matching claim. Current ID is '+current.claim_id)}};
 $('save').onclick=()=>{if(!records.length)return put('notice','Add a review first.');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.download='reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
+const checks=[...$('log').querySelectorAll('details')];
+function filterChecks(key,expand=false){
+ let visible=0;
+ for(const d of checks){
+  d.hidden=key!=='all'&&key!==d.dataset.status;
+  if(!d.hidden){visible++;if(expand)d.open=true}
+ }
+ for(const b of $('checks').children)b.setAttribute('aria-pressed',b.dataset.key===key);
+ put('visibleChecks',visible+' of '+checks.length+' entries')
+}
+for(const [key,label] of [['all','All'],['held','Held up'],['changed','Corrections'],['open','Still open']]){
+ const b=document.createElement('button');b.dataset.key=key;b.textContent=label;
+ b.onclick=()=>filterChecks(key,key!=='all');$('checks').append(b)
+}
+filterChecks('all');
+function revealCheck(){
+ if(location.hash==='#screen'){
+  filterChecks('all');$('screen').open=true;
+  requestAnimationFrame(()=>$('screen').scrollIntoView())
+ }
+}
+window.addEventListener('hashchange',revealCheck);
+document.querySelector('a[href="#screen"]').onclick=()=>{$('screen').open=true;filterChecks('all')};
+revealCheck();
+const ct=data.studies.find(r=>r.group==='CT scans'),eb=data.studies.find(r=>r.group==='Ebanga'),hsv=data.counts[0];
+const examples=[
+ ['Colon cancer',ct.count,ct.total,'participants had surgery aimed at cure in the CT group',ct.source],
+ ['Ebola',eb.count,eb.total,'people in the Ebanga group died by day 28',eb.source],
+ ['Herpes',hsv.positive_days,hsv.sampled_days,'sampled days had a positive swab in the group without recognized symptoms',hsv.source]
+];
+function calculate(i){
+ const [name,n,d,meaning,url]=examples[i],pct=(100*n/d).toFixed(1);
+ const p=document.createElement('p'),bar=document.createElement('div'),a=document.createElement('a');
+ p.textContent=n+' of '+d+' '+meaning+'.';
+ bar.className='marks';bar.style.setProperty('--share',pct+'%');
+ a.href=url;a.textContent='Check the paper';
+ const eq=document.createElement('strong');eq.textContent=n+' ÷ '+d+' × 100 ≈ '+pct+'%';
+ $('calculation').replaceChildren(p,eq,bar,a);
+ [...$('mathTabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+}
+examples.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>calculate(i);$('mathTabs').append(b)});
+calculate(0);
 </script></html>
