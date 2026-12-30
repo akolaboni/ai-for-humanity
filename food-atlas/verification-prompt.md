@@ -63,3 +63,15 @@ https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/healthy-co
 GHA-R15 · Acrylamide can form in starchy foods during high-temperature cooking. Human dietary studies have not shown a consistent cancer association.
 Limit to check — These data do not measure acrylamide in individual Ghanaian dishes.
 https://www.cancer.gov/about-cancer/causes-prevention/risk/diet/acrylamide-fact-sheet
+
+GHA-R16 · Mean polymerized fat content was 6.12% for palm olein and 11.87% for soybean and 14.04% for sunflower.
+Limit to check — One Malaysian experiment with replenishment. These are not brand results or reuse limits.
+https://doi.org/10.21894/jopr.2022.0018
+
+GHA-R17 · A 32-study comparison found generally slower thermal oxidative changes in palm olein than soybean and sunflower.
+Limit to check — Methods varied substantially and individual retail packs cannot be ranked.
+https://www.sciencedirect.com/science/article/pii/S0956713522001153
+
+GHA-R18 · The thesis described the tested Frytol as refined bleached deodorized palm olein.
+Limit to check — The result does not verify the composition or frying lifetime of packs sold today.
+https://agris.fao.org/search/en/providers/125718/records/69e219f1920f500389b25f49

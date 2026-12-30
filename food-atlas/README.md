@@ -4,6 +4,7 @@ Explore [the map and study comparisons](index.html). These are educational notes
 
 - [Accra market study in two minutes](findings/accra.md)
 - [Groundnut products and Ga kenkey](findings/processing.md)
+- [Cooking oil price database](oils.html) · [Study methods](findings/oil-prices.md) · [Price CSV](oil-prices.csv) · [Frying trial CSV](frying-trial.csv)
 - [Reheated oil and street foods](findings/frying.md) · [Ho survey counts](frying.csv)
 - [Smoke, fish and kiln comparisons](findings/fish.md)
 - [Evidence](evidence.csv) · [Fish table](fish.csv) · [Questions](open-questions.md) · [Qualifications](corrections.md)

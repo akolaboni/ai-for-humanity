@@ -21,3 +21,7 @@ Added a map of four study locations, five studies, seven claim IDs, a guide to t
 ## Food atlas · Frying oil
 
 Added Ho to the map, an interactive view of 20 oil samples, a sunflower and soybean comparison and eight street-food entries. GHA-R08 through GHA-R15 distinguish food and oil measurements, cooking fumes, laboratory tests and health guidance.
+
+## Food atlas · Cooking oils in Ghana
+
+Added 21 retailer listings, editable unit prices, a whole-pack calculator and separate trial charts for three oil types. The review library now covers 18 Ghanaian Food Atlas claims. No brand-specific safe reuse counts are assigned.

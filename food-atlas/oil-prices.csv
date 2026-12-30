@@ -1,0 +1,22 @@
+id,brand,oil,ml,price_ghs,regular_ghs,retailer,reviewed,source,note,ghs_per_litre
+fr45,Frytol,Vegetable oil,4500,159.99,165.99,Melcom,2026-12-30,https://melcom.com/frytol-vegetable-cooking-oil-5-l.html,Page states 4.5 L despite the URL. Check the ingredient panel.,35.55
+fr90,Frytol,Vegetable oil,900,34.99,38.99,Melcom,2026-12-30,https://melcom.com/frytol-vegetable-cooking-oil-0-85l.html,The live product description and net volume say 900 ml. The URL says 850 ml. Confirm at purchase.,38.88
+fr18,Frytol,Vegetable oil,1800,106.00,,MaxMart,2026-12-30,https://maxmartonline.com/frytol-pure-vegetable-oil-18l,The listing names vegetable oil without specifying the crop.,58.89
+fr50,Frytol,Palm olein,5000,210.00,300.00,Jumia Ghana,2026-12-30,https://www.jumia.com.gh/frytol-5l-vegetable-oil-300646283.html,Marketplace seller 3AT-RICE names refined palm olein. Other copy mentions a blend and inconsistent weight. Verify the 5 L bottle and ingredients.,42.00
+uns1,Unoli,Sunflower,1000,53.99,,FarmersHausGh,2026-12-30,https://farmershausgh.com/product/unoli-sunflower-oil-1lt/,SKU 8715715030335.,53.99
+unb1,Unoli,Soybean,1000,55.80,,FarmersHausGh,2026-12-30,https://farmershausgh.com/product/unoli-soyabean-oil-1lt/,SKU 8715715030618.,55.80
+uns5,Unoli,Sunflower,500,28.99,,Melcom,2026-12-30,https://melcom.com/unoli-sunflower-oil-500ml.html,Refined and winterized per retailer.,57.98
+uns18,Unoli,Sunflower,1800,99.99,,Melcom,2026-12-30,https://melcom.com/unoli-sunflower-oil-1-8l.html,Refined and winterized per retailer.,55.55
+uns18f,Unoli,Sunflower,1800,112.00,,FarmersHausGh,2026-12-30,https://farmershausgh.com/product/unoli-sunflower-oil-1-8lt/,SKU 8715715100434.,62.22
+uns50,Unoli,Sunflower,5000,279.99,,Palace,2026-12-30,https://www.palacesuperstores.com/products/sunflower-oil-5-l-unoli,Standard price before membership offers.,56.00
+uns90,Unoli,Sunflower,900,54.99,,Palace,2026-12-30,https://palacesuperstores.com/products/sunflower-oil-900ml-unoli,Standard price before membership offers.,61.10
+ma1,Magic,Sunflower,1000,47.99,,Palace,2026-12-30,https://www.palacesuperstores.com/products/magic-sunflower-oil-1l,Standard price before membership offers.,47.99
+ma1p,Magic,Sunflower,1000,37.00,,Pickmore,2026-12-30,https://pickmoreglobal.com/supermarket/shop/product/2228,Low stock at listing snapshot.,37.00
+gi1,Ginny,Sunflower,1000,35.00,,Pickmore,2026-12-30,https://pickmoreglobal.com/supermarket/shop/product/7000,One litre unit.,35.00
+wp1,White Pearl,Sunflower,1000,69.99,,Palace,2026-12-30,https://www.palacesuperstores.com/products/whitepearl-sunflower-oil-1l,Standard price before membership offers.,69.99
+cc1,Casa de Campo,Sunflower,1000,42.00,,Beks Ghana,2026-12-30,https://www.beksghana.com/products/casa-de-campo-refined-sunflower-oil-1l,Listed as refined.,42.00
+le5,Lele,Sunflower,5000,199.99,209.99,Melcom,2026-12-30,https://melcom.com/lele-sunflower-oil-5l.html,One 5 L pack.,40.00
+pl18,Platinum,Sunflower,1800,89.99,99.99,Melcom,2026-12-30,https://melcom.com/platinum-sunflower-oil-1-8l.html,One 1.8 L bottle.,49.99
+pl43,Platinum,Sunflower,4300,179.99,,Melcom,2026-12-30,https://melcom.com/platinum-sunflower-oil-4-3l.html,One 4.3 L bottle.,41.86
+oi1,Oilio,Soybean,1000,69.99,,Palace,2026-12-30,https://www.palacesuperstores.com/products/om-soybean-oil-1l,Page heading says Oilio but description says OM. Verify the bottle.,69.99
+mz15,Mazola,Sunflower,1500,177.99,,Melcom,2026-12-30,https://melcom.com/catalog/product/view/id/49731/s/mazola-sunflower-oil-1-5l/category/1337/,One 1.5 L bottle.,118.66
