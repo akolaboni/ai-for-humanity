@@ -123,18 +123,31 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 @media(max-width:1100px){#directory{gap:12px;flex-wrap:wrap}#directory a{font-size:14px}}
 @media(max-width:980px){.row{flex-wrap:wrap}#directory{order:3;width:100%;justify-content:flex-start;gap:6px 18px;padding-bottom:10px}}
 @media(max-width:520px){#checks button,#mathTabs button{padding:6px 9px;font-size:14px}.notebook details p{font-size:16px}.versions{gap:14px}}
+#claimChoice{display:block;max-width:100%;width:100%;margin:10px 0}
+#topicNotes{max-width:70ch}#roundList details{margin:0;padding:14px 0}
+@media(max-width:600px){.rail{flex-wrap:wrap;justify-content:start;gap:4px 14px;padding:8px 0}.rail a{padding:4px 0}article{scroll-margin-top:96px}}
+
+#pain{max-width:560px;margin:24px 0}#points{font-size:25px;letter-spacing:-.025em}
+.scale{position:relative;height:42px;margin:15px 12px 0;border-bottom:1px solid var(--rule)}
+.scale span,.scale i,.scale b{position:absolute;display:block}
+.scale span{background:var(--link);left:var(--lo);width:var(--width);height:4px;top:19px}
+.scale b{top:12px;left:var(--mean);transform:translateX(-50%);background:var(--link);height:18px;width:18px;border-radius:50%}
+.scale i{height:100%;left:33.333%;border-left:2px dashed var(--ink)}
+.ticks{display:flex;justify-content:space-between;padding:0 6px;font-size:14px}
+#against{display:block;margin-top:8px}#loadTabs button{margin-bottom:6px}
+#artControl button{overflow-wrap:anywhere}
 </style>
 <header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
 <h1 id="headline">What counts as recovery?</h1><p id="intro"></p>
-<div id="artControl"><button id="groupA">No recognized symptoms</button><button id="groupB">Recognized symptoms</button></div>
+<div id="artControl"><button id="groupA">No recognized genital herpes before enrollment</button><button id="groupB">Recognized genital herpes before enrollment</button></div>
 <div id="choices"></div><div id="bins"></div><a href="#study">See the numbers</a></div>
 <div class="figure" id="figure"><svg viewBox="0 0 400 400" role="img" aria-labelledby="caption"><g id="seeds"></g><text text-anchor="middle" x="200" y="202" id="artRate"></text><text text-anchor="middle" x="200" y="226" id="artUnit">of days positive</text></svg>
 <p id="caption" aria-live="polite"></p><button id="shape">Arrange in rings</button></div>
 <div class="figure" id="artOther" hidden><svg viewBox="0 0 400 400" id="drawing" role="img" aria-labelledby="artNote"></svg>
 <p id="artNote" aria-live="polite"></p><button id="transform"></button></div></div>
 </div></header>
-<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">Home</a><a href="#map" id="maplink">Evidence map</a><a href="#study">Study explorer</a><a href="#audit">Compare AI reviews</a><a href="#team">Contributors</a></div></div>
+<div class="bar" id="rail"><div class="rail"><a href="index.html" id="all">Home</a><a href="#map" id="maplink">Evidence map</a><a href="#study">Study explorer</a><a href="#library">Findings</a><a href="#audit">AI reviews</a><a href="#team">Contributors</a></div></div>
 <main>
 <section id="home" hidden>
 <div class="lead"><h1>What counts as recovery?</h1><p>I’m learning how to read research with a little help from AI. Pick a picture to explore the study behind it, change the view and see where the evidence ends.</p></div>
@@ -143,31 +156,45 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p id="sortHelp" role="status" hidden></p>
 <details id="methods" hidden><summary>Sources and uncertainty</summary>
 <p>These are worldwide estimates from the 2021 Global Burden of Disease study, Table 2, both sexes. Each range is a 95% uncertainty interval. The order uses the central estimates. Overlapping ranges make some comparisons uncertain.</p>
-<ul id="sources"></ul><p>These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
+<ul id="sources"></ul><p>The IHME source sheets are 441 (colorectal), 843 (Ebola), 398 (genital HSV-2) and 605 (PCOS). Some links may show an access page. These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
 <section id="rabbit" class="notebook">
 <small>Questions from outside the notebook</small>
 <h2>The Rabbit Hole</h2>
 <p>A post, a conversation or a surprising number can start an investigation. Open a question to see where it led.</p>
-<details open><summary>Can AI spot invented research data?</summary>
-<p>Software can generate the same string of numbers twice when it starts from the same settings. <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight</a> reported finding these patterns in 500 papers where the numbers appeared to be measurements. A match is a reason to check how a figure was made. It cannot establish anyone’s intent.</p>
-<p>We checked six papers behind this notebook against that list. None matched. That still leaves a bigger question. Would the results hold up if another team examined the original data?</p>
+<details open><summary>What can a computer catch in published research?</summary>
+<p>We compared 15 oxygen readings in a <a href="https://zenodo.org/records/17702665">running study’s workbook</a> with a number sequence described by <a href="https://blacklight.science/posts/papers-report-rng-data/">Blacklight</a>. All 15 matched in order to within 0.00000000000001 litres per minute. That is a reason to ask how the column was made. It cannot identify who made it or why.</p>
+<p>A <a href="https://www.bmj.com/content/392/bmj-2025-087581">different screen of cancer papers</a> flagged 9.87% of the selected articles for textual similarity to examples of manufactured papers. That percentage measures similarity. It does not tell us how many papers were fraudulent.</p>
+<p>We checked six notebook papers against Blacklight, the <a href="https://metascienceobservatory.org/scaling-forensic-metascience/findings">Metascience Observatory</a> generator list and the <a href="https://scienceaudit.ai/">Science Audit</a> feed. No matches turned up for those six. The lists overlap and change, so adding their totals would count some papers twice.</p>
 <a href="#screen">See the six papers we checked</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43204682/">Read the Science report</a>
 </details>
-<details><summary>How do we tell weak evidence from pseudoscience?</summary>
-<p><strong>Under investigation.</strong> We’re starting with chiropractic. What exactly is being promised, for which condition, compared with what, and for how long? We’ll examine individual claims and look for evidence of harms as well as benefits.</p>
-<p>Try it with a claim you’ve heard. What observation would make you change your mind? What would make the person making the claim change theirs?</p>
+<details id="chiropractic"><summary>Chiropractic · How much does the comparison matter?</summary>
+<p>When someone says a treatment works, ask “compared with what?” A <a href="https://pubmed.ncbi.nlm.nih.gov/41494147/">Cochrane review</a> compared spinal manipulation or mobilisation for adults with chronic lower back pain against three alternatives. Choose one to see the average extra pain relief at one month.</p>
+<label for="against">Compare spinal therapy with</label>
+<select id="against"><option>Other conservative care, such as exercise</option><option>A simulated procedure</option><option>No treatment</option></select>
+<div id="pain" aria-live="polite"><strong id="points"></strong><div class="scale" aria-hidden="true"><span></span><b></b><i></i></div><div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span></div><p id="interval"></p></div>
+<p>The dot is the estimate and the line is its 95% confidence interval. This view zooms into the first 30 points of a 100-point scale. The marker at 10 is the <a href="https://www.cochrane.org/evidence/CD008112_spinal-manipulative-therapy-chronic-low-back-pain">review’s guide</a> to an important difference. Each comparison draws on different trials. Safety reporting was incomplete. Some participants reported soreness or temporarily increased pain.</p>
+<p>A <a href="https://pubmed.ncbi.nlm.nih.gov/9761802/">separate childhood asthma trial</a> found no added benefit over simulated treatment alongside usual care. A small effect for one symptom cannot validate an unrelated promise. A useful test for pseudoscientific reasoning is whether any contrary result could change the claim.</p>
+</details>
+<details id="carrying"><summary>Does carrying a load on your head help your spine?</summary>
+<p>Standing straighter and putting more force through the neck can happen at the same time. Which outcome do you want to check?</p>
+<div id="loadTabs" role="group" aria-label="Choose a carrying outcome"><button>Posture</button><button>Neck</button><button>Bone density</button></div>
+<p id="loadFinding" aria-live="polite"></p><a id="loadSource">Read the study</a>
+<p>A farmer’s walk means carrying weights in the hands. The head-carrying study cannot tell us whether that exercise prevents fractures. We also found group averages in the <a href="https://pubmed.ncbi.nlm.nih.gov/19629620/">bone study</a> that do not reconcile, so we left those values out of the charts. The study needs a closer look.</p>
 </details>
 </section>
 <section id="integrity" class="notebook">
 <small>Evidence and corrections</small>
 <h2>Research Integrity</h2>
-<p>Here’s what we checked, what we changed and what still needs an answer. The full review of all four topics is underway. These are AI-assisted checks, with no independent expert sign-off.</p>
+<p>Here’s what we checked, what we changed and what still needs an answer. On 30 December 2026 we completed targeted checks across 27 research rounds and screened 210 indexed records. The four chart datasets held up. We corrected labels and still have open questions. We did not verify every claim or inspect patient records. These are AI-assisted checks, with no independent expert sign-off.</p>
 <div id="checks" role="group" aria-label="Filter audit entries"></div>
 <p id="visibleChecks" role="status"></p>
 <div id="log">
+<details data-status="changed"><summary><small>Our corrections · Study labels</small>Who is counted in each picture?</summary>
+<p>We relabeled <a href="?topic=HSV-01">herpes</a> by history before enrollment, <a href="?topic=EVD-02">Ebola</a> by treatment assignment and <a href="?topic=CC-02">colorectal surgery</a> by people who underwent it. For <a href="?topic=PCOS-02">PCOS</a> we separated 71 assigned, 62 analyzed and 59 assessed for ovulation. The graphic values did not change.</p></details>
+<details data-status="held"><summary><small>Held up · Four topics</small>How far did the integrity check go?</summary><p>The second AI reading checked selected claims across nine colon cancer, eight Ebola, five herpes and five PCOS rounds. It checked chart values and 24 burden estimates and bounds. A screen of 210 indexed records found an already excluded retraction notice and no additional indexed retraction or expression of concern. A screen can miss problems. The 30 audit entries include editorial issues, open questions and checks that left the figures unchanged.</p></details>
 <details id="survey" data-status="changed" open><summary><small>Our correction · Ebola</small>How many survivors sought care?</summary>
-<p>We first used the figures from a journal article. The original Sierra Leone evaluation gives a different answer for the same survey. Both report an increase in the share of survivors with health problems who sought care at a facility.</p>
+<p>We first used the figures from a journal article. The original Sierra Leone evaluation gives a different answer for the same survey. These are two accounts of one evaluation with two survey waves. Both report an increase in the share of survivors with any recent health problem who sought care at a facility.</p>
 <div class="versions"><div>Earlier note<strong>89% to 96%</strong>15 months<br><a href="https://link.springer.com/article/10.1186/s12889-020-09469-9">Journal article</a></div><div>Revised note<strong>89% to 95%</strong>About 7–10 months<br><a href="https://www.goalglobal.org/wp-content/uploads/2019/10/GOAL-Evaluation-Ebola-Survivors-Impact-Report.pdf">Original evaluation, table 7</a></div></div>
 <p>We chose the original report because it gives fieldwork dates and group sizes of 554 and 569. We still don’t know why the accounts differ. These are two descriptions of one survey. The separate 28-day survival graphic uses a different study and is unchanged.</p>
 <small>Notebook correction recorded 29 December 2026</small></details>
@@ -190,7 +217,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <details data-status="changed"><summary><small>Journal correction · PCOS</small>Did the correction change the flower?</summary>
 <p>No. The <a href="https://academic.oup.com/jes/article/7/3/bvad010/7008466">2023 correction</a> amended the financial support statement. It did not change the <a href="https://academic.oup.com/jes/article/4/5/bvaa032/5805163">ovulation results in table 2</a>. We kept the petals as drawn.</p></details>
 <details data-status="open"><summary><small>Open question · PCOS</small>Why do the group sizes differ?</summary>
-<p>The <a href="https://academic.oup.com/jes/article/4/5/bvaa032/5805163">paper</a> lists 31 participants per group in table 2. The ovulation figure shows 29 and 30. We’re looking for an explanation of which observations were included. Until then, each petal represents one percentage point. We don’t report reconstructed patient counts.</p></details>
+<p>The <a href="https://academic.oup.com/jes/article/4/5/bvaa032/5805163">paper</a> reports 71 assigned and 62 analyzed. In one arm of the second pilot, figure 1 shows 18 assigned, three lost and 14 analyzed. That leaves one person unexplained. Figure 3 reports ovulation results for 59. The exact counts behind the rounded percentages remain unclear. Until then, each petal represents one percentage point. We don’t report reconstructed patient counts.</p></details>
 </div>
 <p class="sub">Found an error? <a href="https://github.com/akolaboni/ai-for-humanity/issues/new/choose">Suggest a correction on GitHub</a> with a source and the passage you checked. Please omit personal medical details.</p>
 </section>
@@ -217,13 +244,14 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p><a id="source" target="_blank" rel="noopener">Read the original source</a></p>
 <aside><small>Check your understanding</small><h3 id="quiz"></h3><button id="yes">Yes</button> <button id="no">No</button><p id="answer" aria-live="polite"></p></aside>
 <details><summary>The Common Thread</summary><p id="thread"></p><p>These comparisons help us ask questions. They cannot establish a medical effect.</p></details></article>
+<article id="library"><small>Medicine library</small><h2 id="roundTitle"></h2><p id="nextQuestion"></p><div id="roundList"></div><details><summary>Corrections and qualifications</summary><div id="topicNotes"></div></details><p><a id="topicCSV" download>Download this topic’s evidence</a></p></article>
 <article id="audit"><small>Independent review</small><h2>What would another AI find?</h2>
 <p>Choose any model. Start a fresh chat and paste the prompt below. Save its first answer before you show it our findings. Nothing is sent automatically.</p>
 <div id="steps"><button id="first">1 · Research independently</button> <button id="second">2 · Check our claims</button><p id="hint"></p></div>
-<textarea id="prompt" aria-label="Research prompt" readonly></textarea><button class="solid" id="copy">Copy research prompt</button> <a href="evidence.csv" download>Evidence CSV</a> · <a id="numbers" href="measurements.csv" download>Counts CSV</a>
-<h3>Compare reviews</h3><p>Paste the JSON block from a reply or paste a saved JSON list to restore all topics. Compare sources and reasoning. Several models citing one paper still give you one study.</p>
+<textarea id="prompt" aria-label="Research prompt" readonly></textarea><button class="solid" id="copy">Copy prompt</button> <a href="evidence.csv" download>Evidence CSV</a> · <a id="numbers" href="measurements.csv" download>Counts CSV</a>
+<h3>Compare reviews</h3><label for="claimChoice">Choose a claim</label> <select id="claimChoice"></select><p id="claimLimit" class="sub"></p><p>Paste the JSON list from a verification reply or a saved download. A single object must match the selected claim. Save independent first answers separately. Compare sources and reasoning. Several models citing one paper still give you one study.</p>
 <textarea id="response" aria-label="Review JSON" placeholder="Paste a single review or a downloaded JSON list"></textarea><button id="add">Add review</button> <button id="save">Download reviews</button>
-<p id="notice" role="status"></p><small>Notebook observation</small><p id="original"></p><h3>Review library · <span id="total">0</span> across all topics</h3><label for="filter">Filter current topic by model</label> <select id="filter"></select><p id="summary" class="sub"></p><div id="reviews"></div><p>Reviews stay in this tab until reload. Download to keep them. No independent professional review yet.</p></article>
+<p id="notice" role="status"></p><small>Notebook observation</small><p id="original"></p><h3>Review library · <span id="total">0</span> across all topics</h3><label for="filter">Filter selected claim by model</label> <select id="filter"></select><p id="summary" class="sub"></p><div id="reviews"></div><p>Reviews stay in this tab until reload. Download to keep them. No independent professional review yet.</p></article>
 <article id="team"><small>Project credits</small><h2>Meet the contributors</h2>
 <p>I’m a curious learner, not a doctor or medical professional. I set the questions and decide what to share. The AI agents contribute research, comparisons and tools.</p>
 <div class="people" id="people"></div>
@@ -234,7 +262,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 const data=DATA_HERE;
 const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value;
 const lessons={
-'HSV-01':['Herpes','How often was HSV-2 detected in people without recognized symptoms?','Researchers collected swabs from people with herpes simplex virus type 2. A positive swab means the test detected viral DNA. Switch groups to compare the same measure.','Does this tell us the chance of passing the virus to a partner?',false,'The study counted days with positive tests. It did not count transmissions.','Astronomy · A telescope sees only the nights it observes. What might we miss between observations? Neither example tells us that observations are evenly spaced.'],
+'HSV-01':['Herpes','How often was HSV-2 detected in people who had never recognized genital herpes before enrollment?','Researchers collected swabs from people with herpes simplex virus type 2. A positive swab means the test detected viral DNA. The groups reflect history at enrollment. Lesions were recorded on 85 of the 519 positive days in the group with no prior recognized genital herpes. Switch groups to compare the same measure.','Does this tell us the chance of passing the virus to a partner?',false,'The study counted days with positive tests. It did not count transmissions.','Astronomy · A telescope sees only the nights it observes. What might we miss between observations? Neither example tells us that observations are evenly spaced.'],
 'CC-01':['Colon cancer','Does complete remission guarantee a cure?','Complete remission means all signs of cancer have disappeared in response to treatment. This general cancer definition gives no estimate of how often colon cancer returns.','Can someone be in complete remission while the future remains uncertain?',true,'Remission describes what doctors can detect now. Recurrence is a separate outcome measured over time.','Electrical engineering · A fault may be absent during a test. How long should we keep watching? A circuit cannot tell us how a cancer will behave.'],
 'PCOS-01':['PCOS','What does a more regular cycle tell us about long-term health in PCOS?','Polycystic ovary syndrome can affect menstrual cycles and how the body handles blood sugar. These are separate outcomes.','Can a cycle calendar alone tell us how well someone regulates blood sugar?',false,'We need evidence about blood sugar itself to answer that question.','Gastronomy · A loaf can have a perfect crust while the centre is underbaked. Which property did we actually check? This is an analogy about measurement only.'],
 'EVD-01':['Ebola','What did the Liberia survivor study find about joint pain after Ebola?','At enrollment, 47.5% of survivors reported joint pain compared with 17.5% of close contacts. The difference was 30 percentage points.','Does the comparison show that joint pain was more common among the survivors surveyed?',true,'The proportions support that observation. The comparison cannot establish the cause of every case.','Statistics · A comparison group helps estimate how common a symptom is in the wider community. What other differences between groups could matter?']};
@@ -242,7 +270,7 @@ let current,records=[];
 
 const topics=[
 ['Outbreaks','How often?','Fewer outbreaks during treatment','For people with frequent genital HSV-2 recurrences, suppressive treatment reduces their frequency by 70–80%. That figure counts outbreaks avoided during treatment, not people cured.','CDC treatment guidance','https://www.cdc.gov/std/treatment-guidelines/herpes.htm'],
-['Shedding','What do swabs show?','A person can feel well and still shed virus','Shedding means virus is released at the body surface. The study below detected HSV-2 DNA on some days even in people without recognized symptoms. A detection rate is not a transmission probability.','Study of 498 people','https://pubmed.ncbi.nlm.nih.gov/21486977/'],
+['Shedding','What do swabs show?','A person can feel well and still shed virus','Shedding means virus is released at the body surface. The groups below describe prior history. They do not tell us which days were symptom-free. A detection rate is not a transmission probability.','Study of 498 people','https://pubmed.ncbi.nlm.nih.gov/21486977/'],
 ['Remission','Does benefit last?','Look at what happens after treatment','In a GEN-003 vaccine trial, one group’s shedding rate immediately after dosing was 58% of its own starting rate. This is a 42% decrease from baseline. The result alone cannot establish lasting freedom from both outbreaks and shedding.','Randomized trial · results','https://pubmed.ncbi.nlm.nih.gov/31103365/'],
 ['Eradication','Is the virus gone?','Dormant infection is hard to rule out','Standard antivirals can control symptoms while HSV remains dormant in nerve cells. A negative swab only tells us what the sample showed at that moment.','CDC treatment guidance','https://www.cdc.gov/std/treatment-guidelines/herpes.htm']];
 function focusTopic(k){let t=topics[k];[...$('nodes').children].forEach((b,i)=>b.setAttribute('aria-pressed',k===i));put('focusTitle',t[2]);put('explain',t[3]);put('ref',t[4]);$('ref').href=t[5]}
@@ -250,9 +278,27 @@ topics.forEach((t,k)=>{let b=document.createElement('button');b.innerHTML='<b>'+
 function overlap(){let a=+$('well').value,b=+$('clear').value,lo=Math.max(0,a+b-100),hi=Math.min(a,b);$('pairs').replaceChildren(...[lo,hi].map((n,k)=>{let pane=document.createElement('div'),tiles=document.createElement('div'),title=document.createElement('strong');title.textContent=(k?'Most':'Fewest')+' with both · '+n;tiles.className='tiles';tiles.setAttribute('aria-hidden','true');for(let j=0;j<100;j++){let mark=document.createElement('i');if(j<a)mark.dataset.a='';if(j<n||(j>=a&&j<a+b-n))mark.dataset.b='';tiles.append(mark)}pane.append(title,tiles);return pane}));put('nWell',a);put('nClear',b);put('range','Both outcomes · '+(lo===hi?lo:lo+' to '+hi)+' out of 100');put('why','The two counts add up to '+(a+b)+'. With only 100 people, at least '+lo+' must be in both groups. The smaller group sets the upper limit of '+hi+'.')}
 $('well').oninput=$('clear').oninput=overlap;$('reset').onclick=()=>{$('well').value=65;$('clear').value=50;overlap()};overlap();
 $('theme').onclick=()=>put('theme',document.documentElement.classList.toggle('dark')?'Light mode':'Dark mode');
-function stage(n){$('prompt').value=n===1?data.first:data.second;put('copy','Copy research prompt');put('hint',n===1?'Start a fresh chat for each model you choose. Save its independent answer before showing it any earlier findings.':'Send this only after the first reply. Paste the final JSON block below.');$('first').setAttribute('aria-pressed',n===1);$('second').setAttribute('aria-pressed',n===2)}
+function loadLibrary(c){
+ const key=c.claim_id.split('-')[0],lib=data.library[key],rows=data.claims.filter(r=>r.claim_id.startsWith(key+'-'));
+ const rounds=rows.filter(r=>r.claim_id.includes('-R'));
+ put('roundTitle',rounds.length+' rounds of research');put('nextQuestion',lib.question);
+ $('topicCSV').href='medicine/'+lib.slug+'/evidence.csv';
+ $('roundList').replaceChildren(...rounds.map((r,i)=>{
+  const d=document.createElement('details'),title=document.createElement('summary'),fact=document.createElement('p'),limit=document.createElement('p'),a=document.createElement('a');
+  title.textContent=(i+1)+' · '+r.population_or_scope;fact.textContent=r.observation;limit.textContent=r.limitation;limit.className='sub';a.href=r.source;a.textContent='Check the source';d.append(title,fact,limit,a);return d
+ }));
+ $('topicNotes').replaceChildren(...lib.corrections.split('### ').slice(1).map(block=>{
+  const p=document.createElement('p'),[title,body]=block.trim().split('\n\n'),link=body.match(/\[Source\]\((.*)\)$/);
+  const h=document.createElement('strong');h.textContent=title;p.append(h,document.createElement('br'),body.split(' [Source]')[0]);
+  if(link){const a=document.createElement('a');a.href=link[1];a.textContent='Source';p.append(' ',a)}return p
+ }));
+ $('claimChoice').replaceChildren(...rows.map(r=>new Option(r.claim_id+' · '+r.population_or_scope,r.claim_id)));
+ $('claimChoice').value=c.claim_id;stage(1)
+}
+$('claimChoice').onchange=show;
+function stage(n){const lib=data.library[current.claim_id.split('-')[0]];$('prompt').value=n===1?lib.first:lib.second;put('copy','Copy prompt');put('hint',n===1?'Start a fresh chat for each model you choose. Save its independent answer before showing it any earlier findings.':'Send this only after the first reply. Paste the final JSON block below.');$('first').setAttribute('aria-pressed',n===1);$('second').setAttribute('aria-pressed',n===2)}
 $('first').onclick=()=>stage(1);$('second').onclick=()=>stage(2);
-const team=[['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
+const team=[['Codex · The Rabbit Hole','Source tracing and cross-field comparisons'],['Codex · Research Integrity','Study checks, audit log and follow-up'],['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
 function credits(){put('total',records.length);$('people').replaceChildren(...team.concat([...new Set(records.map(r=>r.model))].map(m=>[m,'Imported AI review · attribution as supplied'])).map(([name,role])=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=name;d.append(b,role);return d}))}credits();
 let rings=false;
 const dots=Array.from({length:1000},()=>{let d=document.createElementNS('http://www.w3.org/2000/svg','circle');$('seeds').append(d);return d});
@@ -270,7 +316,9 @@ $('shape').onclick=()=>{rings=!rings;put('shape',rings?'Scatter into a spiral':'
 function draw(){art();$('bars').replaceChildren(...data.counts.map((row,k)=>{let b=document.createElement('button'),rate=(100*row.positive_days/row.sampled_days).toFixed(1);b.textContent=row.group+' · '+rate+'%';b.style.setProperty('--w',rate+'%');b.setAttribute('aria-pressed',k===$('group').selectedIndex);b.onclick=()=>{$('group').selectedIndex=k;draw();$('bars').children[k].focus()};return b}));let r=data.counts[$('group').selectedIndex],f=r.positive_days/r.sampled_days;put('rate',(100*f).toFixed(1)+'%');put('math',r.positive_days+' positive days ÷ '+r.sampled_days+' sampled days across '+r.participants+' participants.');$('grid').replaceChildren(...Array.from({length:100},(_,i)=>{let el=document.createElement('i');if(i<Math.round(f*100))el.className='on';return el}));put('estimate','About '+Math.round(f*$('days').value)+' positive days out of '+$('days').value+' hypothetical sampled days.')}
 data.counts.forEach(r=>$('group').add(new Option(r.group)));$('group').onchange=$('days').oninput=draw;
 function show(){
- const list=records.filter(r=>r.id===current.claim_id||r.id===current.claim_id.replace('-02','-01')),sel=$('filter'),prev=sel.value;
+ const chosen=data.claims.find(r=>r.claim_id===$('claimChoice').value);
+ put('original',chosen.observation);put('claimLimit',chosen.limitation);
+ const list=records.filter(r=>r.id===chosen.claim_id),sel=$('filter'),prev=sel.value;
  sel.replaceChildren(new Option('All models',''),...[...new Set(list.map(r=>r.model))].sort().map(m=>new Option(m,m)));
  if(list.some(r=>r.model===prev))sel.value=prev;
  let shown=list.filter(r=>!sel.value||sel.value===r.model),urls=new Set(shown.flatMap(r=>r.sources));
@@ -283,7 +331,7 @@ const stories={
  title:'Can follow-up lead to more surgery?',
  intro:'After colorectal cancer treatment, some people had surgery when the cancer returned. Compare four follow-up plans to see how many had another operation aimed at a cure.',
  question:'Did more operations mean more cures?',
- note:'The FACS trial followed 1,202 people with colon or rectal cancer for an average of 4.4 years. CT scans use X-rays to look inside the body. The CEA blood test looks for a protein that can rise when cancer returns. The trial found more operations aimed at cure with scheduled testing. It did not establish a survival benefit.',
+ note:'The FACS trial followed 1,202 people with colon or rectal cancer for an average of 4.4 years. CT scans use X-rays to look inside the body. The CEA blood test looks for a protein that can rise when cancer returns. In the CT group, 5.7 more people per 100 had surgery aimed at cure than with minimal follow-up (95% confidence interval 2.2 to 9.5). It did not establish a survival benefit.',
  quiz:'Was 8% the share of people cured in the CT group?',answer:'It was the share who had surgery intended to cure a recurrence. The outcome of each operation is a separate question.',
  thread:'Weather warnings · A warning can give someone time to act. Counting how many people took shelter answers a different question from counting how many lives were saved.',
  options:['Minimal follow-up','CT scans','CEA blood tests','Both tests'],initial:1,action:'Group the highlighted lines',undo:'Weave the lines together',
@@ -303,7 +351,7 @@ const stories={
  title:'Who survived the first 28 days?',
  intro:'The PALM trial compared treatments for Zaire ebolavirus disease in the Democratic Republic of the Congo. Choose a treatment to see how survival compared with ZMapp, the comparison treatment.',
  question:'Why are there two comparison groups?',
- note:'Inmazeb joined the trial later. Researchers compared it with people assigned to ZMapp during that same period. Ebanga was compared with the full ZMapp group. Everyone received supportive care. These percentages describe the first 28 days, leaving longer-term recovery open.',
+ note:'Inmazeb joined the trial later. Researchers compared it with people assigned to ZMapp during that same period. Ebanga was compared with the full ZMapp group. The 154 concurrent controls are part of the full 169, so they cannot be added together. Of 681 enrolled, 673 were analyzed. Twelve died before their first infusion across all arms. People are counted by assignment. These percentages describe the first 28 days, leaving longer-term recovery open.',
  quiz:'Can we use these two gaps to decide which drug worked better?',answer:'Each gap uses its own comparison group. A direct comparison of the two treatments requires a separate analysis.',
  thread:'Economics · Comparing prices during the same months helps separate a difference between shops from a change over time. Here, the calendar also matters for choosing a fair comparison.',
  options:['Ebanga','Inmazeb'],initial:0,action:'Show deaths instead',undo:'Show survival instead',
@@ -347,7 +395,7 @@ function paint(){
   }
   highlight.forEach(d=>mark('path',{d,stroke:'var(--gold)',fill:'none','stroke-width':1.65}));
   words(200,382,c+' of '+n+' participants',17);
-  caption='Each strand represents one person. The '+c+' orange strands show operations aimed at cure. Their positions have no clinical meaning.';
+  caption='Each strand represents one participant. The '+c+' orange strands represent people who underwent surgery aimed at cure. Their positions have no clinical meaning.';
   result=r.group+' · '+c+' of '+n+' people ('+r.percent+'%). '+(pick?'With minimal follow-up the figure was 7 of 301 (2.3%).':'Select another plan to compare it with this group.');
  }else if(id==='PCOS-02'){
   const group=rows.slice(pick*3,pick*3+3),r=group[bucket],pct=+r.percent;
@@ -360,7 +408,7 @@ function paint(){
   }
   words(200,alternate?51:208,pct+'%',38);if(!alternate)words(200,230,r.outcome,12);
   caption='One petal per percentage point. '+pct+' of 100 are highlighted for '+r.outcome+'. The petals represent rounded percentages, not individual participants.';
-  result=r.group+' · '+group.map(g=>g.outcome+' ('+g.percent+'%)').join(', ')+'. Table 2 lists 31 per group. The ovulation figure shows 29 assessed after SPIOMET and 30 after the pill. We use the published percentages without inferring exact counts.';
+  result=r.group+' · '+group.map(g=>g.outcome+' ('+g.percent+'%)').join(', ')+'. The trials assigned 71 adolescents, 36 to SPIOMET and 35 to the pill. Table 2 lists 31 analyzed per group, 62 in total. Figure 3 reports 29 and 30 assessed for ovulation. One participant in the flow diagram remains unexplained. We use the published percentages without inferring exact counts.';
  }else{
   put('headline',alternate?'How many died within 28 days?':s.title);
   const [a,b]=rows.slice(pick*2,pick*2+2),rate=r=>alternate?+r.percent:100-r.percent;
@@ -375,15 +423,13 @@ function paint(){
    words(x,371,c+' of '+n,17)
   });
   caption='Each ripple represents one participant. Coloured ripples count those who '+(alternate?'died by day 28.':'were alive at day 28.')+' The waves show totals, not a timeline.';
-  result='At 28 days, '+a.count+' of '+a.total+' people given '+a.group+' had died, compared with '+b.count+' of '+b.total+' given ZMapp. The difference was '+gap+' percentage points using the published rates.';
+  result='At 28 days, '+a.count+' of '+a.total+' people assigned to '+a.group+' had died, compared with '+b.count+' of '+b.total+' assigned to ZMapp. The difference was '+gap+' percentage points using the published rates (95% interval '+(pick?'2.9 to 28.9':'1.7 to 25.2')+').';
  }
  put('artNote',caption);put('finding',result);
 }
 
-function select(c){current=c;let hsv=c.claim_id==="HSV-01";$("map").hidden=$("maplink").hidden=$("steps").hidden=!hsv;let [name,q,l,test,ok,why,t]=lessons[c.claim_id.replace('-02','-01')];[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));$('figure').hidden=!hsv;$('artOther').hidden=hsv;$('artControl').hidden=!hsv;$('choices').hidden=hsv;$('bins').hidden=c.claim_id!=='PCOS-02';$('finding').hidden=hsv;$('numbers').href=hsv?'measurements.csv':'studies.csv';put('headline',hsv?'Can HSV go unnoticed?':'What counts as recovery?');put('intro',hsv?'Yes. Researchers tested swabs from 498 people with HSV-2. Pick a group to see how often the virus showed up, even when people hadn’t noticed symptoms.':q);put('tag',c.claim_id+' / '+c.source_type);put('question',q);put('lesson',l);put('quiz',test);put('thread',t);put('answer','');put('notice','');put('copy','Copy research prompt');$('lab').hidden=c.claim_id!=='HSV-01';$('source').href=c.source;$('prompt').value=data.prompt+'\n'+c.claim_id+' — '+q;if(hsv)stage(1);else{
- const s=stories[c.claim_id];newStory(c.claim_id);ok=false;why=s.answer;
- $('prompt').value=data.prompt+'\n'+c.claim_id+' — '+s.review+' After your independent answer, ask for the local evidence row if this ID is not on GitHub.';
-}put('original',c.observation+'. '+c.limitation+'.');for(let id of ['yes','no'])$(id).onclick=()=>put('answer',((id==='yes')===ok?'Exactly. ':'Take another look. ')+why);show()}
+function select(c){current=c;let hsv=c.claim_id==="HSV-01";$("map").hidden=$("maplink").hidden=!hsv;let [name,q,l,test,ok,why,t]=lessons[c.claim_id.replace('-02','-01')];[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));$('figure').hidden=!hsv;$('artOther').hidden=hsv;$('artControl').hidden=!hsv;$('choices').hidden=hsv;$('bins').hidden=c.claim_id!=='PCOS-02';$('finding').hidden=hsv;$('numbers').href=hsv?'measurements.csv':'studies.csv';put('headline',hsv?'Can HSV go unnoticed?':'What counts as recovery?');put('intro',hsv?'Yes. Researchers tested swabs from 498 people with HSV-2. Compare groups by whether people had recognized genital herpes before they joined the study.':q);put('tag',c.claim_id+' / '+c.source_type);put('question',q);put('lesson',l);put('quiz',test);put('thread',t);put('answer','');put('notice','');put('copy','Copy prompt');$('lab').hidden=c.claim_id!=='HSV-01';$('source').href=c.source;loadLibrary(c);if(!hsv){const s=stories[c.claim_id];newStory(c.claim_id);ok=false;why=s.answer}
+for(let id of ['yes','no'])$(id).onclick=()=>put('answer',((id==='yes')===ok?'Exactly. ':'Take another look. ')+why);show()}
 const previews={
  'HSV-01':['Can HSV go unnoticed?','0 0 400 400'],
  'CC-02':['Can follow-up lead to more surgery?','0 25 400 400'],
@@ -396,8 +442,8 @@ const captions={
  alpha:'',
  burden:'Most healthy years lost worldwide in 2021 first. One disability-adjusted life year (DALY) represents one healthy year lost to illness or early death.',
  prevalence:'Most people estimated to have the condition worldwide in 2021 first. This includes existing cases, not just new diagnoses.',
- rounds:'Most completed notebook research rounds first. Each round produced a written synthesis. This measures our work, not how close a cure is. Ties are alphabetical.',
- updated:'Newest notebook synthesis edits first. Times are in UTC and reflect the files at the last build, not the publication dates of the studies.'
+ rounds:'Snapshot · 30 December 2026 UTC. Most completed notebook research rounds first. Each round produced a written synthesis. This measures our work, not how close a cure is. Ties are alphabetical.',
+ updated:'Newest notebook synthesis edits first. Snapshot · 30 December 2026 UTC. Dates reflect edits to our reports. Later work may be absent.'
 };
 const entries=new Map(),tabsById=new Map();
 function rearrange(mode){
@@ -438,7 +484,7 @@ function route(){
  rearrange(currentSort());
  const c=active.find(x=>x.claim_id===new URL(location.href).searchParams.get('topic'));
  $('home').hidden=$('directory').hidden=!!c;
- for(const id of ['tabs','hero','rail','study','audit'])$(id).hidden=!c;
+ for(const id of ['tabs','hero','rail','study','library','audit'])$(id).hidden=!c;
  $('map').hidden=!c;
  if(c)select(c);
  document.title='The Curious Generalist'+(c?' · '+topicName(c):'');
@@ -478,10 +524,10 @@ window.addEventListener('popstate',route);route();
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('prompt').value);put('copy','Copied')}catch{$('prompt').select();put('copy','Selected · press ⌘C or Ctrl+C')}};
 $('add').onclick=()=>{try{
  let parsed=JSON.parse($('response').value.trim().replace(/^```(?:json)?/i,'').replace(/```$/,'')),multi=Array.isArray(parsed),items=multi?parsed:[parsed];
- if(!items.length||!items.every(r=>(multi?data.claims.some(c=>c.claim_id===r.id):r.id===current.claim_id)&&['supported','mixed','contradicted','unresolved'].includes(r.verdict)&&['model','date','reason'].every(k=>typeof r[k]==='string'&&r[k].trim())&&(!r.platform||typeof r.platform==='string')&&Array.isArray(r.sources)&&r.sources.every(x=>typeof x==='string')))throw Error();
+ if(!items.length||!items.every(r=>(multi?data.claims.some(c=>c.claim_id===r.id):r.id===$('claimChoice').value)&&['supported','mixed','contradicted','unresolved'].includes(r.verdict)&&['model','date','reason'].every(k=>typeof r[k]==='string'&&r[k].trim())&&(!r.platform||typeof r.platform==='string')&&Array.isArray(r.sources)&&r.sources.every(x=>typeof x==='string')))throw Error();
  let before=records.length;for(let r of items)if(!records.some(x=>JSON.stringify(x)===JSON.stringify(r)))records.push(r);
- credits();$('response').value='';$('filter').value='';show();put('notice','Added '+(records.length-before)+' reviews. Exact duplicates skipped.')
- }catch{put('notice','Check the JSON fields and select the matching claim. Current ID is '+current.claim_id)}};
+ if([...$('claimChoice').options].some(o=>o.value===items[0].id))$('claimChoice').value=items[0].id;credits();$('response').value='';$('filter').value='';show();put('notice','Added '+(records.length-before)+' reviews. Exact duplicates skipped.')
+ }catch{put('notice','Check the JSON fields and select the matching claim. Current ID is '+$('claimChoice').value)}};
 $('save').onclick=()=>{if(!records.length)return put('notice','Add a review first.');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(records,null,2)],{type:'application/json'}));a.download='reviews.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const checks=[...$('log').querySelectorAll('details')];
 function filterChecks(key,expand=false){
@@ -510,8 +556,8 @@ revealCheck();
 const ct=data.studies.find(r=>r.group==='CT scans'),eb=data.studies.find(r=>r.group==='Ebanga'),hsv=data.counts[0];
 const examples=[
  ['Colon cancer',ct.count,ct.total,'participants had surgery aimed at cure in the CT group',ct.source],
- ['Ebola',eb.count,eb.total,'people in the Ebanga group died by day 28',eb.source],
- ['Herpes',hsv.positive_days,hsv.sampled_days,'sampled days had a positive swab in the group without recognized symptoms',hsv.source]
+ ['Ebola',eb.count,eb.total,'people assigned to Ebanga died by day 28',eb.source],
+ ['Herpes',hsv.positive_days,hsv.sampled_days,'sampled days had a positive swab in the group with no recognized genital herpes before enrollment',hsv.source]
 ];
 function calculate(i){
  const [name,n,d,meaning,url]=examples[i],pct=(100*n/d).toFixed(1);
@@ -525,4 +571,21 @@ function calculate(i){
 }
 examples.forEach(([name],i)=>{let b=document.createElement('button');b.textContent=name;b.onclick=()=>calculate(i);$('mathTabs').append(b)});
 calculate(0);
+function pain(){
+ const [mean,lo,hi,certainty,n]=[[4.72,1.17,8.26,'Low',4109],[7.01,1.53,12.48,'Very low',1570],[13.99,0.66,27.33,'Very low',325]][$('against').selectedIndex];
+ put('points',mean+' points less pain on average');
+ for(const [key,v] of Object.entries({lo,mean,width:hi-lo}))$('pain').style.setProperty('--'+key,v/30*100+'%');
+ put('interval','95% interval from '+lo+' to '+hi+' points. '+certainty+' certainty · '+n.toLocaleString('en-US')+' participants. '+(hi<10?'The whole interval falls below 10.':'The interval spans both sides of 10.'));
+}
+$('against').onchange=pain;pain();
+const loading=[
+ ['A treadmill study of 18 women compared three carrying positions. The trunk moved differently across positions. A more upright posture alone cannot establish a long-term benefit.',29757714],
+ ['Researchers observed narrower spaces between neck vertebrae under a heavy load of about 35 kg. That short-term measurement cannot predict lasting injury from carrying a light object.',32213796],
+ ['The study of 32 women found no clear spinal density difference across the full sample. A positive association appeared in a subgroup of 22. A single measurement cannot show that carrying caused the difference.',19629620]
+];
+function loadOutcome(i){
+ put('loadFinding',loading[i][0]);$('loadSource').href='https://pubmed.ncbi.nlm.nih.gov/'+loading[i][1]+'/';
+ [...$('loadTabs').children].forEach((b,k)=>b.setAttribute('aria-pressed',i===k))
+}
+[...$('loadTabs').children].forEach((b,i)=>b.onclick=()=>loadOutcome(i));loadOutcome(0);
 </script></html>

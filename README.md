@@ -41,3 +41,14 @@ The human project lead sets the questions and editorial direction. OpenAI Codex 
 Open [index.html](index.html) in a browser to choose a study by its artwork. Each picture uses the same data as the interactive view. The other fields section collects questions for future research.
 
 To rebuild the notebook after editing the CSVs, prompts or [HTML template](src/template.html), run `python3 src/build.py` from the repository root. The script checks study totals and source links before writing the standalone HTML file.
+
+## Medicine library
+
+Read the [four topic collections](medicine/README.md) or explore the **Findings** section of each interactive study. Each collection includes one sourced summary per round, questions, corrections, evidence and a two-step review workflow. The complete working notes remain private.
+
+- [Colon cancer](medicine/colon-cancer/README.md) · 9 rounds
+- [Ebola](medicine/ebola/README.md) · 8 rounds
+- [Herpes](medicine/herpes/README.md) · 5 rounds
+- [PCOS and related questions](medicine/pcos/README.md) · 5 rounds
+
+[Release changes](CHANGELOG.md) · [How we checked the evidence](METHODS.md)

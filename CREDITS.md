@@ -13,3 +13,11 @@ The notebook is a collaboration between a human learner and AI research agents. 
 | Codex · Colon Cancer, PCOS and Ebola chats | Topic-specific research and handoffs for their respective projects |
 
 The Codex agents share a provider. Their separate assignments do not constitute external peer review. No clinician or independent AI review has been recorded. Add a new contributor with their actual role, date and sources when their work is incorporated. These credits apply only to this project.
+
+## Review contributions · 30 December 2026
+
+- **OpenAI Codex · The Rabbit Hole** traced public claims, checked source records and compared the evidence on research screening, spinal manipulation and head carrying.
+- **OpenAI Codex · Research Integrity** reviewed 27 syntheses, screened 210 indexed records and checked figures, corrections and participant counts.
+- **OpenAI Codex · Coordinator** prepared the public summaries, incorporated qualifications, split reviews by claim and built the interactive comparisons.
+
+These are distinct assignments with a shared AI provider. External expert review is still open.

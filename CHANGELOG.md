@@ -1,0 +1,11 @@
+# 30 December 2026 · Review edition
+
+- [Colon cancer](medicine/colon-cancer/corrections.md) counts participants who had surgery. Added uncertainty for the comparison.
+- [Ebola](medicine/ebola/corrections.md) reports randomized assignment, overlapping comparison groups and confidence intervals.
+- [Herpes](medicine/herpes/corrections.md) distinguishes history at enrollment from symptoms during sampling.
+- [PCOS](medicine/pcos/corrections.md) distinguishes assigned, analyzed and assessed groups. The participant discrepancy remains open.
+- The Rabbit Hole now compares a pattern match with a misconduct finding, lets readers explore the effect of the comparison group in back pain trials, and separates posture, neck loading and bone density.
+- A01 · Updated activity from 20 to 27 rounds, retaining the previous snapshot.
+- A02 · Added scope, access notes and identifiers for global estimates.
+- A03 · Replaced root herpes files with two prompts per topic. Added per-claim comparisons and separate first-pass instructions.
+- A04 · Kept numerical descriptions, labeled controls and keyboard navigation. Full independent accessibility testing remains open.
