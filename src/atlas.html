@@ -48,20 +48,29 @@ output{font-variant-numeric:tabular-nums}#compare{font-size:18px;max-width:65ch}
 #refs li{margin-bottom:10px}footer{padding-top:20px;border-top:1px solid var(--ink)}
 @media(max-width:820px){.hero,.split,#process,#fishHeading{grid-template-columns:1fr;gap:24px}.hero,section{padding:28px 0}#country{max-height:395px}nav{order:3;flex-basis:100%}#result{min-height:0}h1{font-size:56px}.intro{font-size:18px}#maizePlot{max-width:295px}}
 @media(max-width:500px){body{font-size:16px;padding-inline:5%}.brand{font-size:20px}header{gap:10px}nav{gap:13px;font-size:14px}button,select{font-size:14px;padding-inline:9px}#cities small{max-width:60%;font-size:14px}.hero{gap:6px}#country{max-height:360px}#picker select{width:100%}.row{gap:5px}#fish .row{font-size:14px}h1{font-size:48px}}
+#dropKey{display:flex;flex-wrap:wrap;gap:6px 17px;justify-content:center;font-size:15px}
+#dropKey div:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;background:var(--inkColor)}
+#dropPlot{max-width:410px;margin:auto auto 16px}
+#oilAnswer,#snackText{border-left:3px solid var(--ochre);padding:4px 0 4px 18px;margin:22px 0 34px;max-width:740px}
+#oilAnswer h3{margin-top:0;line-height:1.16}
+#fatChart{max-width:690px}.fatRow{margin:14px 0}.fatRow b{float:right}.fatRow div{margin:6px 0;background:var(--paper)}
+.fatRow i{display:block;height:24px;background:repeating-linear-gradient(115deg,var(--green) 0 5px,transparent 5px 7px)}
+#routes+div{margin-bottom:28px}#snacks button{font-size:15px}
+@media(max-width:980px){header{flex-wrap:wrap}nav{order:3;flex-basis:100%}}
 </style>
-<header><a href="../index.html" class="brand">The Curious Generalist</a><nav><a href="#places">Map</a><a href="#grains">Aflatoxins</a><a href="#smoke">Smoked fish</a><a href="#dishes">Dishes</a><a href="#sources">Sources</a></nav><button id="theme">Dark mode</button></header>
+<header><a href="../index.html" class="brand">The Curious Generalist</a><nav><a href="#places">Map</a><a href="#grains">Aflatoxins</a><a href="#smoke">Smoked fish</a><a href="#frying">Frying oil</a><a href="#dishes">Dishes</a><a href="#sources">Sources</a></nav><button id="theme">Dark mode</button></header>
 <main>
 <div class="hero" id="places">
-<div><span class="tag">Food &amp; cancer · Ghana / 01</span>
+<div><span class="tag">Food &amp; cancer · Ghana / 02</span>
 <h1>Ghanaian<br>Food Atlas</h1>
-<p class="intro">What can a bag of maize or a piece of smoked fish tell us about exposure to contaminants? Pick a place to follow the evidence.</p>
+<p class="intro">Pick a place to explore food studies, or start with <a href="#street">street food</a> and <a href="#oils">sunflower versus soybean oil</a>.</p>
 <div id="cities" role="group" aria-label="Choose a study area"></div>
 <div id="result" aria-live="polite"><strong id="locationTitle"></strong><p id="locationStory"></p><button id="viewStudy">Explore this study</button></div>
 </div>
 <figure><svg id="country" role="group" viewBox="-18 0 466 555" aria-label="Ghana study locations. Use the matching place buttons to select a study.">
 <defs><pattern id="field" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.75" fill="var(--dots)"/></pattern><pattern id="study" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="2.5" fill="var(--green)"/></pattern></defs>
 <g id="borders"></g><g id="pins"></g></svg>
-<figcaption class="geo">Four study locations shown on Ghana’s 16-region map. Colour shows study coverage, not cancer risk. Unmarked regions have no study in this edition.</figcaption></figure>
+<figcaption class="geo">Five study locations shown on Ghana’s 16-region map. Colour shows study coverage, not cancer risk. Unmarked regions have no study in this edition.</figcaption></figure>
 </div>
 <section id="grains"><div class="split"><div>
 <span class="tag">01 / Accra · 2024 · Six markets</span>
@@ -98,10 +107,49 @@ output{font-variant-numeric:tabular-nums}#compare{font-size:18px;max-width:65ch}
 <section id="kumasi"><span class="tag">05 / Kumasi · 2017 thesis</span><h2>What did market samples show?</h2>
 <div class="split"><div><p class="big">10 of 12</p><p>PAH types detected across 30 smoked fish samples from markets in central Kumasi. The study included tuna, salmon, herring, mudfish and mackerel. <a href="https://ir.knust.edu.gh/handle/123456789/11463">Read the thesis abstract</a></p></div>
 <div><h3>Quick check</h3><p>Can we say that ten of the twelve fish tested positive?</p><div class="filters" id="quiz"><button>Yes</button><button>No</button></div><p id="feedback" aria-live="polite"></p></div></div></section>
+<section id="frying"><span class="tag">06 / Ho · Volta Region · Vendor study</span>
+<div class="split">
+<div><h2>How long does the oil stay in the pan?</h2>
+<p>In May 2021, researchers collected used frying oil from 20 vendors in Ho. The foods included yam, plantain and potatoes. Pick a question to regroup the same 20 samples.</p>
+<div class="filters" id="oilViews" aria-label="Group the Ho survey" role="group"><button>Days reused</button><button>Oil changes</button><button>Foods fried</button><button>Oil labels</button></div>
+<div aria-live="polite"><div class="big" id="oilCount"></div><p id="oilTake"></p></div>
+<a href="https://publish.kne-publishing.com/index.php/JFQHC/article/download/16591/15680/">Read tables 1 and 2</a> · <a href="frying.csv" download>Download counts</a></div>
+<figure><svg id="dropPlot" viewBox="0 0 410 332" aria-hidden="true"></svg>
+<div id="dropKey"></div>
+<figcaption>One drop per sample. Each view shows a separate set of totals. A drop’s position does not track an individual vendor.</figcaption></figure>
+</div>
+<details><summary>Is five days a safety limit?</summary><p>No. Five days was how the researchers split the sample. The differences they measured between duration groups were statistically uncertain. Days alone leave out hours of heating, temperature, food load and storage. This study did not track cancer in customers.</p></details>
+</section>
+<section id="oils"><span class="tag">At the shop / Reading the bottle</span>
+<h2>Sunflower or soybean?</h2>
+<p class="intro">For high-heat frying, look for the words <strong>high oleic</strong>. Between ordinary sunflower and ordinary soybean oil, there’s no clear winner for every frying job.</p>
+<div class="filters" role="group" aria-label="Compare oils by purpose" id="oilQuestions"><button>Heat stability</button><button>Everyday cooking</button><button>Cancer risk</button></div>
+<div id="oilAnswer" aria-live="polite"><h3 id="oilTitle"></h3><p id="oilDetail"></p><a id="oilLink">Check the evidence</a></div>
+<div id="fatChart">
+<p class="tag">Oleic acid in two sunflower oils tested in one experiment</p>
+<div class="fatRow">High-oleic sunflower <b>87%</b><div><i style="width:87%"></i></div></div>
+<div class="fatRow">Regular sunflower <b>17%</b><div><i style="width:17%"></i></div></div>
+<p class="muted">Oleic acid is a type of fat that resists oxidation relatively well. These are percentages of the fats in two specific oils, not safety scores or percentages of risk reduced.</p>
+</div>
+<details><summary>Why do some experiments disagree?</summary><p>Researchers measure different changes. One experiment checked chemical signs of damage during simulated heating. A <a href="https://doi.org/10.1007/s11746-006-1208-9">different experiment</a> measured total polar compounds, a broad marker of oil breakdown, and found similar results for its two sunflower oils. Check the exact product, the test and what was fried before declaring a winner.</p></details>
+<details><summary>What about palm oil or a vegetable blend?</summary><p>Palm oil contains more saturated fat than sunflower and soybean oils. For heart health, the <a href="https://www.heart.org/en/healthy-living/healthy-eating/eat-smart/fats/healthy-cooking-oils">American Heart Association</a> favours unsaturated oils. A blend can contain several oils. Read the ingredients rather than assuming its composition from the name or colour.</p></details>
+</section>
+<section id="street"><span class="tag">At the stall / What was actually tested?</span>
+<h2>From kelewele to fried yam</h2>
+<div class="filters" role="group" id="snacks" aria-label="Street foods"></div>
+<div id="snackText" aria-live="polite"><strong id="snackLabel"></strong><p id="snackNote"></p><a id="snackRef">See the study</a></div>
+<h3>Three things happen around a fryer</h3>
+<div class="filters" role="group" id="routes" aria-label="Choose an exposure"><button>In the oil</button><button>In the food</button><button>In the air</button></div>
+<div aria-live="polite"><p id="routeDetail"></p><a id="routeLink">Read the source</a></div>
+<details open><summary>What can I do at home?</summary>
+<p>Use fresh oil. For deep frying, a thermometer helps keep the oil within the <a href="https://www.cfs.gov.hk/english/multimedia/multimedia_pub/multimedia_pub_fsf_160_02.html">150–180°C guidance range</a>. Remove loose crumbs between batches. Don’t let the oil sit smoking. Use an extractor vented outside, or <a href="https://www.epa.gov/indoor-air-quality-iaq/strategies-improving-indoor-air-quality-while-cooking-infographic">open windows when safe</a>.</p>
+<p>Replace oil that smells rancid, smokes at normal frying temperatures or produces persistent foam. Adding fresh oil cannot undo earlier breakdown. Oil can deteriorate before you see obvious warning signs.</p></details>
+<details><summary>What can I ask a vendor?</summary><p>“When did you last change the whole pan of oil?” tells you more than asking when it was topped up. Look for a clean fryer with few burnt bits. You cannot tell how many times oil has been heated from its colour, especially with spices or naturally dark oils.</p></details>
+</section>
 <section id="dishes"><span class="tag">From market to plate</span><h2>What about my food?</h2><div id="picker"><label for="food">Choose a food</label><select id="food"></select></div>
 <div id="plateText" aria-live="polite"><h3 id="plateTitle"></h3><p id="plateNote"></p><a id="jump">See related evidence</a></div>
 <p>For food storage, the <a href="https://www.who.int/news-room/fact-sheets/detail/mycotoxins">WHO</a> advises keeping grains and nuts dry and discarding mouldy, discoloured or shrivelled grains and nuts. Appearance alone cannot confirm safety.</p></section>
-<section id="sources"><h2>Evidence &amp; limitations</h2><p>No study shown here counted cancer cases caused by eating a specific dish. The locations, years, foods and laboratory methods differ. Comparing city percentages as a league table would be misleading.</p>
+<section id="sources"><h2>Evidence &amp; limitations</h2><p>No study shown here counted cancer cases caused by eating a specific dish. The Ho survey, the Ghanaian frying experiment and international oil tests answer different questions. The locations, years, foods and laboratory methods differ. Comparing city percentages as a league table would be misleading.</p>
 <ol id="refs"></ol><a href="evidence.csv" download>Download the evidence table</a> · <a href="../index.html?topic=GHA-R01#audit">Import AI reviews</a>
 <details><summary>Check these findings with another AI</summary><p>Start with the independent prompt. Save the reply before using the verification prompt. Each finding has its own identifier. No data is sent automatically.</p><div id="promptChoice" class="filters"><button>Research</button><button>Verify</button></div><textarea id="prompt" aria-label="Atlas research prompt" style="width:100%;height:165px;font:inherit" readonly></textarea><button id="copy">Copy prompt</button></details></section>
 </main>
@@ -117,7 +165,8 @@ const sites=[
  ['Accra','Greater Accra',-.19,5.56,'Maize & groundnuts','Six markets, 92 raw samples','Select maize or groundnuts to compare the 2024 results. A separate study looked at Ga kenkey.','grains'],
  ['Tamale','Northern',-.84,9.4,'Groundnut products','Four ways to prepare groundnuts','A study in three markets looked at roasted nuts, paste and two groundnut snacks.','tamale'],
  ['Kumasi','Ashanti',-1.62,6.69,'Smoked fish','A market basket of five fish groups','What exactly did the researchers count in 30 smoked fish samples?','kumasi'],
- ['Sekondi','Western',-1.71,4.94,'Kilns & fuels','Same fish, different smoke','Mackerel and barracuda bought here were used in a kiln experiment. Try changing the fish or the chemical being measured.','smoke']];
+ ['Sekondi','Western',-1.71,4.94,'Kilns & fuels','Same fish, different smoke','Mackerel and barracuda bought here were used in a kiln experiment. Try changing the fish or the chemical being measured.','smoke'],
+ ['Ho','Volta',.47,6.61,'Reused frying oil','Twenty samples from food vendors','Compare how often vendors changed oil and what they fried, from yam to plantain.','frying']];
 const paths={},pins=[];
 for(const [region,d] of Object.entries(data.map)){
  const i=sites.findIndex(s=>s[1]===region),path=svg($('borders'),'path',{d,'fill-rule':'evenodd'});
@@ -125,7 +174,7 @@ for(const [region,d] of Object.entries(data.map)){
 }
 sites.forEach(([city,region,lon,lat,label],i)=>{
  const b=document.createElement('button');b.innerHTML='<span></span><b>'+city+'</b><small>'+label+'</small>';$('cities').append(b);
- const x=260+lon*76,y=25+(11.25-lat)*76,side=i<2?1:-1,tx=side>0?400:5,ty=y+[17,-16,-15,20][i];
+ const x=260+lon*76,y=25+(11.25-lat)*76,side=i<2||i===4?1:-1,tx=side>0?400:5,ty=y+[17,-16,-15,20,-22][i];
  const g=svg($('pins'),'g',{'data-city':city});g.onclick=()=>choose(i);
  svg(g,'path',{d:'M'+x+' '+y+'L'+(tx-side*4)+' '+ty,stroke:'var(--ink)','stroke-width':1.5,fill:'none'});
  svg(g,'text',{x:tx,y:ty-6,'text-anchor':side>0?'end':'start'},city);
@@ -133,7 +182,7 @@ sites.forEach(([city,region,lon,lat,label],i)=>{
 });
 const choose=control('cities',i=>{
  sites.forEach((s,k)=>{paths[s[1]].classList.toggle('chosen',i===k);pins[k].setAttribute('fill',i===k?'var(--hotpin,#ef6336)':'var(--ink)');pins[k].setAttribute('r',i===k?12:8)});
- const s=sites[i];put('locationTitle',s[5]);put('locationStory',s[6]);$('viewStudy').onclick=()=>{location.hash=s[7]}
+ const s=sites[i];put('locationTitle',s[5]);put('locationStory',s[6]);$('viewStudy').onclick=()=>{location.hash=s[7];$(s[7]).scrollIntoView()}
 });
 control('grainSwitch',i=>{
  const [name,pct,n,low,high]=i?['groundnut',70,44,'0.20','627']:['maize',98,48,'0.60','1,065'];
@@ -167,7 +216,59 @@ function drawFish(){
 }
 control('species',i=>{fish=i?'Barracuda':'Mackerel';drawFish()});control('chem',i=>{chem=i?'bap':'pah4';drawFish()});$('limit').onchange=drawFish;
 control('quiz',i=>put('feedback',(i?'Exactly. ':'Check what was counted. ')+'The researchers tested 30 fish samples. The number 12 refers to different chemicals.'),-1);
+const hoViews=[
+ ['Duration',1,'vendors reported reusing oil for more than five days. The survey did not say how many batches each pan handled.'],
+ ['Replacement',4,'vendors said they topped up the oil without replacing the whole batch. Adding fresh oil leaves older oil in the pan.'],
+ ['Food',0,'samples came from vendors frying plant foods only. The study grouped yam, plantain and potatoes together.'],
+ ['Label',0,'vendors reported Frytol. The survey mixed brand and oil names, so these labels cannot establish the fatty-acid composition or compare sunflower with soy.']
+];
+const palette=['#327e69','#d4910b','#7675c9','#bc573d','#8b4981'];
+control('oilViews',i=>{
+ const [key,featured,note]=hoViews[i],rows=data.frying.filter(r=>r.measure===key);
+ const n=rows.reduce((s,r)=>s+Number(r.samples),0);
+ put('oilCount',rows[featured].samples+' of '+n);put('oilTake',note);
+ $('dropKey').replaceChildren();$('dropPlot').replaceChildren();
+ let j=0;
+ rows.forEach((r,k)=>{
+  const swatch=document.createElement('div');swatch.style.setProperty('--inkColor',palette[k]);
+  swatch.textContent=r.category+' · '+r.samples;$('dropKey').append(swatch);
+  for(let l=0;l<Number(r.samples);l++,j++){
+   const a=(j%5)*80+44,b=42+Math.floor(j/5)*81;
+   const g=svg($('dropPlot'),'g',{transform:'translate('+a+' '+b+') rotate('+(-22+11*(j%5))+')'});
+   svg(g,'path',{d:'M0 -36 C-4 -23 -28 -7 -28 8 A28 28 0 0 0 28 8 C28 -7 4 -23 0 -36Z',fill:palette[k]});
+   svg(g,'path',{d:'M-5 -17 Q-33 5 -13 23 Q-23 7 -5 -17',fill:'#fff',opacity:.52});
+   svg(g,'path',{d:'M6 28 Q23 23 21 4',fill:'none',stroke:'#fff','stroke-width':2,opacity:.6});
+  }
+ });
+});
+const ref=id=>data.evidence.find(row=>row.claim_id==='GHA-R'+id).source;
+const answers=[
+ ['For high heat, I’d pick high-oleic sunflower over ordinary soybean.','In a simulated frying study at 185°C, the high-oleic sunflower sample resisted heat damage better than the regular sunflower and soybean samples on the measures tested. That was a laboratory comparison. The temperature was a test condition, not a cooking target.','10'],
+ ['For everyday cooking, either ordinary oil can work.','The American Heart Association lists both sunflower and soybean oils as options for cooking. Both are rich in unsaturated fats. At home, its guidance is to avoid reusing or reheating cooking oil.','14'],
+ ['No cancer-risk winner has been established here.','A Ghanaian thesis found that chemical levels varied with oil, food and frying session. Some compounds were present in fresh oil too. Measuring chemicals or modelling exposure cannot show which bottle causes fewer cancers in people.','09']
+];
+control('oilQuestions',i=>{let [title,detail,id]=answers[i];put('oilTitle',title);put('oilDetail',detail);$('oilLink').href=ref(id);$('fatChart').hidden=i!==0});
+const routes=[
+ ['Heat and oxygen change fats. Water from food also breaks some fat molecules apart. Over time, smaller compounds such as aldehydes can form, and other molecules join into larger ones. Straining removes crumbs but cannot reverse these chemical changes.','https://pubmed.ncbi.nlm.nih.gov/22800882/'],
+ ['Starchy foods can form acrylamide during high-temperature cooking, even with fresh oil. Avoid heavy browning or burning. Human studies have not found a consistent link between acrylamide in the diet and cancer. This is separate from chemicals measured in reused oil.',ref('15')],
+ ['IARC classifies emissions from high-temperature frying as probably carcinogenic to humans. That concerns breathing fumes, especially relevant to someone cooking for hours. It does not give a cancer risk per serving of kelewele.',ref('12')]
+];
+control('routes',i=>{put('routeDetail',routes[i][0]);$('routeLink').href=routes[i][1]});
+const snacks=[
+ ['Kelewele','Related evidence only','Ho vendors reported frying plantain, but the study did not isolate spiced ripe plantain. The separate experiment used chips. Neither establishes a cancer risk per portion of kelewele.','08'],
+ ['Fried yam','Vendor oil sampled','Yam was among the foods fried by Ho vendors. Researchers collected oil, not servings of yam. We cannot turn a vendor’s reuse history into a chemical dose for a serving.','08'],
+ ['Fried plantain','Vendor oil sampled','Plantain was among the plant foods in Ho. The study did not report separate results for ripe or unripe slices, thickness or degree of browning.','08'],
+ ['Plantain chips','Food and oil tested','A University of Ghana thesis measured smoke-related chemicals called PAHs in chips and oils. Its three frying sessions cannot tell us how many times every vendor can safely reuse oil.','09'],
+ ['Koose (bean cakes)','Bean cakes tested','The Ghanaian experiment included bean cakes. The results belong to the recipes and oils tested. They cannot establish what is in a particular vendor’s koose.','09'],
+ ['Doughnuts','Food and oil tested','Doughnuts were tested alongside plantain chips and bean cakes. The researchers measured chemicals and estimated exposure. They did not measure illness among customers.','09'],
+ ['Bofrot','Related evidence only','Doughnuts were studied. We have not confirmed that the recipe and preparation matched a specific type of bofrot.','09'],
+ ['Potato chips','Vendor oil sampled','Ho vendors mentioned potatoes. The paper does not provide a separate result for potato chips or compare them with yam.','08']
+];
+snacks.forEach(([name])=>{let b=document.createElement('button');b.textContent=name;$('snacks').append(b)});
+const pickSnack=control('snacks',i=>{put('snackLabel',snacks[i][1]);put('snackNote',snacks[i][2]);$('snackRef').href=ref(snacks[i][3])});
+
 const foods=[
+ ...snacks.map(([name,label,note])=>[name,label,note,"street"]),
  ['Banku','Ingredient evidence','The Accra team tested raw maize. It did not test cooked banku. The results cannot tell us the amount in a serving.','grains'],
  ['Ga kenkey','Processing evidence','A separate 1996 study examined the dough and finished food. You can compare how two pairs of aflatoxins changed during cooking.','kenkey'],
  ['Groundnut soup','Ingredient evidence','Researchers tested groundnuts in Accra and paste in Tamale. Neither study measured a serving of soup.','tamale'],
@@ -179,7 +280,7 @@ const foods=[
  ['Smoked barracuda','Kiln experiment','The researchers reported three smoking conditions. There is no Chorkor comparison in the barracuda table.','smoke'],
  ['Smoked herring','Market sample','Herring was included in the Kumasi study. The Sekondi kiln numbers apply to other species.','kumasi']];
 foods.forEach((f,i)=>$('food').add(new Option(f[0],i)));
-$('food').onchange=()=>{let f=foods[$('food').selectedIndex];put('plateTitle',f[1]);put('plateNote',f[2]);$('jump').href='#'+f[3];$('jump').onclick=()=>{if(f[3]==='smoke')$('species').children[f[0].includes('barracuda')?1:0].click()}};$('food').onchange();
+$('food').onchange=()=>{let f=foods[$('food').selectedIndex];put('plateTitle',f[1]);put('plateNote',f[2]);$('jump').href='#'+f[3];$('jump').onclick=()=>{if(f[3]==='street')pickSnack($('food').selectedIndex);if(f[3]==='smoke')$('species').children[f[0].includes('barracuda')?1:0].click()}};$('food').onchange();
 const sources=new Map();for(let item of data.evidence){if(!sources.has(item.source))sources.set(item.source,[]);sources.get(item.source).push(item)}
 for(let [url,records] of sources){let li=document.createElement('li'),a=document.createElement('a');a.href=url;a.textContent=records.map(r=>r.population_or_scope).join(' / ');li.append(a,' · '+records.map(r=>r.claim_id).join(', '));$('refs').append(li)}
 control('promptChoice',i=>{$('prompt').value=i?data.check:data.first;put('copy','Copy prompt')});

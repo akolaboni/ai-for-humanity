@@ -62,4 +62,4 @@ Each collection includes source-linked findings, a CSV, open questions, qualific
 
 ## Ghanaian Food Atlas
 
-[Explore the map](food-atlas/index.html) · [Evidence, methods and prompts](food-atlas/README.md). The first edition covers four study locations and five Ghanaian studies. It separates sample results from exposure estimates and cancer outcomes.
+[Explore the map](food-atlas/index.html) · [Evidence, methods and prompts](food-atlas/README.md). The atlas covers five study locations and includes [street food and frying oil](food-atlas/index.html#frying). It separates sample results from exposure estimates and cancer outcomes.

@@ -1,0 +1,14 @@
+measure,category,samples
+Duration,Five days or fewer,11
+Duration,More than five days,9
+Replacement,Daily,2
+Replacement,Twice weekly,5
+Replacement,Weekly,5
+Replacement,Monthly,5
+Replacement,Top-ups only,3
+Food,Plant foods only,13
+Food,Animal foods only,5
+Food,Both,2
+Label,Frytol,18
+Label,Sunflower,1
+Label,Unoli,1

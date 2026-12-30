@@ -17,3 +17,7 @@ Added three [Rabbit Hole investigations](rabbit-hole/README.md) and five [Resear
 ## Ghanaian Food Atlas · Preview edition
 
 Added a map of four study locations, five studies, seven claim IDs, a guide to ten foods and interactive comparisons of raw ingredients, maize dough processing and fish smoking. The map represents research coverage. It cannot estimate cancer risk by region.
+
+## Food atlas · Frying oil
+
+Added Ho to the map, an interactive view of 20 oil samples, a sunflower and soybean comparison and eight street-food entries. GHA-R08 through GHA-R15 distinguish food and oil measurements, cooking fumes, laboratory tests and health guidance.

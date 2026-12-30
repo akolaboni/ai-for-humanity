@@ -19,7 +19,10 @@ for code,slug in [('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS'
  data['library'][code]={'slug':slug,'first':(folder/'research-prompt.md').read_text(),'second':(folder/'verification-prompt.md').read_text(),'question':(folder/'open-questions.md').read_text().splitlines()[2],'corrections':(folder/'corrections.md').read_text()}
 # The atlas also uses the notebook's claim review and import controls.
 food=p/'food-atlas'
-atlas=dict(map=json.loads((food/'regions.json').read_text()),fish=rows('food-atlas/fish.csv'),evidence=rows('food-atlas/evidence.csv'),summary=(food/'findings/accra.md').read_text().strip(),first=(food/'research-prompt.md').read_text(),check=(food/'verification-prompt.md').read_text())
+atlas=dict(frying=rows('food-atlas/frying.csv'),map=json.loads((food/'regions.json').read_text()),fish=rows('food-atlas/fish.csv'),evidence=rows('food-atlas/evidence.csv'),summary=(food/'findings/accra.md').read_text().strip(),first=(food/'research-prompt.md').read_text(),check=(food/'verification-prompt.md').read_text())
+for measure in ['Duration','Replacement','Food','Label']:
+ assert sum(int(row['samples']) for row in atlas['frying'] if row['measure']==measure)==20
+assert 'Volta' in atlas['map']
 assert len(atlas['map'])==16 and len(atlas['fish'])==10
 assert all(r['bap_mean']=='ND' or float(r['bap_mean'])<=float(r['pah4_mean']) for r in atlas['fish'])
 assert all(r['claim_id'] in atlas['check'] for r in atlas['evidence'])
