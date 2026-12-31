@@ -25,3 +25,10 @@ Added Ho to the map, an interactive view of 20 oil samples, a sunflower and soyb
 ## Food atlas · Cooking oils in Ghana
 
 Added 21 retailer listings, editable unit prices, a whole-pack calculator and separate trial charts for three oil types. The review library now covers 18 Ghanaian Food Atlas claims. No brand-specific safe reuse counts are assigned.
+
+## Breast cancer and The Common Thread · 31 December 2026
+
+- Added a fifth medicine collection. The breast cancer fan uses 312 participant marks and 63 recorded relapses across four marker histories. It can be unfolded into a grid.
+- Added Hidden Signals with an observation puzzle and examples from three published studies.
+- Added a four-condition comparison of immune activity, clinical outcomes and remaining uncertainty. The Halassy case is counted once.
+- The prior 27-round integrity review predates this release. The new material awaits independent review.

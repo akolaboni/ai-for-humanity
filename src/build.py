@@ -10,8 +10,11 @@ for row in data['metrics']:
  for key in ['burden','prevalence']:
   assert 0<int(row[key+'_low'])<=int(row[key])<=int(row[key+'_high'])
 assert {r['id'] for r in data['metrics']}=={r['id'] for r in data['activity']}
+data['breast']=rows('medicine/breast-cancer/marker.csv')
+assert [r['periods'] for r in data['breast']]==['Neither period','First period only','Second period only','Both periods']
+assert sum(int(r['total']) for r in data['breast'])==312 and sum(int(r['relapse']) for r in data['breast'])==63
 data['library']={}
-for code,slug in [('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS','pcos')]:
+for code,slug in [('BC','breast-cancer'),('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS','pcos')]:
  folder=p/'medicine'/slug
  claims=rows(folder/'evidence.csv')
  assert claims==[r for r in data['claims'] if r['claim_id'].startswith(code+'-')]
@@ -103,3 +106,9 @@ for group in ('SPIOMET','Combined pill'):
  assert sum(int(r['percent']) for r in data['studies'] if r['group']==group)==100
 assert all(0<=int(r['positive_days'])<=int(r['sampled_days']) for r in data['counts'])
 (p/'index.html').write_text((base/'template.html').read_text().replace('DATA_HERE',json.dumps(data).replace('<',r'\u003c')))
+
+# Avoid collisions between a study detail and a homepage section.
+for page in [p/'index.html', *p.glob('common-thread/*/index.html')]:
+ html=page.read_text().split('<script>')[0]
+ ids=re.findall(r' id="([^"]+)"',html)
+ assert len(set(ids))==len(ids),page

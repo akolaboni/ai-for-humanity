@@ -1,0 +1,9 @@
+id,topic,measure,limit,source
+HS1,Breast cancer,Recorded recurrence by marker history,Selected cohort with variable follow-up,https://pmc.ncbi.nlm.nih.gov/articles/PMC3218949/
+HS2,Herpes,Detection by day one and day thirty,Detection depends on time sampled,https://pmc.ncbi.nlm.nih.gov/articles/PMC2730769/
+HS3,PCOS,Two twelve-week ovulation windows,Unobserved weeks unknown,https://academic.oup.com/jes/article/4/5/bvaa032/5805163
+IR0,Halassy case,Immune cells in tissue and 45 months without recurrence,Multiple treatments in one patient,https://www.mdpi.com/2076-393X/12/9/958
+IR1,Breast cancer,Five-year overall survival in KEYNOTE-522,Checkpoint therapy is distinct from oncolytic virotherapy,https://pubmed.ncbi.nlm.nih.gov/39282906/
+IR2,Colon cancer,Pathological response in NICHE-2,Selected mismatch repair deficient tumours and no randomized control,https://pubmed.ncbi.nlm.nih.gov/38838311/
+IR3,Herpes,GEN-003 immune response and shedding,Partial reduction from baseline cannot establish clearance,https://pubmed.ncbi.nlm.nih.gov/31103365/
+IR4,PCOS,Group differences in C-reactive protein,Association cannot establish the cause of PCOS,https://pubmed.ncbi.nlm.nih.gov/33800490/

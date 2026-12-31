@@ -28,13 +28,15 @@ Start with [What counts as recovery?](001-outcomes.md), a comparison of herpes s
 
 ## The Common Thread
 
+Start with [Hidden Signals](common-thread/hidden-signals/index.html) and [What does the immune system see?](common-thread/immune-recognition/index.html). [Read the source index](common-thread/README.md).
+
 Explore connections across fields in the [interactive notebook](index.html). Open the HTML file locally. Try the data exercise, then copy a question for another AI and compare its reasoning. You can also use the [independent research prompt](REVIEW-PROMPT.md) on its own.
 
 [Project credits](CREDITS.md) include OpenAI Codex for research and development assistance.
 
 ## Contributors
 
-The human project lead sets the questions and editorial direction. OpenAI Codex coordinates the project and builds the interactive tools. The HSV persistence, cure evidence and clinical trials agents contributed separate literature reviews. The four dedicated Codex topic chats continue the research. [See each contribution](CREDITS.md).
+The human project lead sets the questions and editorial direction. OpenAI Codex coordinates the project and builds the interactive tools. The HSV persistence, cure evidence and clinical trials agents contributed separate literature reviews. The five dedicated medical topic chats continue the research. [See each contribution](CREDITS.md).
 
 ## Explore the homepage
 
@@ -44,8 +46,9 @@ To rebuild the notebook after editing the CSVs, prompts or [HTML template](src/t
 
 ## Medicine library
 
-Read the [four topic collections](medicine/README.md) or explore the **Findings** section of each interactive study. Each collection includes one sourced summary per round, questions, corrections, evidence and a two-step review workflow. The complete working notes remain private.
+Read the [five topic collections](medicine/README.md) or explore the **Findings** section of each interactive study. Each collection includes one sourced summary per round, questions, corrections, evidence and a two-step review workflow. The complete working notes remain private.
 
+- [Breast cancer](medicine/breast-cancer/README.md) · 1 dedicated round
 - [Colon cancer](medicine/colon-cancer/README.md) · 9 rounds
 - [Ebola](medicine/ebola/README.md) · 8 rounds
 - [Herpes](medicine/herpes/README.md) · 5 rounds
@@ -56,7 +59,7 @@ Read the [four topic collections](medicine/README.md) or explore the **Findings*
 ## Investigations and audits
 
 - [The Rabbit Hole](rabbit-hole/README.md) follows questions about automated research checks, chiropractic claims and carrying loads on the head.
-- [Research Integrity](research-integrity/README.md) traces corrections and unresolved questions across the four medical projects and the notebook as a whole.
+- [Research Integrity](research-integrity/README.md) traces corrections and unresolved questions across the original four medical projects and the notebook as a whole.
 
 Each collection includes source-linked findings, a CSV, open questions, qualifications and separate research and verification prompts. The two libraries have their own registers. An audit of an existing study does not add a second study to the evidence.
 

@@ -25,3 +25,7 @@ These are distinct assignments with a shared AI provider. External expert review
 ## Ghanaian Food Atlas
 
 The human project lead proposed the food and cancer question. The Ghanaian Food & Cancer Codex chat reviewed the original studies and flagged exposure and sampling limits. The coordinating Codex agent checked the fish tables, compiled the evidence register and built the map, food guide and interactions. See the [map attribution and data notes](food-atlas/README.md). No independent clinical endorsement is implied.
+
+## Breast cancer and The Common Thread
+
+The project lead proposed comparing immune recognition across conditions. The Breast Cancer chat reviewed clinical outcomes and the PCOS chat examined late recurrence. OpenAI Codex coordinated the cross-field reading, data art, controls and calculations. This round has no independent clinical sign-off.

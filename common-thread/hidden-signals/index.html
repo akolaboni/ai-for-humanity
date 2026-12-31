@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hidden Signals · The Curious Generalist</title>
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:auto;max-width:1170px;padding:0 5% 60px;font:17px/1.55 "Helvetica Neue",Arial,sans-serif;color:#151b29;background:#fffefb;--blue:#294eca;--red:#af3818;--line:#d6dbe1}
+header,.row,nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{border-bottom:1px solid;padding:17px 0;font-size:15px}header b{font-size:22px;letter-spacing:-.05em}
+h1,h2,h3{letter-spacing:-.05em;line-height:1.05;margin:14px 0 18px;text-wrap:balance}h1{font-size:clamp(52px,8vw,92px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:25px}
+p{max-width:66ch;margin:10px 0 18px}.lead{font-size:clamp(18px,2vw,22px);max-width:54ch}
+small,footer,figcaption{font-size:15px;color:#505b70}section{padding:40px 0;border-bottom:1px solid var(--line)}
+figure{margin:24px 0 12px}svg{display:block;width:100%;height:auto}
+button{background:transparent;color:inherit;cursor:pointer;border:1px solid #bdc3d2;font:inherit;font-size:15px;min-height:42px;padding:9px 14px;border-radius:4px}
+button[aria-pressed=true],button:hover{background:#151b29;color:white}a{color:var(--blue);text-underline-offset:4px}
+:focus-visible{outline:3px solid #e79726;outline-offset:3px}
+.sliders{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin:24px 0}input[type=range]{display:block;width:100%;accent-color:var(--blue);margin:10px 0}
+label,summary{font-weight:600}label span{display:block;font-size:15px;color:var(--blue)}
+#lesson{border-left:3px solid var(--blue);padding-left:16px;margin:24px 0}
+nav{justify-content:start;gap:6px}#counter{font-size:clamp(26px,4vw,44px);font-weight:bold;letter-spacing:-.045em}
+#marks{display:grid;gap:5px;align-content:start;margin:22px 0}
+#marks i{aspect-ratio:1;border-radius:50%;background:#e0e4ee}
+#marks .on{background:var(--blue)}#marks.month i{aspect-ratio:1/2;border-radius:0;display:grid;place-items:center;font-size:12px;font-style:normal}
+#marks.month .on{color:white}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:6%;margin:24px 0}
+#answers{margin:16px 0;display:flex;gap:6px;flex-wrap:wrap}summary{cursor:pointer}footer{padding-top:24px}
+#sampleRead{max-width:none;font-variant-numeric:tabular-nums}
+@media(max-width:730px){.columns,.sliders{display:block}.sliders label{display:block;margin:22px 0}#marks{gap:3px}header b{font-size:20px}section{padding:28px 0}button{font-size:14px;padding:8px 10px}.row{gap:8px}#sky{min-height:150px}}
+@media(prefers-reduced-motion:no-preference){#marks i{animation:appear .3s ease-out}@keyframes appear{from{opacity:.3;transform:scale(.65)}}}
+</style>
+<header><b>The Curious Generalist</b><span><a href="../../index.html#thread">The Common Thread / 01</a></span></header>
+<main>
+<section><small>Astronomy · Medicine · Statistics</small><h1>Hidden Signals</h1>
+<p class="lead">In this fictional sky, you watch a star on six nights. Did it stay quiet, or did you miss the flashes?</p>
+<figure><svg id="sky" viewBox="0 0 870 250" preserveAspectRatio="none" role="img" aria-label="Thirty nights of fictional observations"></svg><figcaption>Each column is one night. White rings mark the nights you looked. Orange means you caught a flash. Read from left to right.</figcaption></figure>
+<div class="row"><strong id="sampleRead" aria-live="polite"></strong><button id="reveal" aria-pressed="false">Reveal all 30 nights</button></div>
+<div class="sliders">
+<label>Look every<span id="everyText"></span><input id="every" type="range" min="1" max="10" value="5"></label>
+<label>First observation<span id="startText"></span><input id="start" type="range" min="1" max="5" value="1"></label>
+<label>Detection threshold<span id="levelText"></span><input id="level" type="range" min="1" max="10" value="5"></label></div>
+<div class="row"><button id="preset">Try the same six looks one night later</button><button id="reset">Reset</button></div>
+<div id="lesson"><strong id="conclusion"></strong><p id="reason"></p></div>
+<details><summary>How the example works</summary><p>This is a fictional star, with one short flash every fifth night starting on night two. The six brightness values are 6, 8, 5, 7, 9 and 4 in invented units. A flash registers if you look on that night and it reaches the threshold. The dashed line marks the threshold. The star stays the same when you move the controls.</p><p>In this example we know the hidden pattern. In a real study the unseen events are usually unknown. This exercise is not a model of disease or a recommendation for test timing.</p></details>
+</section>
+<section><small>Published human studies</small><h2>What did the test actually observe?</h2>
+<p>Choose a study. Each picture uses a different unit. The numbers answer different questions and should never be added together.</p>
+<nav id="tabs" aria-label="Clinical example"><button>Breast cancer</button><button>Herpes</button><button>PCOS</button></nav>
+<div class="columns"><div><h3 id="title"></h3><div id="answers"></div><p id="context"></p><a id="paper" target="_blank" rel="noopener">Read the original study</a></div><div aria-live="polite"><div id="counter"></div><div id="marks" aria-hidden="true"></div><small id="legend"></small></div></div>
+<p id="lessonText"></p><small>Each display is an aggregate illustration. Dot positions are arbitrary. They do not represent identifiable patients.</small></section>
+<section><small>Apply the idea / Breast cancer</small><h2>What would show a lasting benefit?</h2>
+<p>Two videos tell the story of one patient. Her tumour responded before surgery, and she later received a year of trastuzumab. The <a href="https://pubmed.ncbi.nlm.nih.gov/39339989/">report</a> described no recurrence 45 months after surgery. Which question can this one case answer?</p>
+<nav id="quiz" aria-label="Choose a question"><button>What happened to her?</button><button>Which treatment prevented recurrence?</button><button>Will it work for others?</button></nav><p id="feedback" role="status"></p>
+<p>To evaluate an added treatment, compare similar groups receiving standard care with and without it. Look for long-term recurrence, survival and harms. <a href="https://pubmed.ncbi.nlm.nih.gov/24529560/">Why early responses need long-term checks</a></p>
+</section><section><small>Next in The Common Thread</small><h2><a href="../immune-recognition/index.html">What does the immune system see?</a></h2></section></main>
+<footer>Personal learning notebook by a non-clinician. OpenAI Codex prepared this prototype using published aggregate results. No independent clinical review. The three examples share a measurement question, not a proposed treatment.</footer>
+<script>
+const $=id=>document.getElementById(id),put=(id,t)=>$(id).textContent=t;
+let visible=false;
+function sky(){
+ const step=+$('every').value;$('start').max=step;
+ const start=+$('start').value,cut=+$('level').value;
+ put('everyText',step===1?'night':step+' nights');put('startText','Night '+start);put('levelText',cut+' / 10');
+ let count=0,hits=0,weak=0,miss=0;
+ let s='<rect width="870" height="250" fill="#101937"/>';
+ for(let j=0;j<150;j++)s+='<circle cx="'+(j*127.5%869)+'" cy="'+((j*j*13.23)%245)+'" r="'+(.45+j%3*.25)+'" fill="#adbeed" opacity=".48"/>';
+ for(let j=1;j<=30;j++){
+ const x=29*j-14.5,v=j%5===2?[6,8,5,7,9,4][Math.floor(j/5)]:0,look=j>=start&&(j-start)%step===0,hit=look&&v>=cut;
+ if(look)count++;if(hit)hits++;if(v&&!look)miss++;if(v&&look&&!hit)weak++;
+ if(look)s+='<rect x="'+(x-12)+'" width="24" height="250" fill="#405ba0" opacity=".43"/>';
+ if(v&&(visible||hit)){
+ const y=211-v*18,col=hit?'#ffac52':'#98aaf8';
+ s+='<path d="M'+x+' 211V'+y+'" stroke="'+col+'" stroke-width="2"/>';
+ for(let i=0;i<12;i++)s+='<path d="M'+x+' '+(y-3)+' v-'+(i%3===0?16:7)+'" stroke="'+col+'" stroke-width="2" transform="rotate('+i*30+' '+x+' '+y+')"/>';
+ s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="'+col+'"/>';
+ }
+ if(look)s+='<circle cx="'+x+'" cy="228" r="7" fill="'+(hit?'#ffac52':'none')+'" stroke="white" stroke-width="2"/>';
+ }
+ s+='<path d="M0 '+(211-cut*18)+'H870" stroke="white" stroke-opacity=".62" stroke-dasharray="5 5"/>';
+ $('sky').innerHTML=s;const status=count+' nights observed · '+hits+' flashes detected';
+ put('sampleRead',status);$('sky').setAttribute('aria-label',status);
+ put('reveal',visible?'Hide unobserved flashes':'Reveal all 30 nights');$('reveal').setAttribute('aria-pressed',visible);
+ put('conclusion',visible?'Six flashes occurred. '+hits+' detected.':hits?'You detected a signal.':'Nothing registered. What can you conclude?');
+ put('reason',visible?miss+' fell between observations. '+weak+' fell below the threshold on nights you looked. Blue marks any missed flashes.':'Shift your first observation or reveal the full record. A detector can only report what it saw while it was on.');
+}
+for(let id of ['every','start','level'])$(id).oninput=sky;
+$('reveal').onclick=()=>{visible=!visible;sky()};
+function setup(n){$('every').value=5;$('start').max=5;$('start').value=n;$('level').value=5;visible=n===2;sky()}
+$('preset').onclick=()=>setup(2);$('reset').onclick=()=>setup(1);sky();
+const studies=[
+ ['Does a blood signal predict relapse?','In a study of 312 women who had no relapse in the first two years, researchers tracked a blood marker called CK-19 mRNA in years 1–2 and 3–5. Compare two of the four groups. Median follow-up was 107 months.','https://pmc.ncbi.nlm.nih.gov/articles/PMC3218949/','A signal in both periods did not guarantee relapse. Negative results in both periods did not rule it out. The study cannot tell us whether any particular cell stayed dormant.',[['Neither period positive',9,80],['Both periods positive',36,99]],'Blue dots show people with recorded relapse by the study cutoff. Grey dots show people without recorded relapse.'],
+ ['How much does a longer window reveal?','Researchers followed 308 people with HSV-2 antibodies. They counted people with at least one positive genital swab for herpes simplex virus DNA. The same people contribute to both views.','https://pmc.ncbi.nlm.nih.gov/articles/PMC2730769/','A longer observation period found 187 more people with at least one positive swab. The change describes detection in a group that already had HSV-2 antibodies.',[['First day',51,308],['First 30 days',238,308]],'One dot per participant. Blue means at least one detection during the selected window. Grey means no detection recorded.'],
+ ['Which months were observed?','After treatment for polycystic ovary syndrome, researchers monitored ovulation in two 12-week windows. The scale below is elapsed months, with window boundaries at months 3, 6, 9 and 12.','https://academic.oup.com/jes/article/4/5/bvaa032/5805163','An observation in one window cannot fill the gaps between visits. The study did not continuously measure ovulation for the full year.',[['First window',12,12],['Both windows',24,12]],'Each block spans about one month and is labelled by its end. Blue shows the selected observation periods. Grey does not mean no ovulation.']
+];
+let topic=0;
+function show(k){
+ const s=studies[topic],[label,n,d]=s[4][k],month=topic===2;
+ [...$('answers').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===k));
+ put('counter',month?n+' weeks observed':n+' of '+d+' · '+Number((100*n/d).toFixed(2))+'%');
+ $('marks').className=month?'month':'';$('marks').style.gridTemplateColumns='repeat('+(month?12:d===308?22:10)+',1fr)';
+ $('marks').replaceChildren(...Array.from({length:d},(_,i)=>{const e=document.createElement('i');e.classList.toggle('on',month?(i>=3&&i<6)||(k===1&&i>=9):i<n);if(month)e.textContent=i+1;return e}));
+ put('legend',s[5]);put('lessonText',s[3]);
+}
+function select(i){
+ topic=i;const s=studies[i];put('title',s[0]);put('context',s[1]);$('paper').href=s[2];
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j));
+ $('answers').replaceChildren(...s[4].map((v,k)=>{let b=document.createElement('button');b.textContent=v[0];b.onclick=()=>show(k);return b}));show(0)
+}
+[...$('tabs').children].forEach((b,i)=>b.onclick=()=>select(i));select(0);
+[...$('quiz').children].forEach((b,i)=>b.onclick=()=>{put('feedback',['Yes. The report records a sequence of events for one patient.','Several treatments contributed to her care. There was no comparison group to isolate any one effect.','One patient gives us a question to study. We need comparisons with other patients to estimate benefit and harm.'][i]);[...$('quiz').children].forEach(x=>x.setAttribute('aria-pressed',x===b))})
+</script></html>

@@ -29,3 +29,11 @@ Each independent prompt asks for a first answer before revealing our observation
 ## Investigation and audit libraries
 
 The [Rabbit Hole register](rabbit-hole/evidence.csv) uses RNG, CHIRO and LOAD identifiers. The [integrity register](research-integrity/evidence.csv) uses RIC, RIE, RIH, RIP and RIA identifiers. These are curated summaries. The dated [screening table](research-integrity/screened-papers.csv) records the six-paper comparison only. It does not represent the full 210-record audit. Research prompts omit the notebook conclusions, while verification prompts include them. Readers can inspect limits and review each claim separately.
+
+## Breast cancer and cross-field comparisons
+
+The new breast cancer graphic uses [Table 2](https://pmc.ncbi.nlm.nih.gov/articles/PMC3218949/). We divide recorded relapses by the number of women in each marker-history group. The order of the strands is decorative. The fractions are descriptive. They do not adjust for differences in follow-up or model a person's future risk. The initial two-year relapse-free requirement matters. The cancer marker and immune recognition are different questions.
+
+The global estimate comes from [GBD 2021 sheet 429](https://www.healthdata.org/sites/default/files/disease_and_injury/gbd_2021/topic_pdf/cause/429.pdf#page=1), both sexes, Table 2. Prevalence and DALYs happen to round to the same central number. They have different units and uncertainty intervals. The activity menu counts one new dedicated breast cancer synthesis and preserves the earlier 27 summaries in their original projects.
+
+[The Common Thread](common-thread/README.md) uses a [separate source register](common-thread/evidence.csv). The small homepage sky puzzle assumes every flash is bright enough. The full lesson lets users vary detection thresholds. The clinical illustrations show different populations and outcomes, with no shared effect scale.

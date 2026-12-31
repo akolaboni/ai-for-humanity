@@ -25,7 +25,7 @@ small,label{color:var(--muted);font-size:14px;font-weight:500}
 #artControl{gap:0;margin:26px 0 14px;align-items:stretch}#artControl button{border-radius:0;flex:1;text-align:left;padding:12px;border-width:1px 0;font-size:15px}
 #artControl b{display:block;font-size:26px;letter-spacing:-.04em;margin:0 0 3px}
 .figure{text-align:center}.figure svg{width:100%;max-width:485px;display:block;margin:auto;overflow:visible}
-.figure circle{fill:var(--seed);transition:cx .6s,cy .6s,r .6s,fill .22s}.figure .pos{fill:var(--hot)}
+.figure circle:not([fill]){fill:var(--seed);transition:cx .6s,cy .6s,r .6s,fill .22s}.figure .pos{fill:var(--hot)}
 #artRate{font-size:43px;font-weight:600;letter-spacing:-.055em;fill:var(--ink)}#artUnit{fill:var(--muted);font-size:13px}
 #caption{color:var(--muted);font-size:15px;margin:12px auto 0;max-width:48ch;text-wrap:balance}
 #caption:before{content:"";display:inline-block;width:10px;height:10px;border-radius:100%;background:var(--hot);margin-right:6px}
@@ -82,7 +82,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 #medicine,#fields{margin-top:clamp(32px,5vw,70px);border-top:1px solid var(--ink);padding-top:14px}
 #home h2{font-size:25px;letter-spacing:-.04em;margin:0}
 .sectionTitle{display:flex;justify-content:space-between;align-items:center}
-#gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:2.4%;margin-top:20px}
+#gallery{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2%;margin-top:20px}
 .entry{color:inherit;text-decoration:none;display:block}
 .entry svg{display:block;width:90%;margin:6% auto 11%;transition:transform .36s;overflow:visible}
 .entry:hover svg,.entry:focus-visible svg{transform:scale(1.06)}
@@ -90,7 +90,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 .entry strong{display:flex;align-items:center;justify-content:space-between;gap:6px;border-top:1px solid var(--rule);padding-top:13px;font-size:clamp(22px,2vw,28px);letter-spacing:-.045em;line-height:1.15}
 .entry:hover strong{border-color:var(--ink)}
 .entry span{display:block;margin-top:7px;color:var(--muted);line-height:1.4;font-size:16px}
-.entry circle{fill:var(--seed)}.entry circle.pos{fill:var(--hot)}
+.entry circle:not([fill]){fill:var(--seed)}.entry circle.pos{fill:var(--hot)}
 #fields{padding-bottom:30px}#fields p{color:var(--muted)}
 #fields details{margin:0}#fields summary{font-weight:500;font-size:19px}
 #fields summary::marker{color:var(--muted)}
@@ -168,8 +168,16 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 @media(max-width:850px){.artLead,#integrity .artLead{grid-template-columns:1fr;gap:12px;padding:12px 0 30px}.artLead svg{max-width:520px;margin:auto}.artLead .collection a{font-size:15px}.artLead .selectedEntry{min-height:0}.artLead figcaption{margin:8px 0}.artLead .browse{flex-wrap:wrap}}
 @media(prefers-reduced-motion:reduce){.artLead svg g{transition:none}}
 @media(max-width:1190px){#directory{gap:14px;flex-wrap:wrap}.row{flex-wrap:wrap}}
+body{--blush:#ed9eb9;--berry:#9b0f4e}
+:root.dark body{--blush:#804760;--berry:#ffadc9}
+#thread h3{font-size:clamp(26px,3vw,39px)}.secondThread{border-top:1px solid var(--rule)}
+#nightOptions{justify-content:flex-start;gap:8px}#skyLabel{max-width:56ch}
+#choices button:last-child:nth-child(odd){grid-column:1/-1}
+@media(min-width:851px){.entry strong{font-size:clamp(18px,1.9vw,24px)}}
+@media(max-width:1230px){header .row{flex-wrap:wrap}#directory{order:3;width:100%;justify-content:space-between;flex-wrap:wrap;padding-bottom:8px}#tabs{order:3;width:100%;justify-content:space-between}}
+@media(max-width:600px){#tabs{flex-wrap:wrap;justify-content:flex-start;gap:4px 14px}#directory{justify-content:flex-start;gap:6px 14px}}
 </style>
-<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="food-atlas/index.html">Food atlas</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
+<header><div class="wrap"><div class="row"><a class="brand" id="start" href="index.html">The Curious Generalist</a><div id="directory"><a href="#medicine">Medicine</a><a href="#thread">The Common Thread</a><a href="food-atlas/index.html">Food atlas</a><a href="#rabbit">The Rabbit Hole</a><a href="#integrity">Research Integrity</a><a href="#fields">Other fields</a><a href="#team">Contributors</a></div><nav id="tabs" aria-label="Choose a question"></nav><button id="theme">Dark mode</button></div>
 <div class="hero" id="hero"><div><small>The recovery series</small>
 <h1 id="headline">What counts as recovery?</h1><p id="intro"></p>
 <div id="artControl"><button id="groupA">No recognized genital herpes before enrollment</button><button id="groupB">Recognized genital herpes before enrollment</button></div>
@@ -188,8 +196,28 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <p id="sortHelp" role="status" hidden></p>
 <details id="methods" hidden><summary>Sources and uncertainty</summary>
 <p>These are worldwide estimates from the 2021 Global Burden of Disease study, Table 2, both sexes. Each range is a 95% uncertainty interval. The order uses the central estimates. Overlapping ranges make some comparisons uncertain.</p>
-<ul id="sources"></ul><p>The IHME source sheets are 441 (colorectal), 843 (Ebola), 398 (genital HSV-2) and 605 (PCOS). Some links may show an access page. These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
+<ul id="sources"></ul><p>The IHME source sheets are 429 (breast), 441 (colorectal), 843 (Ebola), 398 (genital HSV-2) and 605 (PCOS). Some links may show an access page. These totals depend on how each condition is defined and how long it lasts. Ebola varies sharply by outbreak year. These numbers cannot tell you how serious an illness will be for one person.</p>
 <a href="metrics.csv" download>Download the 2021 estimates</a></details><div id="gallery"></div></section>
+<section id="thread" class="notebook">
+<small>Across disciplines</small>
+<h2>The Common Thread</h2>
+<div class="artLead">
+<div>
+<span class="sub">01 / Astronomy and medicine</span>
+<h3>Hidden Signals</h3>
+<p>What if a star flashes every fifth night, but you always look a night too soon? Shift six observations by one night and watch the same sky tell a different story.</p>
+<div id="nightOptions" class="row" role="group" aria-label="First night of observations"><button>Start on night 1</button><button>Start on night 2</button></div>
+<p><a href="common-thread/hidden-signals/index.html">Explore Hidden Signals</a></p>
+</div>
+<figure><svg id="skyMini" viewBox="0 0 560 300" role="img" aria-labelledby="skyLabel"></svg>
+<figcaption id="skyLabel" aria-live="polite"></figcaption></figure>
+</div>
+<div class="artLead secondThread">
+<div><small>02 / Immunology and clinical evidence</small><h3>What does the immune system see?</h3>
+<p>A tumour sample shows more immune cells. What can we conclude? Follow the question through breast cancer, colon cancer, herpes and PCOS.</p>
+<a href="common-thread/immune-recognition/index.html">Compare the four conditions</a></div>
+<p class="sub">Try this distinction as you read. Seeing a signal, identifying its target and showing a lasting benefit are three separate claims.</p></div>
+</section>
 <section id="ghana" class="notebook"><div class="artLead"><div><small>Food &amp; cancer · Ghana</small><h2>Ghanaian Food Atlas</h2><p>The dots show how often samples from six Accra markets had measurable aflatoxins. Explore food studies across Ghana, from maize and smoked fish to the frying oil used for yam and plantain.</p>
 <a href="food-atlas/index.html">Explore the atlas</a> · <a href="food-atlas/index.html#frying">Frying oil</a> · <a href="food-atlas/oils.html">Compare prices</a> · <a href="?topic=GHA-R01">Review 18 findings</a></div>
 <a href="food-atlas/index.html" aria-label="Explore the Ghanaian Food Atlas"><svg viewBox="0 0 480 234" id="grainArt" role="img" aria-label="Two groups of 100 shapes showing maize and groundnut detection percentages"></svg></a></div></section>
@@ -231,7 +259,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <svg viewBox="0 0 560 410" role="group" aria-label="Research Integrity · Select a entry with the arrow keys"></svg>
 <figcaption><div class="browse"><small></small><button aria-label="Previous entry">Previous</button><button aria-label="Next entry">Next</button></div>
 <div class="selectedEntry" aria-live="polite"></div></figcaption></figure></div>
-<p class="sub">30 December 2026 · We checked selected claims across 27 research rounds and screened 210 indexed records. All four chart datasets held up. This AI-assisted review did not inspect patient records or receive independent expert sign-off.</p>
+<p class="sub">30 December 2026 · We checked selected claims across 27 research rounds and screened 210 indexed records. The four charts available then held up. The new breast cancer graphic is outside that audit. This AI-assisted review did not inspect patient records or receive independent expert sign-off.</p>
 <div id="checks" role="group" aria-label="Filter audit entries"></div>
 <p id="visibleChecks" role="status"></p>
 <div id="log">
@@ -286,9 +314,10 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 <div class="cols"><div><div id="grid" aria-hidden="true"></div><p class="sub">Orange dots show roughly how many days out of 100 tested positive.</p></div>
 <div aria-live="polite"><output id="rate"></output><p id="math"></p><p>One person could contribute many days. This percentage tells us how often swabs detected the virus across all sampled days in this group.</p></div></div>
 <details><summary>Try a hypothetical example</summary><p>Keep the study proportion fixed. Change the number of sampled days to see how a percentage translates into a count.</p><input type="range" min="100" max="1000" step="100" value="200" id="days" aria-label="Hypothetical days"><p id="estimate"></p>Arithmetic illustration only. Individual risk and transmission cannot be estimated here.</details></div>
+<p><a href="common-thread/immune-recognition/index.html" id="immuneLink">Explore the immune recognition question</a></p>
 <p><a id="source" target="_blank" rel="noopener">Read the original source</a></p>
 <aside><small>Check your understanding</small><h3 id="quiz"></h3><button id="yes">Yes</button> <button id="no">No</button><p id="answer" aria-live="polite"></p></aside>
-<details><summary>The Common Thread</summary><p id="thread"></p><p>These comparisons help us ask questions. They cannot establish a medical effect.</p></details></article>
+<details><summary>The Common Thread</summary><p id="topicThread"></p><p>These comparisons help us ask questions. They cannot establish a medical effect.</p></details></article>
 <article id="library"><small id="libraryName">Medicine library</small><h2 id="roundTitle"></h2><p id="nextQuestion"></p><div id="roundList"></div><details><summary>Corrections and qualifications</summary><div id="topicNotes"></div></details><p><a id="topicCSV" download>Download this topic’s evidence</a></p></article>
 <article id="audit"><small>Independent review</small><h2>What would another AI find?</h2>
 <p>Choose any model. Start a fresh chat and paste the prompt below. Save its first answer before you show it our findings. Nothing is sent automatically.</p>
@@ -307,6 +336,7 @@ h1[tabindex="-1"]:focus{outline:none}.brand{color:inherit;text-decoration:none}
 const data=DATA_HERE;
 const $=id=>document.getElementById(id), put=(id,value)=>$(id).textContent=value;
 const lessons={
+'BC-01':['Breast cancer','Does a positive blood marker guarantee recurrence?','', '',false,'','Astronomy · A telescope can miss an object between observations. A blood test also samples a particular time. The analogy explains missed observations, not how tumours grow.'],
 'HSV-01':['Herpes','How often was HSV-2 detected in people who had never recognized genital herpes before enrollment?','Researchers collected swabs from people with herpes simplex virus type 2. A positive swab means the test detected viral DNA. The groups reflect history at enrollment. Lesions were recorded on 85 of the 519 positive days in the group with no prior recognized genital herpes. Switch groups to compare the same measure.','Does this tell us the chance of passing the virus to a partner?',false,'The study counted days with positive tests. It did not count transmissions.','Astronomy · A telescope sees only the nights it observes. What might we miss between observations? Neither example tells us that observations are evenly spaced.'],
 'CC-01':['Colon cancer','Does complete remission guarantee a cure?','Complete remission means all signs of cancer have disappeared in response to treatment. This general cancer definition gives no estimate of how often colon cancer returns.','Can someone be in complete remission while the future remains uncertain?',true,'Remission describes what doctors can detect now. Recurrence is a separate outcome measured over time.','Electrical engineering · A fault may be absent during a test. How long should we keep watching? A circuit cannot tell us how a cancer will behave.'],
 'PCOS-01':['PCOS','What does a more regular cycle tell us about long-term health in PCOS?','Polycystic ovary syndrome can affect menstrual cycles and how the body handles blood sugar. These are separate outcomes.','Can a cycle calendar alone tell us how well someone regulates blood sugar?',false,'We need evidence about blood sugar itself to answer that question.','Gastronomy · A loaf can have a perfect crust while the centre is underbaked. Which property did we actually check? This is an analogy about measurement only.'],
@@ -327,7 +357,7 @@ function loadLibrary(c){
  const key=c.claim_id.split('-')[0],lib=data.library[key],rows=data.claims.filter(r=>r.claim_id.startsWith(key+'-'));
  const rounds=rows.filter(r=>r.claim_id.includes('-R'));
  put('libraryName',lib.area?(lib.area==='rabbit-hole'?'The Rabbit Hole':lib.area==='food-atlas'?'Food & cancer':'Research Integrity'):'Medicine library');
- put('roundTitle',lib.area?lib.name:rounds.length+' rounds of research');
+ put('roundTitle',lib.area?lib.name:rounds.length+(rounds.length===1?' round of research':' rounds of research'));
  $('areaCSV').href=lib.area?lib.area+'/evidence.csv':'evidence.csv';
  $('numbers').hidden=!!lib.area;put('nextQuestion',lib.question);
  $('topicCSV').href=[lib.area||'medicine',lib.slug,'evidence.csv'].filter(Boolean).join('/');
@@ -346,7 +376,7 @@ function loadLibrary(c){
 $('claimChoice').onchange=show;
 function stage(n){const lib=data.library[current.claim_id.split('-')[0]];$('prompt').value=n===1?lib.first:lib.second;put('copy','Copy prompt');put('hint',n===1?'Start a fresh chat for each model you choose. Save its independent answer before showing it any earlier findings.':'Send this only after the first reply. Paste the final JSON block below.');$('first').setAttribute('aria-pressed',n===1);$('second').setAttribute('aria-pressed',n===2)}
 $('first').onclick=()=>stage(1);$('second').onclick=()=>stage(2);
-const team=[['Codex · The Rabbit Hole','Source tracing and cross-field comparisons'],['Codex · Research Integrity','Study checks, audit log and follow-up'],['Codex · Ghanaian Food & Cancer','Ghanaian food studies and exposure checks'],['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
+const team=[['Codex · Breast Cancer','Recurrence and oncolytic virotherapy review'],['Codex · The Rabbit Hole','Source tracing and cross-field comparisons'],['Codex · Research Integrity','Study checks, audit log and follow-up'],['Codex · Ghanaian Food & Cancer','Ghanaian food studies and exposure checks'],['Human project lead','Questions, design references and editorial decisions'],['OpenAI Codex','Coordination, source checks and interactive design'],['Codex · Persistence','Why HSV stays in the body'],['Codex · Cure evidence','Human and animal evidence compared'],['Codex · Clinical trials','Outcomes and limits of human studies'],['Codex · Herpes Cure','Follow-up and overlap between outcomes'],['Codex · Colon Cancer','Follow-up and surgery evidence'],['Codex · PCOS','Ovulation and follow-up evidence'],['Codex · Ebola','Survival comparisons and care after recovery']];
 function credits(){put('total',records.length);$('people').replaceChildren(...team.concat([...new Set(records.map(r=>r.model))].map(m=>[m,'Imported AI review · attribution as supplied'])).map(([name,role])=>{let d=document.createElement('div'),b=document.createElement('b');b.textContent=name;d.append(b,role);return d}))}credits();
 let rings=false;
 const dots=Array.from({length:1000},()=>{let d=document.createElementNS('http://www.w3.org/2000/svg','circle');$('seeds').append(d);return d});
@@ -375,6 +405,15 @@ function show(){
 }
 $('filter').onchange=show;
 const stories={
+'BC-01':{
+ title:'What can a blood signal tell us?',
+ intro:'Researchers followed 312 women treated for breast cancer who had no relapse in the first two years. Compare a blood marker in years 1–2 and 3–5 with recorded relapses. Choose the periods in which the marker was detected.',
+ question:'Does a signal guarantee recurrence?',
+ note:'The marker, CK-19 mRNA, is a molecular message associated with circulating tumour cells. The study grouped blood tests into years 1–2 and 3–5. A positive period means at least one positive sample. Follow-up lasted a median of 107 months, ranging from 38 to 161 months. These groups describe an association. They cannot show whether extra treatment would help.',
+ quiz:'Does a negative result in both periods rule out a later relapse?',
+ answer:'Nine of the 80 women in that group had a recorded relapse. Negative samples cannot prove every cancer cell was gone.',
+ options:['All 312 participants',...data.breast.map(r=>r.periods)],initial:0,action:'Unfold into a grid',undo:'Return to the fan'
+},
 'CC-02':{
  title:'Can follow-up lead to more surgery?',
  intro:'After colorectal cancer treatment, some people had surgery when the cancer returned. Compare four follow-up plans to see how many had another operation aimed at a cure.',
@@ -420,7 +459,7 @@ function control(root,label,k,value,fn){
 }
 function newStory(id){
  const s=stories[id];pick=s.initial;alternate=false;bucket=2;
- put('headline',s.title);put('intro',s.intro);put('question',s.question);put('lesson',s.note);put('quiz',s.quiz);put('thread',s.thread);
+ put('headline',s.title);put('intro',s.intro);put('question',s.question);put('lesson',s.note);put('quiz',s.quiz);put('topicThread',s.thread);
  $('choices').replaceChildren();$('bins').replaceChildren();
  s.options.forEach((label,i)=>control('choices',label,i,pick,k=>pick=k));
  if(id==='PCOS-02')['0–1','2–4','5–6'].forEach((label,i)=>control('bins',label+' ovulations',i,bucket,k=>bucket=k));
@@ -431,7 +470,36 @@ function paint(){
  $('drawing').replaceChildren();put('transform',alternate?s.undo:s.action);$('transform').setAttribute('aria-pressed',String(alternate));
  for(const [root,active] of [['choices',pick],['bins',bucket]])[...$(root).children].forEach((b,i)=>b.setAttribute('aria-pressed',i===active));
  let caption='',result='';
- if(id==='CC-02'){
+ if(id==='BC-01'){
+  const subset=pick?[data.breast[pick-1]]:data.breast;
+  const n=subset.reduce((v,row)=>v+Number(row.total),0),events=subset.reduce((v,row)=>v+Number(row.relapse),0);
+  const cols=Math.ceil(Math.sqrt(n*1.12)),rowsN=Math.ceil(n/cols),gap=Math.min(32,340/cols);
+  let offset=0;
+  for(const row of subset){
+   const total=+row.total,relapse=+row.relapse;
+   for(let j=0;j<total;j++){
+    const i=j+offset,a=-1.41+2.82*(i+.5)/n;
+    const hit=Math.floor((j+1)*relapse/total)>Math.floor(j*relapse/total);
+    const ink=hit?'var(--berry)':'var(--blush)';
+    if(alternate){
+     const size=gap*.69;
+     mark('rect',{x:200+(i%cols-(cols-1)/2)*gap-size/2,y:191+(Math.floor(i/cols)-(rowsN-1)/2)*gap-size/2,width:size,height:size,rx:hit?size*.5:1,fill:ink});
+    }else{
+     const radius=175+98*Math.pow(Math.cos(a),2)+13*Math.cos(8*a)+5*Math.cos(24*a);
+     const dx=Math.sin(a),dy=Math.cos(a);
+     const x=200+radius*dx*.96,y=320-radius*dy;
+     const start=200+dx*26,dir=dx*106;
+     mark('path',{d:'M'+start+' 344 C'+(start+dir*.15)+' 262 '+(x-dir*.6)+' '+(y+44)+' '+x+' '+y,stroke:ink,'stroke-width':hit?2:1,fill:'none',opacity:hit?1:.8});
+     if(hit)mark('circle',{cx:x,cy:y,r:n>160?2.2:3.4,fill:ink})
+    }
+   }
+   offset+=total
+  }
+  words(200,384,events+' of '+n+' · '+Number((100*events/n).toFixed(2))+'%',22);
+  caption='Each '+(alternate?'mark':'strand')+' represents one participant. Pink '+(alternate?'circles':'tips')+' show recorded relapses. The remaining marks show no recorded relapse by the cutoff.';
+  result=events+' of '+n+' women in this view had a recorded relapse. '+(n-events)+' had none recorded. '+(pick===4?'Even with a signal in both periods, 63 had no recorded relapse.':pick===1?'Nine relapses occurred despite negative samples in both periods.':'Follow-up length varied. These are observed counts, not predictions for an individual.');
+ }else if(id==='CC-02'){
+
   const r=rows[pick],n=+r.total,c=+r.count;
   words(200,48,r.percent+'%',42);words(200,74,'underwent surgery aimed at cure');
   const highlight=[];
@@ -476,9 +544,13 @@ function paint(){
  put('artNote',caption);put('finding',result);
 }
 
-function select(c){current=c;let hsv=c.claim_id==="HSV-01";$("map").hidden=$("maplink").hidden=!hsv;let [name,q,l,test,ok,why,t]=lessons[c.claim_id.replace('-02','-01')];[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));$('figure').hidden=!hsv;$('artOther').hidden=hsv;$('artControl').hidden=!hsv;$('choices').hidden=hsv;$('bins').hidden=c.claim_id!=='PCOS-02';$('finding').hidden=hsv;$('numbers').href=hsv?'measurements.csv':'studies.csv';put('headline',hsv?'Can HSV go unnoticed?':'What counts as recovery?');put('intro',hsv?'Yes. Researchers tested swabs from 498 people with HSV-2. Compare groups by whether people had recognized genital herpes before they joined the study.':q);put('tag',c.claim_id+' / '+c.source_type);put('question',q);put('lesson',l);put('quiz',test);put('thread',t);put('answer','');put('notice','');put('copy','Copy prompt');$('lab').hidden=c.claim_id!=='HSV-01';$('source').href=c.source;loadLibrary(c);if(!hsv){const s=stories[c.claim_id];newStory(c.claim_id);ok=false;why=s.answer}
+function select(c){current=c;
+ $('immuneLink').hidden=c.claim_id==='EVD-02';
+ $('immuneLink').href='common-thread/immune-recognition/index.html#'+c.claim_id.split('-')[0];
+let hsv=c.claim_id==="HSV-01";$("map").hidden=$("maplink").hidden=!hsv;let [name,q,l,test,ok,why,t]=lessons[c.claim_id.replace('-02','-01')];[...$('tabs').children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===name));$('figure').hidden=!hsv;$('artOther').hidden=hsv;$('artControl').hidden=!hsv;$('choices').hidden=hsv;$('bins').hidden=c.claim_id!=='PCOS-02';$('finding').hidden=hsv;$('numbers').href=hsv?'measurements.csv':c.claim_id==='BC-01'?'medicine/breast-cancer/marker.csv':'studies.csv';put('headline',hsv?'Can HSV go unnoticed?':'What counts as recovery?');put('intro',hsv?'Yes. Researchers tested swabs from 498 people with HSV-2. Compare groups by whether people had recognized genital herpes before they joined the study.':q);put('tag',c.claim_id+' / '+c.source_type);put('question',q);put('lesson',l);put('quiz',test);put('topicThread',t);put('answer','');put('notice','');put('copy','Copy prompt');$('lab').hidden=c.claim_id!=='HSV-01';$('source').href=c.source;loadLibrary(c);if(!hsv){const s=stories[c.claim_id];newStory(c.claim_id);ok=false;why=s.answer}
 for(let id of ['yes','no'])$(id).onclick=()=>put('answer',((id==='yes')===ok?'Exactly. ':'Take another look. ')+why);show()}
 const previews={
+ 'BC-01':['Does a blood signal predict relapse?','0 0 400 400'],
  'HSV-01':['Can HSV go unnoticed?','0 0 400 400'],
  'CC-02':['Can follow-up lead to more surgery?','0 25 400 400'],
  'PCOS-02':['Did ovulation return after treatment?','0 0 400 400'],
@@ -490,8 +562,8 @@ const captions={
  alpha:'',
  burden:'Most healthy years lost worldwide in 2021 first. One disability-adjusted life year (DALY) represents one healthy year lost to illness or early death.',
  prevalence:'Most people estimated to have the condition worldwide in 2021 first. This includes existing cases, not just new diagnoses.',
- rounds:'Snapshot · 30 December 2026 UTC. Most completed notebook research rounds first. Each round produced a written synthesis. This measures our work, not how close a cure is. Ties are alphabetical.',
- updated:'Newest notebook synthesis edits first. Snapshot · 30 December 2026 UTC. Dates reflect edits to our reports. Later work may be absent.'
+ rounds:'Published summaries per project, most first. The breast cancer collection starts on 31 December 2026. Earlier breast cancer work remains under PCOS. Ties are alphabetical. These counts do not indicate closeness to a cure.',
+ updated:'Newest notebook synthesis edits first. Dates reflect edits to included reports in UTC through 31 December 2026. Later or unpublished work may be absent.'
 };
 const entries=new Map(),tabsById=new Map();
 function rearrange(mode){
@@ -528,6 +600,25 @@ const topicURL=id=>{let u=new URL(location.href);u.hash='';u.searchParams.delete
 const topicName=c=>lessons[c.claim_id.replace('-02','-01')][0];
 const active=data.claims.filter(c=>c.claim_id==='HSV-01'||stories[c.claim_id])
  .sort((a,b)=>topicName(a).localeCompare(topicName(b),'en'));
+function skyPreview(shift){
+ const panel=$('skyMini');panel.replaceChildren();
+ mark('rect',{width:560,height:300,fill:'#111a38'},panel);
+ for(let i=0;i<165;i++)mark('circle',{cx:i*167.3%560,cy:i*i*9.47%300,r:.5+i%3*.28,fill:'#8baff9',opacity:.66},panel);
+ const flashes=[6,8,5,7,9,4];
+ for(let i=0;i<6;i++){
+  const x=40+i*89,observe=x+shift*17.8,fx=x+17.8,y=252-flashes[i]*22;
+  mark('rect',{x:observe-7,y:0,width:14,height:300,fill:'#3a5694',opacity:.65},panel);
+  mark('circle',{cx:observe,cy:278,r:5,fill:'none',stroke:'#fff','stroke-width':2},panel);
+  const tone=shift?'#ffb64e':'#869dfa';
+  mark('path',{d:'M'+fx+' 252V'+y,stroke:tone,'stroke-width':1.5},panel);
+  for(let j=0;j<32;j++)mark('path',{d:'M'+fx+' '+(y-5)+'v-'+(j%8===0?32:j%4===0?20:8+(j%3)*2),stroke:tone,'stroke-width':1.8,transform:'rotate('+j*11.25+' '+fx+' '+y+')'},panel);
+  mark('circle',{cx:fx,cy:y,r:6,fill:tone},panel)
+ }
+ put('skyLabel',(shift?'6 of 6 flashes caught.':'0 of 6 flashes caught.')+' White rings show when you looked. This fictional sky assumes all flashes are bright enough to detect.');
+ [...$('nightOptions').children].forEach((b,i)=>b.setAttribute('aria-pressed',i===shift))
+}
+[...$('nightOptions').children].forEach((b,i)=>b.onclick=()=>skyPreview(i));skyPreview(0);
+
 const special=[data.claims.find(c=>c.claim_id==='GHA-R01')];
 [98,70].forEach((percent,k)=>{
  const x=120+240*k;
