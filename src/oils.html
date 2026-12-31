@@ -31,31 +31,87 @@ summary{font-weight:600;padding:12px 0}details{margin-top:16px;border-top:1px so
 #key small{display:block}.mobile{display:none}
 @media(max-width:850px){.panel,.headline{display:block}nav{order:3;width:100%}.panel{margin-top:14px}.price{grid-template-columns:1fr}.pair>div{width:47.5%}table,tbody{display:block}thead{display:none}tr{display:grid;grid-template-columns:1fr 1fr;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}td,td:last-child{padding:0;border:0;text-align:left}td:nth-child(3){width:auto}td:last-child{text-align:right}td small{font-size:14px}td:first-child b{font-size:18px}.mobile{display:inline}td .texture{max-width:180px}#budget{grid-template-columns:1fr;gap:10px}#budget input{max-width:150px}}
 @media(max-width:590px){body{font-size:16px}.brand{font-size:20px}nav{gap:16px}.pair{display:block}.pair>div{width:100%;margin-top:18px}.price{grid-template-columns:1fr 106px;gap:6px}.headline{padding:26px 0 6px}.tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.tools label:first-child{grid-column:1/-1}#key b{font-size:21px}section{padding:24px 0}.amount{font-size:32px}.options button{font-size:14px}#chart text{font-size:19px}}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{--bg:#fffef9;--fg:#151e16;--line:#d9dfd4;--dim:#565e54;--soft:#f2f4e9;--green:#186347;max-width:1390px;padding-inline:5.4%;font-family:"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;z-index:9;top:0;background:var(--bg);padding:10px 0}
+header:after{content:"";position:absolute;bottom:-2px;height:3px;width:100%;background:var(--green);transform:scaleX(0);transform-origin:left}
+@supports (animation-timeline:scroll()){header:after{animation:progress linear both;animation-timeline:scroll(root)}}
+@keyframes progress{to{transform:scaleX(1)}}
+header a.active,header a:hover{text-decoration:underline;text-underline-offset:5px}
+button{transition:background .18s,color .18s,border-color .18s}button:active{transform:translateY(1px)}
+nav{gap:20px}.headline{display:block;text-align:center;padding:52px 0 10px}.headline p{margin:16px auto 0;max-width:56ch;font-size:18px}
+h1{font-size:clamp(45px,6vw,92px);font-weight:650;letter-spacing:-.065em;margin:13px auto 0}
+h2{letter-spacing:-.052em}.tag{color:var(--green)}.specimens{display:grid;grid-template-columns:repeat(4,1fr);gap:1.6%;margin:10px 0 0}
+.specimen,.specimen[aria-pressed=true]{display:block;color:var(--fg);background:none;border:none;text-align:left;border-radius:0;padding:0 0 17px;border-bottom:2px solid var(--line);position:relative}
+.specimen[aria-pressed=true]{border-color:var(--fg)}
+.specimen svg{width:100%;aspect-ratio:320/310;display:block;overflow:visible;transition:transform .6s cubic-bezier(.18,.7,.2,1);transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rot,0deg)) scale(var(--zoom,1));pointer-events:none}
+.specimen[aria-pressed=true] svg{--zoom:1.04}
+@media(hover:hover){.specimen:hover svg{--zoom:1.09}.specimen:hover{border-color:var(--fg)}}
+.specimen b,.specimen small{display:block;text-align:center}.specimen b{font-size:clamp(20px,2vw,32px);font-weight:600;letter-spacing:-.045em}.specimen small{font-size:14px}
+.specimen[aria-pressed=true] b:before{content:'';display:inline-block;width:10px;height:10px;margin:0 8px 3px 0;background:var(--green);border-radius:50%}
+#inspect{display:grid;grid-template-columns:1fr 1.6fr auto;align-items:center;gap:30px;min-height:146px;padding:22px 0}
+#inspect p{margin:4px 0;font-size:16px}#inspect strong{font-size:clamp(21px,1.85vw,26px);letter-spacing:-.04em}#inspect .options{max-width:250px}#browse{display:block;font-size:15px;margin-top:8px}
+.artTools{display:flex;align-items:end;gap:8px}.artTools select{max-width:240px}
+#compare{padding-top:44px}.pair .preview{display:flex;align-items:center;gap:12px;margin:12px 0}.preview svg{width:100px;height:90px;flex-shrink:0}.preview strong{display:block;font-size:27px;letter-spacing:-.05em;line-height:1.1}.pair>div{border:0;padding:0}.pair{display:grid;grid-template-columns:1fr 1fr;gap:5%}.pair>div{width:auto}
+.price{margin:10px 0}.amount{font-size:clamp(30px,3vw,44px)}#swap{margin-right:7px}
+#budget{background:none;border-block:1px solid var(--line);padding:20px 0;grid-template-columns:200px 1fr}
+#baskets{display:grid;grid-template-columns:repeat(2,1fr);gap:5%;margin:22px 0}
+.basketArt{display:flex;align-items:end;height:77px;gap:3px}.basketArt svg{max-width:40px;max-height:76px}.basketArt span{font-weight:600;padding:5px}
+.cartTitle{font-size:25px;letter-spacing:-.04em}
+#baskets p{margin:4px 0;font-size:15px}
+#priceStrip{display:block;min-height:140px;position:relative;display:flex;gap:5px;align-items:flex-end;padding:24px 0 0;border-bottom:1px solid var(--line)}
+#priceStrip button{background:none;border:0;flex:1;padding:0 0 9px;min-height:44px;display:grid;justify-items:center;align-content:end;gap:6px}
+#priceStrip button span{display:block;width:min(70%,28px);height:var(--h);background:var(--tone);border-radius:60% 60% 50% 50% / 92% 92% 23% 23%;transition:transform .23s;transform-origin:bottom}
+#priceStrip button:hover span,#priceStrip button:focus-visible span{transform:scale(1.09)}#priceStrip button b{font-size:12px;color:var(--dim)}
+#reading{min-height:25px;margin:12px 0 24px;font-size:16px}
+#chart{cursor:crosshair;touch-action:pan-y}#chart circle{transition:cy .28s ease-out}
+#play{font-weight:600}#key>div{display:flex;gap:10px;align-items:center}#key svg{flex-shrink:0;width:66px;height:72px}
+#cycles{cursor:pointer}.panel{margin:24px 0}#cycleBtns button{min-width:48px}
+#prices{scroll-margin-top:14px}#prices tr:hover{background:var(--soft)}
+@supports (animation-timeline:view()){.preview svg,.basketArt,#key svg{animation:enterArt linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
+@keyframes enterArt{from{opacity:.3;transform:translateY(14px) rotate(-6deg)}to{opacity:1;transform:none}}
+@media(max-width:1000px){header{flex-wrap:wrap}.headline{padding-top:30px}#inspect{grid-template-columns:1fr 1.5fr;gap:16px}#inspect>div:last-child{grid-column:1/-1;display:flex;align-items:center;gap:12px;flex-wrap:wrap}#browse{margin:0}nav{font-size:14px;gap:14px}}
+@media(max-width:850px){html{scroll-padding-top:110px}header{gap:4px;padding:6px 0}nav{justify-content:space-between;gap:8px}#priceStrip{gap:2px}#priceStrip button span{width:82%}#priceStrip button b{font-size:10px}.pair{gap:3%}.preview svg{width:70px;height:70px}#budget{grid-template-columns:1fr}.pair .preview strong{font-size:22px}}
+@media(max-width:650px){.headline{text-align:left}.headline p{font-size:16px;margin:12px 0 0}.specimens{grid-template-columns:1fr 1fr;gap:8px 14px}.specimen svg{max-height:155px;margin:auto}.specimen{padding-bottom:8px}.specimen b{font-size:20px}.specimen small{font-size:12px}#inspect{display:block;padding:16px 0}#inspect>div:last-child{margin:12px 0}#inspect p{font-size:15px}.artTools{flex-wrap:wrap;width:100%}.artTools select{flex:1;width:100%}.artTools button{padding:8px}#priceStrip button b{font-size:9px}.pair{grid-template-columns:1fr;gap:12px}.pair>div{margin:0}#baskets{gap:18px}.cartTitle{font-size:20px}#baskets p{font-size:14px}#cycleBtns{gap:5px}#cycleBtns button{min-width:0;flex:1;padding:6px}#swap{margin-right:0}.actions{display:flex;gap:6px}nav{font-size:13px}.meta{font-size:14px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}.specimen svg{transform:none!important}}
+.headline .stamp{font-size:14px;margin-top:7px}
+#pickedCost{display:block;margin-top:5px;font-size:14px}
+#inspect>div:last-child{min-width:0}
+#priceStrip button{border-radius:0}
+@media(max-width:1000px){#inspect>div:last-child label{max-width:100%}}
+@media(max-width:650px){#inspect>div:last-child label{width:100%}.headline .stamp{font-size:13px}}
 </style>
-<header><a class="brand" href="../index.html">The Curious Generalist</a><nav><a href="index.html#oils">Food atlas</a><a href="#prices">Price list</a><a href="#heat">Frying test</a><a href="#method">Sources</a></nav><button id="theme">Dark mode</button></header>
+BOTANICALS
+<header><a class="brand" href="../index.html">The Curious Generalist</a><nav><a href="index.html#oils">Food atlas</a><a href="#compare">Compare</a><a href="#prices">Price list</a><a href="#heat">Frying test</a><a href="#method">Sources</a></nav><button id="theme">Dark mode</button></header>
 <main>
-<div class="headline"><div><span class="tag">Ghanaian Food Atlas / Market notebook</span><h1>Cooking oils in Ghana</h1></div>
-<p>Compare the cost of a litre, then see how three oil types changed under repeated heat. The shop listings and the lab results come from different sources.</p></div>
-<section id="compare"><div class="row"><h2>Compare two bottles</h2><button id="reset">Reset prices &amp; picks</button></div>
+<div class="headline"><span class="tag">Ghanaian Food Atlas / 21 listings · 10 brands</span><h1>Which oil goes in your pan?</h1>
+<p>Pick an illustration to explore the bottles behind it. Compare prices in Ghana cedis and see how different oils held up to heat.</p><p class="stamp">Retail snapshot · 30 December 2026 · Prices exclude delivery</p></div>
+<div id="specimens" class="specimens" role="group" aria-label="Explore by ingredient"></div>
+<div id="inspect">
+<div aria-live="polite"><small id="rangeCount"></small><br><strong id="rangeLabel"></strong></div>
+<p id="explain"></p>
+<div><label>Choose a listing<select id="sample"></select></label><small id="pickedCost" aria-live="polite"></small><div class="options" style="margin-top:8px"><button id="setA">Set A</button><button id="setB">Set B</button><a href="#compare">Compare</a></div><a id="browse" href="#prices">Filter price list</a></div></div>
+<p class="meta" id="selection" role="status"></p>
+<section id="compare"><div class="row"><h2>Two bottles, one budget</h2><div class="actions"><button id="duel">Unoli vs Unoli</button><button id="swap">Swap</button><button id="reset">Reset</button></div></div>
 <p class="meta">Prices in Ghana cedis · Listings reviewed 30 December 2026 · No delivery fees. Edit a pack price to try your local offer.</p>
 <div class="pair" id="picks"></div>
 <div id="budget"><label>Oil needed (litres)<input id="litres" type="number" value="5" step="0.1" min="0.1" max="1000"></label>
-<div aria-live="polite"><p id="saving"></p><p id="packs" class="meta"></p></div></div>
-<p class="meta">The first line compares equal volumes. The checkout total rounds up to whole packs. Your edits stay in this tab and disappear on reload.</p>
+<div aria-live="polite"><p id="saving"></p><p id="packs" class="meta" hidden></p></div></div><div id="baskets" aria-live="polite"></div>
+<p class="meta">Each bottle represents one whole pack. Larger orders show six bottles and the extra count. Your edits stay in this tab and disappear on reload.</p>
 <a href="#heat">See the repeated-frying experiment</a>
 </section>
 <section id="prices"><span class="tag" id="stats"></span><h2>Shop by the litre</h2>
 <p>Choose A or B beside any listing to compare it above. Open a seller’s page to check the current price and ingredients.</p>
 <div class="tools"><label>Search<input id="search" type="search" placeholder="Brand or shop"></label><label>Oil type<select id="type"></select></label><label>Retailer<select id="store"></select></label><label>Sort by<select id="sort"><option>Lowest per litre</option><option>Lowest pack price</option><option>Largest pack</option><option>Brand A–Z</option></select></label><button id="clear">Clear filters</button></div>
 <div class="row"><span id="count" role="status"></span><label><input id="promo" style="display:inline;width:auto;min-height:auto" type="checkbox" checked> Include advertised specials</label></div>
-<table aria-label="Ghana oil prices"><thead><tr><th>Product</th><th>Pack</th><th>GH₵ / litre</th><th>Frying evidence</th><th>Shop</th><th>Compare</th></tr></thead><tbody id="list"></tbody></table>
+<div id="priceStrip" role="group" aria-label="Listed prices by litre · taller drops cost more"></div><p id="reading" class="meta"></p><table aria-label="Ghana oil prices"><thead><tr><th>Product</th><th>Pack</th><th>GH₵ / litre</th><th>Frying evidence</th><th>Shop</th><th>Compare</th></tr></thead><tbody id="list"></tbody></table>
 <p class="meta">Heat descriptions are based on oil type. No listing here has a verified repeated-frying lifetime for that exact pack. “Vegetable oil” alone cannot identify the fat. Prices are a snapshot of indexed listings, not live quotes.</p>
 <a href="oil-prices.csv" download>Download original listings and unit prices</a>
 </section>
 <section id="heat"><span class="tag">Laboratory data / Table 3</span><h2>What changes with each batch?</h2>
 <p>Researchers in Malaysia fried potato strips at 180°C in two runs per oil over five days. Fresh oil replaced samples removed for analysis. Explore the reported checkpoints. These are <strong>oil types, not Ghanaian brand tests</strong>.</p>
 <div class="options" id="metrics"><button aria-pressed="true">Joined fat molecules</button><button aria-pressed="false">Total polar compounds</button></div>
-<p id="definition"></p>
+<p id="definition"></p><div class="row"><button class="primary" id="play">Play checkpoints</button><small>Drag across the chart or choose a cycle below.</small></div>
 <div class="panel"><div><svg id="chart" role="img" viewBox="0 0 570 320" aria-label="Oil change by frying cycle. The values for the selected batch are listed alongside."></svg>
 <label for="cycles">Frying cycles · <strong id="step"></strong></label><input type="range" id="cycles" min="0" max="5" value="2" step="1"><div id="cycleBtns" class="options"></div></div>
 <div><p class="meta">Group mean ± standard deviation, %</p><div id="key" aria-live="polite"></div></div></div>
@@ -85,6 +141,7 @@ const per=p=>cost(p)*1000/p.ml,gh=n=>'GH₵'+n.toLocaleString('en-GH',{minimumFr
 const name=p=>p.brand+' · '+p.oil+' · '+vol(p)+' · '+p.retailer;
 const category=p=>edit.has(p.id)?'Personal':(p.regular_ghs&&$('promo').checked?'Special':'Listed');
 function budget(){
+ packArt();
  const [a,b]=picks.map(find),qty=$('litres').valueAsNumber;
  if(!(qty>0&&qty<=1000)){put('saving','Enter a volume above zero and up to 1,000 litres.');put('packs','');return}
  const d=(per(a)-per(b))*qty;
@@ -94,24 +151,28 @@ function budget(){
 function update(){
  const max=Math.max(...prices.map(per));
  picks.forEach((id,i)=>{
-  const p=find(id),side='AB'[i];$('pick'+i).value=id;
+  const p=find(id),side='AB'[i];
+  if($('pic'+i).dataset.id!==id){
+   $('pic'+i).innerHTML=picture(p.oil)+'<div><small>'+side+' · '+p.oil+'</small><strong>'+p.brand+'</strong></div>';
+   $('pic'+i).dataset.id=id;animateIn($('pic'+i))
+  }$('pick'+i).value=id;
   $('price'+i).value=cost(p).toFixed(2);$('link'+i).href=p.source;put('link'+i,'Check '+p.retailer+' listing');
   $('amount'+i).innerHTML=gh(per(p))+' <small>/ L</small>';
   $('band'+i).style.cssText='--w:'+100*per(p)/max+'%;--tone:'+tones[p.oil];
   put('detail'+i,advice[p.oil]);put('note'+i,category(p)+' · '+p.note);
  });
- budget();render();draw();
+ put('selection','');inspect(activeType);budget();render();draw();
 }
 for(let i=0;i<2;i++){
  const box=document.createElement('div'),side='AB'[i];
- box.innerHTML='<label>Bottle '+side+'<select id="pick'+i+'"></select></label><div class="price"><div class="amount" id="amount'+i+'"></div><label>Pack '+side+' · GH₵<input type="number" id="price'+i+'" step="0.01" min="0.01" max="99999"></label></div><div class="texture"><i id="band'+i+'"></i></div><p id="detail'+i+'"></p><p class="meta" id="note'+i+'"></p><a id="link'+i+'" target="_blank" rel="noopener"></a>';
+ box.innerHTML='<div class="preview" id="pic'+i+'"></div><label>Bottle '+side+'<select id="pick'+i+'"></select></label><div class="price"><div class="amount" id="amount'+i+'"></div><label>Pack '+side+' · GH₵<input type="number" id="price'+i+'" step="0.01" min="0.01" max="99999"></label></div><div class="texture"><i id="band'+i+'"></i></div><p id="detail'+i+'"></p><p class="meta" id="note'+i+'"></p><a id="link'+i+'" target="_blank" rel="noopener"></a>';
  $('picks').append(box);
  [...prices].sort((a,b)=>name(a).localeCompare(name(b))).forEach(p=>$('pick'+i).add(new Option(name(p),p.id)));
  $('pick'+i).onchange=e=>{picks[i]=e.target.value;update()};
  $('price'+i).onchange=e=>{let n=e.target.valueAsNumber;if(!e.target.value)edit.delete(picks[i]);else if(!e.target.checkValidity()||!Number.isFinite(n)){e.target.reportValidity();return}else edit.set(picks[i],n);update()}
 }
 $('theme').onclick=()=>put('theme',document.body.classList.toggle('dark')?'Light mode':'Dark mode');
-$('reset').onclick=()=>{edit.clear();picks[0]='fr45';picks[1]='uns1';$('promo').checked=true;$('litres').value=5;update()};
+$('reset').onclick=()=>{put('selection','');$('sample').selectedIndex=0;activeType=0;edit.clear();picks[0]='fr45';picks[1]='uns1';$('promo').checked=true;$('litres').value=5;update()};
 $('promo').onchange=update;$('litres').oninput=budget;
 const unique=key=>[...new Set(prices.map(p=>p[key]))].sort();
 put('stats',prices.length+' listings · '+unique('brand').length+' brands · '+unique('retailer').length+' retailers');
@@ -124,6 +185,7 @@ function render(){
  shown.sort([(a,b)=>per(a)-per(b),(a,b)=>cost(a)-cost(b),(a,b)=>b.ml-a.ml,(a,b)=>name(a).localeCompare(name(b))][$('sort').selectedIndex]);
  put('count',shown.length?shown.length+' of '+prices.length+' listings':'No matches. Try clearing the filters.');
  const max=Math.max(...prices.map(per));
+ plotListings(shown,max);
  $('list').replaceChildren(...shown.map(p=>{
   const tr=document.createElement('tr');
   tr.innerHTML='<td><b>'+p.brand+'</b><small>'+p.oil+'</small></td><td>'+gh(cost(p))+'<small>'+vol(p)+' · '+category(p)+'</small></td><td><b>'+gh(per(p))+'</b><span class="mobile"> / L</span><div class="texture"><i style="--w:'+100*per(p)/max+'%;--tone:'+tones[p.oil]+'"></i></div></td><td>'+heat[p.oil]+'<small>'+(p.oil==='Vegetable oil'?'Unknown':p.oil==='Palm olein'?'If confirmed':'Type only')+'</small></td><td><a href="'+p.source+'" target="_blank" rel="noopener">'+p.retailer+'</a></td><td></td>';
@@ -151,12 +213,102 @@ function draw(){
   mark('polyline',{points:series.map(row=>x(row.cycle)+','+y(row[key])).join(' '),fill:'none',stroke:tone,'stroke-width':3,'stroke-dasharray':['none','8 4','2 5'][j],'stroke-linecap':'round'});
   for(let row of series)mark('circle',{cx:x(row.cycle),cy:y(row[key]),r:+row.cycle===n?6:3.6,stroke:tone,fill:'var(--bg)','stroke-width':2.5});
   const entry=document.createElement('div');entry.style.setProperty('--tone',tone);
-  entry.innerHTML='<strong>'+oil+' · '+['solid','dashes','dots'][j]+'</strong><br><b>'+r[key]+'% ± '+r[metric+'_sd']+'</b><small>Change since fresh · +'+(+r[key]-series[0][key]).toFixed(2)+' percentage points</small>';$('key').append(entry);
+  entry.innerHTML=picture(oil)+'<div><strong>'+oil+' · '+['solid','dashes','dots'][j]+'</strong><br><b>'+r[key]+'% ± '+r[metric+'_sd']+'</b><small>Change since fresh · +'+(+r[key]-series[0][key]).toFixed(2)+' percentage points</small></div>';$('key').append(entry);
  });
  put('matched',picks.map((id,i)=>{let p=find(id);return 'AB'[i]+' · '+p.brand+' — '+(p.oil==='Vegetable oil'?'check the label before matching':p.oil+' reference only')}).join(' / '));
 }
 steps.forEach((n,i)=>{let b=document.createElement('button');b.textContent=n||'Fresh';b.onclick=()=>{$('cycles').value=i;draw()};$('cycleBtns').append(b)});
 [...$('metrics').children].forEach((b,i)=>b.onclick=()=>{metric=i?'tpc':'ptag';[...$('metrics').children].forEach(t=>t.setAttribute('aria-pressed',t===b));draw()});
 $('cycles').oninput=draw;
+const types=['Sunflower','Soybean','Palm olein','Vegetable oil'];
+const images=['sun','soy','palm','bottle'];
+const info=[
+ 'Sunflower oils vary. A high-oleic variety can resist heat better. None of these listings confirms that formulation.',
+ 'Unoli sells both soybean and sunflower oil. Try its two one-litre bottles at the same shop to isolate the price difference.',
+ 'This seller identifies palm olein, the liquid fraction of palm oil. Its listing has conflicting details, so confirm the pack before choosing.',
+ 'A bottle labelled “vegetable oil” can leave the crop a mystery. These Frytol listings need an ingredient check before we can match them to a trial.'
+];
+const picture=type=>'<svg aria-hidden="true" viewBox="0 0 320 310"><use href="#'+images[types.indexOf(type)]+'"/></svg>';
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let activeType=0,playing=0;
+function animateIn(el){
+ if(!reduced.matches&&el.animate)el.animate([{transform:'translateY(6px)',opacity:.5},{transform:'none',opacity:1}],{duration:260,easing:'ease-out'})
+}
+function inspect(i){
+ const select=$('sample'),last=select.value;
+ const items=prices.filter(p=>p.oil===types[i]).sort((a,b)=>per(a)-per(b));
+ const min=per(items[0]),max=per(items.at(-1));
+ put('rangeLabel',gh(min)+(max>min?' – '+max.toFixed(2):'')+' / L');
+ put('rangeCount',types[i]+' · '+items.length+(items.length===1?' listing':' listings')+' · '+(items.length===1?'Price':'Range'));
+ put('explain',info[i]);select.replaceChildren(...items.map(p=>new Option(p.brand+' · '+vol(p)+' · '+p.retailer,p.id)));
+ if(activeType===i&&items.some(p=>p.id===last))select.value=last;
+ activeType=i;
+ select.onchange=()=>{const item=find(select.value);put('pickedCost',gh(cost(item))+' per pack · '+gh(per(item))+' / L')};
+ select.onchange();
+ [...$('specimens').children].forEach((b,k)=>{b.setAttribute('aria-pressed',i===k);const values=prices.filter(p=>p.oil===types[k]).map(per);b.querySelector('small').textContent=(values.length>1?'From ':'')+gh(Math.min(...values))+' / L'});
+}
+types.forEach((type,i)=>{
+ const b=document.createElement('button');b.innerHTML=picture(type)+'<b>'+type+'</b><small></small>';b.className='specimen';
+ b.onclick=()=>{inspect(i);animateIn($('inspect'))};
+ b.onpointermove=e=>{
+  if(reduced.matches||e.pointerType==='touch')return;
+  const bounds=b.getBoundingClientRect(),dx=(e.clientX-bounds.left)/bounds.width-.5,dy=(e.clientY-bounds.top)/bounds.height-.5;
+  b.style.setProperty('--dx',dx*14+'px');b.style.setProperty('--dy',dy*12+'px');b.style.setProperty('--rot',dx*13+'deg')
+ };
+ b.onpointerleave=()=>b.removeAttribute('style');$('specimens').append(b)
+});
+function choosePack(i){
+ picks[i]=$('sample').value;update();put('selection','Set '+('AB'[i])+' to '+name(find(picks[i]))+'.');
+ animateIn($('selection'))
+}
+$('setA').onclick=()=>choosePack(0);$('setB').onclick=()=>choosePack(1);
+$('browse').onclick=()=>{$('clear').click();$('type').value=types[activeType];render()};
+$('swap').onclick=()=>{picks.reverse();update();animateIn($('picks'))};
+$('duel').onclick=()=>{picks[0]='uns1';picks[1]='unb1';update();animateIn($('picks'))};
+function packArt(){
+ const qty=$('litres').valueAsNumber;
+ $('baskets').replaceChildren();
+ if(!(qty>0&&qty<=1000))return;
+ picks.forEach((id,i)=>{
+  const p=find(id),n=Math.ceil(qty*1000/p.ml-1e-9),extra=Math.max(0,n*p.ml/1000-qty),box=document.createElement('div');
+  const bottle='<svg viewBox="0 0 38 74" aria-hidden="true"><path d="M13 4H25V16 Q35 22 35 30V66Q35 71 30 71H8Q3 71 3 66V30Q3 22 13 16Z" fill="var(--soft)" stroke="var(--fg)" stroke-width="1.5"/><path d="M6 32Q13 25 20 31T32 30V66Q32 68 29 68H9Q6 68 6 65Z" fill="#ecac1a"/><path d="M11 4H27V11H11Z" fill="var(--fg)"/><path d="M7 40H31V57H7Z" fill="var(--bg)"/><text x="19" y="53" text-anchor="middle" font-weight="700" fill="var(--fg)" font-size="13">'+('AB'[i])+'</text></svg>';
+  box.innerHTML='<div class="basketArt">'+bottle.repeat(Math.min(n,6))+(n>6?'<span>+'+(n-6)+'</span>':'')+'</div><p>'+p.brand+' · '+n+' × '+vol(p)+'</p><b class="cartTitle">'+gh(n*cost(p))+'</b><p class="meta">'+(n*p.ml/1000).toLocaleString('en-GH')+' L bought · '+Number(extra.toFixed(3))+' L extra</p>';
+  $('baskets').append(box)
+ })
+}
+function plotListings(shown,max){
+ const target=$('priceStrip');target.replaceChildren();
+ put('reading',shown.length?'Each drop is a listing. Select one to find it in the table.':'');
+ for(const [i,p] of shown.entries()){
+  const b=document.createElement('button'),detail=name(p)+' · '+gh(per(p))+' / L';
+  b.setAttribute('aria-label',detail);b.style.setProperty('--tone',tones[p.oil]);b.style.setProperty('--h',Math.max(4,110*per(p)/max)+'px');
+  b.innerHTML='<span></span><b>'+(i+1)+'</b>';b.onfocus=b.onpointerenter=()=>put('reading',detail);
+  b.onclick=()=>{const row=$('list').children[i];row.scrollIntoView({block:'center'});row.querySelector('a').focus({preventScroll:true});animateIn(row)};
+  target.append(b)
+ }
+}
+function stopPlayback(){clearInterval(playing);playing=0;put('play','Play checkpoints')}
+$('play').onclick=()=>{
+ if(playing){stopPlayback();return}
+ $('cycles').value='0';draw();put('play','Pause');
+ playing=setInterval(()=>{const next=+$('cycles').value+1;$('cycles').value=next;draw();if(next===steps.length-1)stopPlayback()},1500)
+};
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stopPlayback()});
+function scrub(e){
+ const pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;
+ const v=(pt.matrixTransform(svg.getScreenCTM().inverse()).x-49)/6.18;
+ const nearest=steps.reduce((a,b)=>Math.abs(a-v)<Math.abs(b-v)?a:b);
+ const index=steps.indexOf(nearest);if(index!==+$('cycles').value){$('cycles').value=index;draw()}
+}
+svg.onpointerdown=e=>{stopPlayback();svg.setPointerCapture(e.pointerId);scrub(e)};
+svg.onpointermove=e=>{if(svg.hasPointerCapture(e.pointerId))scrub(e)};
+$('cycles').oninput=()=>{stopPlayback();draw()};
+$('cycleBtns').addEventListener('click',stopPlayback,true);
+const scrollLinks=[...document.querySelectorAll('nav a[href^="#"]')];
+if('IntersectionObserver' in window){
+ const observer=new IntersectionObserver(list=>{for(const entry of list)if(entry.isIntersecting)scrollLinks.forEach(a=>a.classList.toggle('active',a.hash==='#'+entry.target.id))},{rootMargin:'-14% 0px -68% 0px'});
+ scrollLinks.forEach(a=>observer.observe($(a.hash.slice(1))))
+}
+
 update()
 </script></html>

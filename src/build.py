@@ -19,6 +19,8 @@ for code,slug in [('CC','colon-cancer'),('EVD','ebola'),('HSV','herpes'),('PCOS'
  data['library'][code]={'slug':slug,'first':(folder/'research-prompt.md').read_text(),'second':(folder/'verification-prompt.md').read_text(),'question':(folder/'open-questions.md').read_text().splitlines()[2],'corrections':(folder/'corrections.md').read_text()}
 # The atlas also uses the notebook's claim review and import controls.
 food=p/'food-atlas'
+import runpy
+botanical_art=runpy.run_path(str(base/'botanicals.py'))['art']()
 from decimal import Decimal, ROUND_HALF_UP
 oils=dict(prices=rows('food-atlas/oil-prices.csv'),trial=rows('food-atlas/frying-trial.csv'))
 assert len(oils['prices'])==len({r['id'] for r in oils['prices']})
@@ -30,7 +32,7 @@ for kind in ['Palm olein','Soybean','Sunflower']:
  assert sorted(int(r['cycle']) for r in oils['trial'] if r['oil']==kind)==[0,16,32,48,60,80]
 for r in oils['trial']:
  assert 0<=float(r['ptag_pct'])<=float(r['tpc_pct'])<=100
-(food/'oils.html').write_text((base/'oils.html').read_text().replace('OIL_DATA',json.dumps(oils).replace('<',r'\u003c')))
+(food/'oils.html').write_text((base/'oils.html').read_text().replace('BOTANICALS',botanical_art).replace('OIL_DATA',json.dumps(oils).replace('<',r'\u003c')))
 atlas=dict(frying=rows('food-atlas/frying.csv'),map=json.loads((food/'regions.json').read_text()),fish=rows('food-atlas/fish.csv'),evidence=rows('food-atlas/evidence.csv'),summary=(food/'findings/accra.md').read_text().strip(),first=(food/'research-prompt.md').read_text(),check=(food/'verification-prompt.md').read_text())
 for measure in ['Duration','Replacement','Food','Label']:
  assert sum(int(row['samples']) for row in atlas['frying'] if row['measure']==measure)==20
